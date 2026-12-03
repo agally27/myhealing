@@ -91,3 +91,53 @@ export function weekdayShort(dateKey: string): string {
     new Date(Date.UTC(y, m - 1, d)),
   );
 }
+
+function utcDate(dateKey: string) {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+/** e.g. "Thu 3 Dec 2026" for an ISO date key. */
+export function formatDateKey(dateKey: string, options: { year?: boolean } = {}): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    ...(options.year ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  }).format(utcDate(dateKey));
+}
+
+/** e.g. "December 2026" for "2026-12". */
+export function formatMonthKey(monthKey: string): string {
+  return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    utcDate(`${monthKey}-01`),
+  );
+}
+
+/** Shift a "YYYY-MM" month key by whole months. */
+export function addMonths(monthKey: string, months: number): string {
+  const [y, m] = monthKey.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + months, 1)).toISOString().slice(0, 7);
+}
+
+/** Weeks (Monday first) covering a month; days outside it are null. */
+export function monthGrid(monthKey: string): (string | null)[][] {
+  const first = `${monthKey}-01`;
+  const lastDay = new Date(Date.UTC(Number(monthKey.slice(0, 4)), Number(monthKey.slice(5, 7)), 0)).getUTCDate();
+  const leading = (utcDate(first).getUTCDay() + 6) % 7;
+  const cells: (string | null)[] = [
+    ...Array.from({ length: leading }, () => null),
+    ...Array.from({ length: lastDay }, (_, i) => addDays(first, i)),
+  ];
+  while (cells.length % 7) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+}
+
+/** Inclusive date range covering a month. */
+export function monthRange(monthKey: string): { from: string; to: string } {
+  const weeks = monthGrid(monthKey)
+    .flat()
+    .filter((d): d is string => d !== null);
+  return { from: weeks[0], to: weeks[weeks.length - 1] };
+}

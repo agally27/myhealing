@@ -10,6 +10,11 @@ import { getCheckinForDate, listCheckinsSince } from "@/features/checkins/server
 import { CustomiseDashboard } from "@/features/dashboard/components/customise-dashboard";
 import { visibleSections } from "@/features/dashboard/sections";
 import { GoalsCard } from "@/features/goals/components/goals-card";
+import { HydrationCard } from "@/features/hydration/components/hydration-card";
+import { getGlasses } from "@/features/hydration/server/service";
+import { JourneyCard } from "@/features/journey/components/journey-card";
+import { toPlanItems } from "@/features/journey/plan-items";
+import { listJourneyItems, listPublishedActivities } from "@/features/journey/server/service";
 import { listGoals } from "@/features/goals/server/service";
 import { getPreferences } from "@/features/preferences/server/service";
 import { dayPartForHour, formatLongDate, greeting, lastNDays, localDateKey, localHour } from "@/lib/dates";
@@ -34,12 +39,15 @@ async function HomeDashboard() {
   const week = lastNDays(today, 7);
 
   const supabase = await createSupabaseServerClient();
-  const [prefs, todayCheckin, recent, affirmation, goals] = await Promise.all([
+  const [prefs, todayCheckin, recent, affirmation, goals, journey, catalogue, glasses] = await Promise.all([
     getPreferences(supabase, user.id),
     getCheckinForDate(supabase, user.id, today),
     listCheckinsSince(supabase, user.id, week[0]),
     getDailyAffirmation(supabase, today),
     listGoals(supabase, user.id, ["active", "completed"]),
+    listJourneyItems(supabase, user.id, today),
+    listPublishedActivities(supabase),
+    getGlasses(supabase, user.id, today),
   ]);
 
   const visible = visibleSections(prefs.dashboard_hidden_sections);
@@ -77,6 +85,11 @@ async function HomeDashboard() {
             <AffirmationCard affirmation={affirmation} />
           </div>
         ) : null}
+        {visible.includes("journey") ? (
+          <div className="lg:col-span-3">
+            <JourneyCard items={toPlanItems(journey)} hasActivities={catalogue.length > 0} />
+          </div>
+        ) : null}
         {visible.includes("goals") ? (
           <div className="lg:col-span-2">
             <GoalsCard goals={goalItems} />
@@ -85,6 +98,11 @@ async function HomeDashboard() {
         {visible.includes("snapshot") ? (
           <div className="lg:col-span-3">
             <WeeklySnapshot days={days} today={today} />
+          </div>
+        ) : null}
+        {visible.includes("hydration") ? (
+          <div className="lg:col-span-2">
+            <HydrationCard glasses={glasses} />
           </div>
         ) : null}
       </div>

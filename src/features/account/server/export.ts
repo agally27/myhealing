@@ -5,23 +5,72 @@ import type { SupabaseServerClient } from "@/server/db/server";
  * Everything we hold about a member, gathered through their own RLS-scoped
  * client (so it can never include anyone else's data). Extend this as new
  * personal tables are added — see tests/e2e for the completeness check.
+ * Journal photos are listed by path; the files themselves stay in private storage.
  */
 export async function buildAccountExport(supabase: SupabaseServerClient, user: { id: string; email: string | null }) {
-  const [profile, preferences, aiPermissions, goals, checkins] = await Promise.all([
+  const [
+    profile,
+    preferences,
+    aiPermissions,
+    goals,
+    checkins,
+    journalEntries,
+    journalTags,
+    journalEntryTags,
+    journalMedia,
+    sleep,
+    hydration,
+    journeyItems,
+    completions,
+    favourites,
+  ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
     supabase.from("ai_permissions").select("*").eq("user_id", user.id).single(),
     supabase.from("wellness_goals").select("*").eq("user_id", user.id).order("created_at"),
     supabase.from("daily_checkins").select("*").eq("user_id", user.id).order("checkin_date"),
+    supabase
+      .from("journal_entries")
+      .select("id, entry_date, entry_type, title, body, mood, is_favourite, is_private, created_at, updated_at")
+      .eq("user_id", user.id)
+      .order("entry_date"),
+    supabase.from("journal_tags").select("*").eq("user_id", user.id).order("name"),
+    supabase.from("journal_entry_tags").select("*").eq("user_id", user.id),
+    supabase.from("journal_media").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("sleep_records").select("*").eq("user_id", user.id).order("sleep_date"),
+    supabase.from("hydration_records").select("*").eq("user_id", user.id).order("record_date"),
+    supabase
+      .from("journey_items")
+      .select("*, activity:activities(slug, title)")
+      .eq("user_id", user.id)
+      .order("scheduled_date"),
+    supabase.from("activity_completions").select("*").eq("user_id", user.id).order("completed_on"),
+    supabase.from("favourites").select("*").eq("user_id", user.id).order("created_at"),
   ]);
 
-  for (const result of [profile, preferences, aiPermissions, goals, checkins]) {
+  const results = [
+    profile,
+    preferences,
+    aiPermissions,
+    goals,
+    checkins,
+    journalEntries,
+    journalTags,
+    journalEntryTags,
+    journalMedia,
+    sleep,
+    hydration,
+    journeyItems,
+    completions,
+    favourites,
+  ];
+  for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
   }
 
   return {
     format: "myhealing-export",
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -29,5 +78,16 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     aiPermissions: aiPermissions.data,
     wellnessGoals: goals.data,
     dailyCheckins: checkins.data,
+    journal: {
+      entries: journalEntries.data,
+      tags: journalTags.data,
+      entryTags: journalEntryTags.data,
+      photos: journalMedia.data,
+    },
+    sleepRecords: sleep.data,
+    hydrationRecords: hydration.data,
+    journeyItems: journeyItems.data,
+    activityCompletions: completions.data,
+    favourites: favourites.data,
   };
 }

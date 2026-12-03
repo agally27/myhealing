@@ -1,35 +1,93 @@
-import { BookHeart, CalendarCheck, ChartSpline, Flag, Moon, Route } from "lucide-react";
+import { CalendarCheck, Leaf } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
-import { UpcomingAreas } from "@/components/shared/upcoming-areas";
+import { PageSkeleton } from "@/components/shared/page-skeleton";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { HydrationCard } from "@/features/hydration/components/hydration-card";
+import { getGlasses } from "@/features/hydration/server/service";
+import { JourneyPlan, PlanMyDayButton } from "@/features/journey/components/journey-plan";
+import { toPlanItems } from "@/features/journey/plan-items";
+import { listJourneyItems, listPublishedActivities } from "@/features/journey/server/service";
+import { formatLongDate, localDateKey } from "@/lib/dates";
+import { routes } from "@/lib/routes";
+import { requireMember } from "@/server/auth/session";
+import { createSupabaseServerClient } from "@/server/db/server";
 
-export const metadata: Metadata = { title: "My Journey" };
+export const metadata: Metadata = { title: "Today's journey" };
 
-const areas = [
-  { title: "Today's journey", description: "A daily plan shaped by your goals, energy and time.", icon: CalendarCheck },
-  { title: "Journal", description: "Private daily, gratitude and reflective journaling.", icon: BookHeart },
-  { title: "Mood history", description: "Look back gently over how you've been feeling.", icon: ChartSpline },
-  { title: "Sleep", description: "A simple sleep journal and your patterns.", icon: Moon },
-  {
-    title: "Programmes",
-    description: "7, 14 and 30-day journeys, including ones made with your companion.",
-    icon: Route,
-  },
-  { title: "Challenges", description: "Supportive challenges with milestones, never guilt.", icon: Flag },
-];
+export default function JourneyTodayPage() {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <JourneyToday />
+    </Suspense>
+  );
+}
 
-export default function JourneyPage() {
+async function JourneyToday() {
+  const { user, profile } = await requireMember();
+  const now = new Date();
+  const today = localDateKey(now, profile.timezone);
+  const supabase = await createSupabaseServerClient();
+  const [items, glasses, catalogue] = await Promise.all([
+    listJourneyItems(supabase, user.id, today),
+    getGlasses(supabase, user.id, today),
+    listPublishedActivities(supabase),
+  ]);
+  const done = items.filter((i) => i.status === "completed");
+  const minutes = done.reduce((sum, i) => sum + i.activity!.duration_minutes, 0);
+
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="My Journey"
-        title="Your path, one day at a time"
-        description="Everything about your personal healing journey will live here."
+        eyebrow={formatLongDate(now, profile.timezone)}
+        title="Today's journey"
+        description="A small, gentle plan shaped by your goals, your check-in and the time you have."
+        actions={items.length > 0 ? <PlanMyDayButton label="Suggest more" variant="outline" /> : null}
       />
-      <UpcomingAreas
-        areas={areas}
-        note="Your daily check-ins and goals are already being saved, and they'll appear here as these areas open."
-      />
+      <div className="grid gap-5 lg:grid-cols-5">
+        <Card className="lg:col-span-3" aria-labelledby="plan-title">
+          <CardHeader>
+            <CardTitle id="plan-title">Your plan</CardTitle>
+            <CardDescription>
+              {items.length === 0
+                ? "Nothing planned yet."
+                : `${done.length} of ${items.length} done${minutes ? ` · ${minutes} minutes of care` : ""}`}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {items.length > 0 ? (
+              <JourneyPlan items={toPlanItems(items)} />
+            ) : catalogue.length === 0 ? (
+              <EmptyState
+                icon={Leaf}
+                title="Activities are on their way"
+                description="Our team is preparing the activity library. Your plan will appear here once it's ready."
+              />
+            ) : (
+              <EmptyState
+                icon={CalendarCheck}
+                title="Ready when you are"
+                description="We'll suggest a few short activities. A check-in first helps us match your energy today."
+                action={<PlanMyDayButton />}
+              />
+            )}
+            {catalogue.length > 0 ? (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Want something specific?{" "}
+                <Link href={routes.activities} className="font-semibold text-primary hover:underline">
+                  Browse all activities
+                </Link>
+              </p>
+            ) : null}
+          </CardContent>
+        </Card>
+        <div className="lg:col-span-2">
+          <HydrationCard glasses={glasses} />
+        </div>
+      </div>
     </div>
   );
 }

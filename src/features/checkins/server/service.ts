@@ -40,3 +40,16 @@ export async function upsertCheckin(supabase: SupabaseServerClient, userId: stri
   );
   if (error) throw new Error(`Failed to save check-in: ${error.message}`);
 }
+
+export async function listCheckinNotesSince(supabase: SupabaseServerClient, userId: string, fromDate: string) {
+  const { data, error } = await supabase
+    .from("daily_checkins")
+    .select("checkin_date, mood, note")
+    .eq("user_id", userId)
+    .gte("checkin_date", fromDate)
+    .not("note", "is", null)
+    .order("checkin_date", { ascending: false })
+    .limit(20);
+  if (error) throw new Error(`Failed to load notes: ${error.message}`);
+  return data;
+}

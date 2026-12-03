@@ -2,8 +2,10 @@
 export const dashboardSections = [
   { id: "checkin", label: "Daily check-in" },
   { id: "affirmation", label: "Today's affirmation" },
+  { id: "journey", label: "Today's journey" },
   { id: "goals", label: "Your intentions" },
   { id: "snapshot", label: "Your last 7 days" },
+  { id: "hydration", label: "Water today" },
 ] as const;
 
 export type DashboardSectionId = (typeof dashboardSections)[number]["id"];

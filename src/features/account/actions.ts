@@ -7,6 +7,7 @@ import { writeAuditLog } from "@/server/audit";
 import { requireUser } from "@/server/auth/session";
 import { createSupabaseAdminClient } from "@/server/db/admin";
 import { createSupabaseServerClient } from "@/server/db/server";
+import { removeUserStorage } from "@/server/storage-cleanup";
 import { deleteAccountSchema } from "./schemas";
 
 /**
@@ -21,8 +22,13 @@ export async function deleteAccountAction(_prev: ActionResult | null, formData: 
   const user = await requireUser();
   const admin = createSupabaseAdminClient();
 
-  // Storage objects are not covered by the cascade; remove them first once
-  // private buckets (avatars, journal media) are introduced in later phases.
+  // Storage objects are not covered by the cascade, so remove them first.
+  try {
+    await removeUserStorage(admin, user.id);
+  } catch (err) {
+    console.error("[account] storage cleanup failed", err);
+    return fail("We couldn't delete your account just now. Please try again or contact support.");
+  }
 
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) {

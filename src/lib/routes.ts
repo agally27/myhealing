@@ -10,6 +10,13 @@ export const routes = {
   onboarding: "/onboarding",
   home: "/home",
   journey: "/journey",
+  journal: "/journey/journal",
+  journalNew: "/journey/journal/new",
+  mood: "/journey/mood",
+  sleep: "/journey/sleep",
+  progress: "/journey/progress",
+  activities: "/journey/activities",
+  saved: "/journey/saved",
   explore: "/explore",
   companion: "/companion",
   profile: "/profile",
@@ -35,6 +42,9 @@ export const protectedPrefixes = [
 
 /** Paths a signed-in user should skip past. */
 export const guestOnlyPaths = [routes.landing, routes.signIn, routes.signUp] as const;
+
+export const journalEntryPath = (id: string) => `${routes.journal}/${id}`;
+export const activityPath = (slug: string) => `${routes.activities}/${slug}`;
 
 export function isProtectedPath(pathname: string) {
   return protectedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

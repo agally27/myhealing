@@ -20,6 +20,107 @@ export type Database = {
   };
   public: {
     Tables: {
+      activities: {
+        Row: {
+          best_time: string;
+          category: string;
+          created_at: string;
+          duration_minutes: number;
+          energy_required: string;
+          id: string;
+          instructions: string;
+          published_at: string | null;
+          review_note: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          best_time?: string;
+          category: string;
+          created_at?: string;
+          duration_minutes: number;
+          energy_required?: string;
+          id?: string;
+          instructions: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          best_time?: string;
+          category?: string;
+          created_at?: string;
+          duration_minutes?: number;
+          energy_required?: string;
+          id?: string;
+          instructions?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      activity_completions: {
+        Row: {
+          activity_id: string | null;
+          category: string;
+          completed_at: string;
+          completed_on: string;
+          duration_minutes: number | null;
+          id: string;
+          journey_item_id: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id?: string | null;
+          category: string;
+          completed_at?: string;
+          completed_on: string;
+          duration_minutes?: number | null;
+          id?: string;
+          journey_item_id?: string | null;
+          user_id: string;
+        };
+        Update: {
+          activity_id?: string | null;
+          category?: string;
+          completed_at?: string;
+          completed_on?: string;
+          duration_minutes?: number | null;
+          id?: string;
+          journey_item_id?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_completions_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activity_completions_journey_item_id_fkey";
+            columns: ["journey_item_id"];
+            isOneToOne: true;
+            referencedRelation: "journey_items";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       affirmations: {
         Row: {
           author_id: string | null;
@@ -165,6 +266,251 @@ export type Database = {
         };
         Relationships: [];
       };
+      favourites: {
+        Row: {
+          content_id: string;
+          content_type: string;
+          created_at: string;
+          id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content_id: string;
+          content_type: string;
+          created_at?: string;
+          id?: string;
+          user_id: string;
+        };
+        Update: {
+          content_id?: string;
+          content_type?: string;
+          created_at?: string;
+          id?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      hydration_records: {
+        Row: {
+          glasses: number;
+          id: string;
+          record_date: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          glasses?: number;
+          id?: string;
+          record_date: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          glasses?: number;
+          id?: string;
+          record_date?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      journal_entries: {
+        Row: {
+          body: string;
+          created_at: string;
+          entry_date: string;
+          entry_type: string;
+          id: string;
+          is_favourite: boolean;
+          is_private: boolean;
+          mood: number | null;
+          search_vector: unknown;
+          title: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          entry_date: string;
+          entry_type?: string;
+          id?: string;
+          is_favourite?: boolean;
+          is_private?: boolean;
+          mood?: number | null;
+          search_vector?: never;
+          title?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          entry_date?: string;
+          entry_type?: string;
+          id?: string;
+          is_favourite?: boolean;
+          is_private?: boolean;
+          mood?: number | null;
+          search_vector?: never;
+          title?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      journal_entry_tags: {
+        Row: {
+          entry_id: string;
+          tag_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          entry_id: string;
+          tag_id: string;
+          user_id: string;
+        };
+        Update: {
+          entry_id?: string;
+          tag_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "journal_entry_tags_entry_id_user_id_fkey";
+            columns: ["entry_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "journal_entries";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "journal_entry_tags_tag_id_user_id_fkey";
+            columns: ["tag_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "journal_tags";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      journal_media: {
+        Row: {
+          created_at: string;
+          entry_id: string;
+          id: string;
+          mime_type: string;
+          size_bytes: number;
+          storage_path: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          entry_id: string;
+          id?: string;
+          mime_type: string;
+          size_bytes: number;
+          storage_path: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          entry_id?: string;
+          id?: string;
+          mime_type?: string;
+          size_bytes?: number;
+          storage_path?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "journal_media_entry_id_user_id_fkey";
+            columns: ["entry_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "journal_entries";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      journal_tags: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      journey_items: {
+        Row: {
+          activity_id: string;
+          completed_at: string | null;
+          created_at: string;
+          id: string;
+          position: number;
+          reason: string | null;
+          rescheduled_from: string | null;
+          scheduled_date: string;
+          source: string;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id: string;
+          completed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          position?: number;
+          reason?: string | null;
+          rescheduled_from?: string | null;
+          scheduled_date: string;
+          source?: string;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          activity_id?: string;
+          completed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          position?: number;
+          reason?: string | null;
+          rescheduled_from?: string | null;
+          scheduled_date?: string;
+          source?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "journey_items_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -190,6 +536,46 @@ export type Database = {
           onboarding_completed_at?: string | null;
           timezone?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      sleep_records: {
+        Row: {
+          bed_time: string;
+          created_at: string;
+          duration_minutes: number | null;
+          id: string;
+          notes: string | null;
+          quality: number;
+          sleep_date: string;
+          updated_at: string;
+          user_id: string;
+          wake_time: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bed_time: string;
+          created_at?: string;
+          duration_minutes?: never;
+          id?: string;
+          notes?: string | null;
+          quality: number;
+          sleep_date: string;
+          updated_at?: string;
+          user_id: string;
+          wake_time: string;
+        };
+        Update: {
+          bed_time?: string;
+          created_at?: string;
+          duration_minutes?: never;
+          id?: string;
+          notes?: string | null;
+          quality?: number;
+          sleep_date?: string;
+          updated_at?: string;
+          user_id?: string;
+          wake_time?: string;
         };
         Relationships: [];
       };
@@ -327,6 +713,7 @@ export type Database = {
         };
       };
       has_role: { Args: { required: Database["public"]["Enums"]["app_role"] }; Returns: boolean };
+      set_journal_entry_tags: { Args: { p_entry_id: string; p_tags: string[] }; Returns: undefined };
     };
     Enums: {
       app_role: "admin" | "editor";

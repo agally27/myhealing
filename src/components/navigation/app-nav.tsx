@@ -2,15 +2,33 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { Logo } from "@/components/shared/logo";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { cn } from "@/lib/utils";
 import { routes } from "@/lib/routes";
 import { isActive, primaryNav } from "./nav-items";
 
+/**
+ * The current path is request-time data, so each nav renders a static shell
+ * (no active item) and streams the active state in inside <Suspense>. This
+ * keeps the shell prerenderable on dynamic routes.
+ */
+function withPathname(View: (props: { pathname: string }) => React.ReactNode) {
+  function Live() {
+    return <View pathname={usePathname()} />;
+  }
+  return function NavWithPathname() {
+    return (
+      <Suspense fallback={<View pathname="" />}>
+        <Live />
+      </Suspense>
+    );
+  };
+}
+
 /** Desktop / tablet sidebar. */
-export function SidebarNav() {
-  const pathname = usePathname();
+export const SidebarNav = withPathname(function SidebarNavView({ pathname }) {
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-4 py-6 md:flex">
       <Logo href={routes.home} className="px-2" />
@@ -40,11 +58,10 @@ export function SidebarNav() {
       </div>
     </aside>
   );
-}
+});
 
 /** Mobile bottom tab bar. */
-export function BottomNav() {
-  const pathname = usePathname();
+export const BottomNav = withPathname(function BottomNavView({ pathname }) {
   return (
     <nav
       aria-label="Primary"
@@ -80,7 +97,7 @@ export function BottomNav() {
       </ul>
     </nav>
   );
-}
+});
 
 /** Mobile top bar (logo + theme). */
 export function MobileTopBar() {
