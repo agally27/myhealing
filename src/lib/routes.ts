@@ -1,0 +1,51 @@
+/** Central route map — avoids scattering string literals through the app. */
+export const routes = {
+  landing: "/",
+  signIn: "/sign-in",
+  signUp: "/sign-up",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
+  authCallback: "/auth/callback",
+  authConfirm: "/auth/confirm",
+  onboarding: "/onboarding",
+  home: "/home",
+  journey: "/journey",
+  explore: "/explore",
+  companion: "/companion",
+  profile: "/profile",
+  profileDetails: "/profile/details",
+  profilePreferences: "/profile/preferences",
+  profileGoals: "/profile/goals",
+  profilePrivacy: "/profile/privacy",
+  legalDisclaimer: "/legal/disclaimer",
+  legalPrivacy: "/legal/privacy",
+  legalTerms: "/legal/terms",
+} as const;
+
+/** Paths that require a signed-in user. */
+export const protectedPrefixes = [
+  routes.onboarding,
+  routes.home,
+  routes.journey,
+  routes.explore,
+  routes.companion,
+  routes.profile,
+  "/api/account",
+] as const;
+
+/** Paths a signed-in user should skip past. */
+export const guestOnlyPaths = [routes.landing, routes.signIn, routes.signUp] as const;
+
+export function isProtectedPath(pathname: string) {
+  return protectedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+export function isGuestOnlyPath(pathname: string) {
+  return (guestOnlyPaths as readonly string[]).includes(pathname);
+}
+
+/** Only allow same-site relative redirects (prevents open-redirects via ?next=). */
+export function safeNextPath(next: string | null | undefined, fallback: string = routes.home) {
+  if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return fallback;
+  return next;
+}

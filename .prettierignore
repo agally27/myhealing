@@ -1,0 +1,7 @@
+.next
+node_modules
+package-lock.json
+supabase/.temp
+supabase/config.jsonc
+playwright-report
+test-results

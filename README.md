@@ -1,0 +1,91 @@
+# myhealing
+
+_Your personal healing journey._ A holistic wellbeing platform built with Next.js 16, Supabase and Tailwind CSS.
+
+The plan and status for each phase are in [`docs/`](docs/).
+
+## Quick start
+
+Prerequisites: Node 22+ and Docker (for the local Supabase stack).
+
+```bash
+npm install
+npm run db:start          # starts local Supabase, applies migrations + seed
+cp .env.example .env.local
+# fill .env.local with the URL / publishable / secret keys printed by db:start
+npm run dev               # http://localhost:3000
+```
+
+Local auth emails (magic links, password resets) are caught by Mailpit at http://127.0.0.1:54324.
+
+## Scripts
+
+| Script             | What it does                                                 |
+| ------------------ | ------------------------------------------------------------ |
+| `npm run check`    | Typecheck, lint, unit tests                                  |
+| `npm test`         | Unit tests (Vitest)                                          |
+| `npm run test:db`  | Row Level Security tests (pgTAP, needs local Supabase)       |
+| `npm run test:e2e` | End-to-end tests (Playwright; run `npm run build` first)     |
+| `npm run db:reset` | Rebuild the local database from migrations + `seed.sql`      |
+| `npm run db:types` | Regenerate `src/types/database.ts` after changing migrations |
+
+To use an already-installed Chromium for E2E instead of `npx playwright install`, set `PLAYWRIGHT_CHROMIUM_PATH`.
+
+## Architecture
+
+```
+src/
+  app/                 Routes & layouts only — thin
+    (marketing)/       Public landing + legal pages
+    (auth)/            Sign in / up / password reset
+    (app)/             Signed-in shell: home, journey, explore, companion, profile
+    auth/              Email link callbacks (PKCE code + token_hash)
+    api/               Route handlers
+  features/<name>/     Domain modules: schemas.ts (Zod), actions.ts (Server Actions),
+                       server/ (server-only services), components/
+  components/ui/       shadcn/ui primitives (owned, brand-tuned)
+  components/shared/   Brand components (logo, empty states, form fields…)
+  server/              server-only: Supabase clients, session DAL, audit log, env
+  lib/                 Client-safe utilities (dates, routes, env)
+  proxy.ts             Session refresh + coarse route protection
+supabase/
+  migrations/          Version-controlled SQL
+  seed.sql             Local-only seed (draft content only)
+  tests/database/      pgTAP RLS tests
+tests/unit, tests/e2e
+```
+
+Rules the code follows:
+
+- **All private data is protected by RLS.** Services use the user-scoped Supabase client, and `src/server/db/admin.ts` (the secret key) is used only for account deletion and audit logging.
+- **Authorisation happens next to the data.** Every Server Action and Route Handler re-verifies the session (`requireUser` / `requireMember`). `proxy.ts` is only a first gate.
+- **Input is validated with Zod** before it reaches the database. "Today" is always computed on the server in the member's own timezone.
+- **Cache Components is on.** Anything that reads the session sits inside `<Suspense>`, and `createSupabaseServerClient` calls `io()` so auth's clock reads never happen during prerendering.
+- **Content honesty.** Seed content is inserted as `draft` and must be published by an editor. Features not yet built are labelled "Coming soon" and are never faked.
+
+## Environment variables
+
+See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browser.
+
+| Variable                               | Where  | Notes                                      |
+| -------------------------------------- | ------ | ------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`                 | all    | Used for auth email redirect links         |
+| `NEXT_PUBLIC_SUPABASE_URL`             | all    |                                            |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | all    | Publishable (or legacy anon) key           |
+| `SUPABASE_SECRET_KEY`                  | server | **Secret.** Bypasses RLS. Never expose it. |
+
+## Deploying (Supabase + Vercel)
+
+1. **Supabase:** create projects for preview/dev and production (London `eu-west-2` region recommended for UK GDPR). Then:
+   - Run `npx supabase link --project-ref <ref>` followed by `npx supabase db push`.
+   - In Auth settings, enable email confirmation and set a minimum password length of 10 with letters and digits, matching `config.jsonc`.
+   - Set the Site URL and redirect URLs to `https://<domain>/auth/callback`.
+   - Configure custom SMTP (for example Resend) before real users arrive.
+2. **Vercel:** import the repo and set the four variables above per environment. Preview deployments should point at the dev Supabase project, and production at the production project.
+3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
+4. **Roles:** grant an administrator or editor with SQL, never from the app:
+   `insert into public.user_roles (user_id, role) values ('<uuid>', 'admin');`
+
+## Disclaimer
+
+myhealing supports everyday wellbeing. It is not a medical device and does not provide diagnosis or treatment.

@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), Georgia, serif;
+  --font-hand: var(--font-hand-script), cursive;
+  --color-warm: var(--warm);
+  --color-warm-foreground: var(--warm-foreground);
+  --color-surface-sage: var(--surface-sage);
+  --color-surface-sand: var(--surface-sand);
+  --color-surface-terracotta: var(--surface-terracotta);
+  --color-forest: var(--brand-forest);
+  --color-sage: var(--brand-sage);
+  --color-eucalyptus: var(--brand-eucalyptus);
+  --color-ivory: var(--brand-ivory);
+  --color-cream: var(--brand-cream);
+  --color-sand: var(--brand-sand);
+  --color-terracotta: var(--brand-terracotta);
+  --color-charcoal: var(--brand-charcoal);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* =============================================================================
+   myhealing design tokens
+   Brand palette (spec): forest #355C48 · sage #8FAE96 · eucalyptus #B8CBB9 ·
+   warm ivory #F7F5EF · cream #EEECE3 · sand #DDD2C0 · terracotta #C78F76 ·
+   charcoal #333A35. Text colours are tuned for WCAG AA on their surfaces.
+   ========================================================================== */
+:root {
+  /* raw brand palette */
+  --brand-forest: #355c48;
+  --brand-sage: #8fae96;
+  --brand-eucalyptus: #b8cbb9;
+  --brand-ivory: #f7f5ef;
+  --brand-cream: #eeece3;
+  --brand-sand: #ddd2c0;
+  --brand-terracotta: #c78f76;
+  --brand-charcoal: #333a35;
+
+  /* semantic tokens (light) */
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-charcoal);
+  --card: #fdfcf8;
+  --card-foreground: var(--brand-charcoal);
+  --popover: #fdfcf8;
+  --popover-foreground: var(--brand-charcoal);
+  --primary: var(--brand-forest);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: var(--brand-cream);
+  --secondary-foreground: #2b4a3a;
+  --muted: var(--brand-cream);
+  --muted-foreground: #5c655f;
+  --accent: #e3ebe2;
+  --accent-foreground: #2b4a3a;
+  --destructive: #b4463a;
+  --border: #e2ddd0;
+  --input: #d9d3c4;
+  --ring: var(--brand-sage);
+  --warm: var(--brand-terracotta);
+  --warm-foreground: #8e5640;
+  --surface-sage: #e6eee6;
+  --surface-sand: #f1ebdf;
+  --surface-terracotta: #f5e6de;
+  --chart-1: var(--brand-forest);
+  --chart-2: var(--brand-sage);
+  --chart-3: var(--brand-terracotta);
+  --chart-4: #b5a383;
+  --chart-5: var(--brand-eucalyptus);
+  --radius: 1.125rem;
+  --shadow-soft: 0 1px 2px rgb(51 58 53 / 0.04), 0 8px 24px rgb(51 58 53 / 0.06);
+  --shadow-lift: 0 2px 6px rgb(51 58 53 / 0.06), 0 16px 40px rgb(51 58 53 / 0.1);
+  --sidebar: #f2f0e8;
+  --sidebar-foreground: var(--brand-charcoal);
+  --sidebar-primary: var(--brand-forest);
+  --sidebar-primary-foreground: var(--brand-ivory);
+  --sidebar-accent: #e3ebe2;
+  --sidebar-accent-foreground: #2b4a3a;
+  --sidebar-border: #e2ddd0;
+  --sidebar-ring: var(--brand-sage);
+}
+
+.dark {
+  --background: #141a17;
+  --foreground: var(--brand-cream);
+  --card: #1c2420;
+  --card-foreground: var(--brand-cream);
+  --popover: #1c2420;
+  --popover-foreground: var(--brand-cream);
+  --primary: var(--brand-sage);
+  --primary-foreground: #12201a;
+  --secondary: #253029;
+  --secondary-foreground: var(--brand-cream);
+  --muted: #222b26;
+  --muted-foreground: #a8b3ab;
+  --accent: #26352c;
+  --accent-foreground: #dfe9df;
+  --destructive: #e07a6b;
+  --border: rgb(238 236 227 / 0.1);
+  --input: rgb(238 236 227 / 0.16);
+  --ring: var(--brand-sage);
+  --warm: #d9a58d;
+  --warm-foreground: #e3b39d;
+  --surface-sage: #1f2c24;
+  --surface-sand: #262520;
+  --surface-terracotta: #2c221d;
+  --chart-1: var(--brand-sage);
+  --chart-2: #d8c7a3;
+  --chart-3: #d9a58d;
+  --chart-4: var(--brand-eucalyptus);
+  --chart-5: #5f8a70;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.25), 0 16px 40px rgb(0 0 0 / 0.35);
+  --sidebar: #171e1a;
+  --sidebar-foreground: var(--brand-cream);
+  --sidebar-primary: var(--brand-sage);
+  --sidebar-primary-foreground: #12201a;
+  --sidebar-accent: #26352c;
+  --sidebar-accent-foreground: #dfe9df;
+  --sidebar-border: rgb(238 236 227 / 0.1);
+  --sidebar-ring: var(--brand-sage);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Gentle entrance used across cards; disabled for reduced-motion users. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+@utility animate-rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

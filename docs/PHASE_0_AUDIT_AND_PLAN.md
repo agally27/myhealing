@@ -6,16 +6,16 @@ _Audit date: 2026-12-03 · Branch: `claude/myhealing-platform-spec-d5aslx`_
 
 ### 1.1 `agally27/myhealing` (this repository)
 
-| Area | Finding |
-|---|---|
-| Framework | None. The repository has **no commits and no files**. |
-| Dependencies | None. |
-| Application structure | None. |
-| Design system | None. |
-| Database / Supabase | No project config, migrations or types. |
-| Authentication | None. |
-| Integrations | None. |
-| Deployment | No Vercel config, no CI. |
+| Area                  | Finding                                               |
+| --------------------- | ----------------------------------------------------- |
+| Framework             | None. The repository has **no commits and no files**. |
+| Dependencies          | None.                                                 |
+| Application structure | None.                                                 |
+| Design system         | None.                                                 |
+| Database / Supabase   | No project config, migrations or types.               |
+| Authentication        | None.                                                 |
+| Integrations          | None.                                                 |
+| Deployment            | No Vercel config, no CI.                              |
 
 **Conclusion:** this is a greenfield build. Nothing exists that could be overwritten or broken, so Phase 1 starts by scaffolding.
 
@@ -23,17 +23,17 @@ _Audit date: 2026-12-03 · Branch: `claude/myhealing-platform-spec-d5aslx`_
 
 It's a single static `index.html` (about 53 KB, no build step). It's a personal landing page for a parent educator, not an app, so it has no components, data model or auth to reuse. What carries over is the **design philosophy**:
 
-| Element | Reference | Carried into myhealing |
-|---|---|---|
-| Display type | Young Serif | Kept: warm serif headings. |
-| Body type | Nunito Sans | Kept: rounded, friendly sans. |
-| Accent type | Caveat (handwritten) | Used sparingly, e.g. for affirmation cards and journal prompts only. |
-| Palette | Lavender, sage and blush on violet-tinted paper | **Replaced** by the myhealing palette in the spec (forest, sage, eucalyptus, ivory, cream, sand, terracotta, charcoal). |
-| Tokens | CSS custom properties: `--paper`, `--paper-raised`, `--ink`, `--ink-soft`, `--line`, `--radius: 18px`, two-level soft shadows | Same token *shape*, expressed as Tailwind v4 `@theme` variables plus shadcn semantic tokens. |
-| Theming | Light and dark, following the system preference | Light, dark and system, with a user toggle. |
-| Mobile | Native-style bottom tab bar | Bottom navigation on mobile, sidebar on desktop. |
-| Motion | Hand-drawn SVG vine, drifting-seed canvas | Subtle organic motion, respecting `prefers-reduced-motion`. |
-| Tone | Lived-experience disclaimer kept prominent | Non-clinical disclaimers in AI, insights and natural-therapies screens. |
+| Element      | Reference                                                                                                                     | Carried into myhealing                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Display type | Young Serif                                                                                                                   | Kept: warm serif headings.                                                                                              |
+| Body type    | Nunito Sans                                                                                                                   | Kept: rounded, friendly sans.                                                                                           |
+| Accent type  | Caveat (handwritten)                                                                                                          | Used sparingly, e.g. for affirmation cards and journal prompts only.                                                    |
+| Palette      | Lavender, sage and blush on violet-tinted paper                                                                               | **Replaced** by the myhealing palette in the spec (forest, sage, eucalyptus, ivory, cream, sand, terracotta, charcoal). |
+| Tokens       | CSS custom properties: `--paper`, `--paper-raised`, `--ink`, `--ink-soft`, `--line`, `--radius: 18px`, two-level soft shadows | Same token _shape_, expressed as Tailwind v4 `@theme` variables plus shadcn semantic tokens.                            |
+| Theming      | Light and dark, following the system preference                                                                               | Light, dark and system, with a user toggle.                                                                             |
+| Mobile       | Native-style bottom tab bar                                                                                                   | Bottom navigation on mobile, sidebar on desktop.                                                                        |
+| Motion       | Hand-drawn SVG vine, drifting-seed canvas                                                                                     | Subtle organic motion, respecting `prefers-reduced-motion`.                                                             |
+| Tone         | Lived-experience disclaimer kept prominent                                                                                    | Non-clinical disclaimers in AI, insights and natural-therapies screens.                                                 |
 
 The reference has **no photography** (an illustration placeholder only). `agally27/healing-outside-the-box-app` also exists, but this session wasn't permitted to attach it. If it contains a newer design, please grant access or share screenshots.
 
@@ -118,34 +118,34 @@ RAG over the library uses `pgvector` in Supabase. It's introduced in Phase 3, no
 
 ## 3. Phase plan
 
-| Phase | Scope | Exit criteria |
-|---|---|---|
-| **1. Core** | Next.js scaffold, design tokens, theme, shadcn primitives, app shell (bottom nav and sidebar), Supabase clients, auth (email + magic link; OAuth optional), onboarding (skippable steps), profile basics, Home dashboard v1 (greeting, check-in, affirmation, goals), base migrations and RLS, CI | Typecheck, lint and build pass; pgTAP RLS tests pass; Playwright: sign-up → onboarding → check-in |
-| **2. Journey** | Journal (CRUD, tags, search, calendar, favourites, images), mood and sleep tracking, goals, daily journey items (complete, skip, reschedule, save), progress charts | Journal privacy tests (user B can't read user A's entries); completion flows covered by E2E tests |
-| **3. AI** | Gateway, Companion chat (streaming, persisted), consent UI, journal insights, daily recommendations, programme generation saved to Journey, pgvector RAG | Mocked-provider unit tests; consent enforcement tests; rate-limit tests |
-| **4. Studios** | Breathing visualiser, meditation, yoga, sleep, sound player (timer, Media Session API) | Player and timer tests; responsive checks |
-| **5. Nutrition** | Recipes, food diary, AI meal planner, shopping lists, allergy validation | Allergy-conflict tests that must never pass a conflicting food |
-| **6. Discovery** | Library and CMS fields, news feed (scheduled ingest), podcasts (Apple and Spotify search, external links), natural therapies (with evidence levels), affirmations and shareable cards | Ingest jobs tested against recorded fixtures |
-| **7. Engagement + admin** | Challenges (no punitive streaks), nature and detox, admin portal (all content types, uploads, draft/publish/archive, users) | Admin route and RLS denial tests for ordinary users |
-| **8. Production** | Security review, policy audit, performance, accessibility, Vercel environments, migration runbook, data export and deletion verification | Release checklist signed off |
+| Phase                     | Scope                                                                                                                                                                                                                                                                                             | Exit criteria                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **1. Core**               | Next.js scaffold, design tokens, theme, shadcn primitives, app shell (bottom nav and sidebar), Supabase clients, auth (email + magic link; OAuth optional), onboarding (skippable steps), profile basics, Home dashboard v1 (greeting, check-in, affirmation, goals), base migrations and RLS, CI | Typecheck, lint and build pass; pgTAP RLS tests pass; Playwright: sign-up → onboarding → check-in |
+| **2. Journey**            | Journal (CRUD, tags, search, calendar, favourites, images), mood and sleep tracking, goals, daily journey items (complete, skip, reschedule, save), progress charts                                                                                                                               | Journal privacy tests (user B can't read user A's entries); completion flows covered by E2E tests |
+| **3. AI**                 | Gateway, Companion chat (streaming, persisted), consent UI, journal insights, daily recommendations, programme generation saved to Journey, pgvector RAG                                                                                                                                          | Mocked-provider unit tests; consent enforcement tests; rate-limit tests                           |
+| **4. Studios**            | Breathing visualiser, meditation, yoga, sleep, sound player (timer, Media Session API)                                                                                                                                                                                                            | Player and timer tests; responsive checks                                                         |
+| **5. Nutrition**          | Recipes, food diary, AI meal planner, shopping lists, allergy validation                                                                                                                                                                                                                          | Allergy-conflict tests that must never pass a conflicting food                                    |
+| **6. Discovery**          | Library and CMS fields, news feed (scheduled ingest), podcasts (Apple and Spotify search, external links), natural therapies (with evidence levels), affirmations and shareable cards                                                                                                             | Ingest jobs tested against recorded fixtures                                                      |
+| **7. Engagement + admin** | Challenges (no punitive streaks), nature and detox, admin portal (all content types, uploads, draft/publish/archive, users)                                                                                                                                                                       | Admin route and RLS denial tests for ordinary users                                               |
+| **8. Production**         | Security review, policy audit, performance, accessibility, Vercel environments, migration runbook, data export and deletion verification                                                                                                                                                          | Release checklist signed off                                                                      |
 
 Each phase ends with a report of what was built, files and migrations, configuration needed, test results and a confirmed green build, as the spec requires.
 
 ## 4. Required credentials & external setup
 
-| Need | Variable(s) | Needed by | Notes |
-|---|---|---|---|
-| Supabase project (dev; later preview and prod) | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only), `SUPABASE_DB_PASSWORD` / access token for migrations | Phase 1 deploy (local dev and tests can run on a local Supabase) | Enable the `pgvector` extension by Phase 3 |
-| Vercel project | Linked repo; environment variables per environment | Phase 1 deploy | Preview to dev DB; production to prod DB |
-| Anthropic API | `ANTHROPIC_API_KEY`, `AI_PROVIDER`, `AI_MODEL` | Phase 3 | Embeddings need a provider too (Voyage or OpenAI), so a second key is likely |
-| Email (auth mail) | Supabase SMTP, e.g. Resend | Before real users | Supabase's built-in mailer is rate-limited |
-| Podcasts | Apple iTunes Search (no key); `SPOTIFY_CLIENT_ID` / `SECRET` | Phase 6 | Metadata and external links only, no in-app streaming of third-party audio |
-| News and research | e.g. PubMed E-utilities (`NCBI_API_KEY`, optional), Europe PMC (no key), curated RSS list | Phase 6 | Source list needs your editorial approval |
-| Nutrition data | USDA FoodData Central (`FDC_API_KEY`) or Edamam | Phase 5 | |
-| Speech-to-text / text-to-speech | Browser Web Speech first (no key); optional server provider | Phase 2 / 4 | |
-| Photography | Your own library, or the Unsplash API (`UNSPLASH_ACCESS_KEY`) with attribution | Phase 1 | No real photography exists in the reference |
-| Media (video and audio) | Supabase Storage; optionally Mux or Cloudflare Stream for video | Phase 4 | Large yoga video is better on a video host |
-| Apple Health | Not possible from a web app | — | Needs a native iOS companion; documented as future work |
+| Need                                           | Variable(s)                                                                                                                                                  | Needed by                                                        | Notes                                                                        |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Supabase project (dev; later preview and prod) | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only), `SUPABASE_DB_PASSWORD` / access token for migrations | Phase 1 deploy (local dev and tests can run on a local Supabase) | Enable the `pgvector` extension by Phase 3                                   |
+| Vercel project                                 | Linked repo; environment variables per environment                                                                                                           | Phase 1 deploy                                                   | Preview to dev DB; production to prod DB                                     |
+| Anthropic API                                  | `ANTHROPIC_API_KEY`, `AI_PROVIDER`, `AI_MODEL`                                                                                                               | Phase 3                                                          | Embeddings need a provider too (Voyage or OpenAI), so a second key is likely |
+| Email (auth mail)                              | Supabase SMTP, e.g. Resend                                                                                                                                   | Before real users                                                | Supabase's built-in mailer is rate-limited                                   |
+| Podcasts                                       | Apple iTunes Search (no key); `SPOTIFY_CLIENT_ID` / `SECRET`                                                                                                 | Phase 6                                                          | Metadata and external links only, no in-app streaming of third-party audio   |
+| News and research                              | e.g. PubMed E-utilities (`NCBI_API_KEY`, optional), Europe PMC (no key), curated RSS list                                                                    | Phase 6                                                          | Source list needs your editorial approval                                    |
+| Nutrition data                                 | USDA FoodData Central (`FDC_API_KEY`) or Edamam                                                                                                              | Phase 5                                                          |                                                                              |
+| Speech-to-text / text-to-speech                | Browser Web Speech first (no key); optional server provider                                                                                                  | Phase 2 / 4                                                      |                                                                              |
+| Photography                                    | Your own library, or the Unsplash API (`UNSPLASH_ACCESS_KEY`) with attribution                                                                               | Phase 1                                                          | No real photography exists in the reference                                  |
+| Media (video and audio)                        | Supabase Storage; optionally Mux or Cloudflare Stream for video                                                                                              | Phase 4                                                          | Large yoga video is better on a video host                                   |
+| Apple Health                                   | Not possible from a web app                                                                                                                                  | —                                                                | Needs a native iOS companion; documented as future work                      |
 
 ## 5. Risks & open decisions
 
