@@ -20,14 +20,15 @@ Local auth emails (magic links, password resets) are caught by Mailpit at http:/
 
 ## Scripts
 
-| Script             | What it does                                                 |
-| ------------------ | ------------------------------------------------------------ |
-| `npm run check`    | Typecheck, lint, unit tests                                  |
-| `npm test`         | Unit tests (Vitest)                                          |
-| `npm run test:db`  | Row Level Security tests (pgTAP, needs local Supabase)       |
-| `npm run test:e2e` | End-to-end tests (Playwright; run `npm run build` first)     |
-| `npm run db:reset` | Rebuild the local database from migrations + `seed.sql`      |
-| `npm run db:types` | Regenerate `src/types/database.ts` after changing migrations |
+| Script                   | What it does                                                                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| `npm run check`          | Typecheck, lint, unit tests                                                                         |
+| `npm test`               | Unit tests (Vitest)                                                                                 |
+| `npm run test:db`        | Row Level Security tests (pgTAP, needs local Supabase)                                              |
+| `npm run test:e2e`       | End-to-end tests (Playwright; run `npm run build` first)                                            |
+| `npm run db:reset`       | Rebuild the local database from migrations + `seed.sql`                                             |
+| `npm run db:types`       | Regenerate `src/types/database.ts` after changing migrations                                        |
+| `npm run db:dev-publish` | **Local only.** Publish the draft seed content so the app can be previewed (refuses non-local URLs) |
 
 To use an already-installed Chromium for E2E instead of `npx playwright install`, set `PLAYWRIGHT_CHROMIUM_PATH`.
 
@@ -62,6 +63,7 @@ Rules the code follows:
 - **Input is validated with Zod** before it reaches the database. "Today" is always computed on the server in the member's own timezone.
 - **Cache Components is on.** Anything that reads the session sits inside `<Suspense>`, and `createSupabaseServerClient` calls `io()` so auth's clock reads never happen during prerendering.
 - **Content honesty.** Seed content is inserted as `draft` and must be published by an editor. Features not yet built are labelled "Coming soon" and are never faked.
+- **Private files.** Journal photos live in the private `journal-media` bucket under `<user_id>/<entry_id>/`, are served only through short-lived signed URLs, and are deleted with their entry or account.
 
 ## Environment variables
 
