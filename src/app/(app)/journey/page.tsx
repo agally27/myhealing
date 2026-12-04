@@ -13,6 +13,7 @@ import { toPlanItems } from "@/features/journey/plan-items";
 import { listJourneyItems, listPublishedActivities } from "@/features/journey/server/service";
 import { formatLongDate, localDateKey } from "@/lib/dates";
 import { routes } from "@/lib/routes";
+import { aiStatus } from "@/server/ai/provider";
 import { requireMember } from "@/server/auth/session";
 import { createSupabaseServerClient } from "@/server/db/server";
 
@@ -36,6 +37,7 @@ async function JourneyToday() {
     getGlasses(supabase, user.id, today),
     listPublishedActivities(supabase),
   ]);
+  const companion = aiStatus().available;
   const done = items.filter((i) => i.status === "completed");
   const minutes = done.reduce((sum, i) => sum + i.activity!.duration_minutes, 0);
 
@@ -45,7 +47,14 @@ async function JourneyToday() {
         eyebrow={formatLongDate(now, profile.timezone)}
         title="Today's journey"
         description="A small, gentle plan shaped by your goals, your check-in and the time you have."
-        actions={items.length > 0 ? <PlanMyDayButton label="Suggest more" variant="outline" /> : null}
+        actions={
+          items.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              <PlanMyDayButton label="Suggest more" variant="outline" />
+              {companion ? <PlanMyDayButton label="Ask your companion" variant="outline" mode="companion" /> : null}
+            </div>
+          ) : null
+        }
       />
       <div className="grid gap-5 lg:grid-cols-5">
         <Card className="lg:col-span-3" aria-labelledby="plan-title">
@@ -71,7 +80,12 @@ async function JourneyToday() {
                 icon={CalendarCheck}
                 title="Ready when you are"
                 description="We'll suggest a few short activities. A check-in first helps us match your energy today."
-                action={<PlanMyDayButton />}
+                action={
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <PlanMyDayButton />
+                    {companion ? <PlanMyDayButton label="Plan with your companion" variant="outline" mode="companion" /> : null}
+                  </div>
+                }
               />
             )}
             {catalogue.length > 0 ? (

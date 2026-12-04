@@ -19,6 +19,8 @@ export const routes = {
   saved: "/journey/saved",
   explore: "/explore",
   companion: "/companion",
+  companionReflections: "/companion/reflections",
+  companionProgrammes: "/companion/programmes",
   profile: "/profile",
   profileDetails: "/profile/details",
   profilePreferences: "/profile/preferences",
@@ -45,6 +47,8 @@ export const guestOnlyPaths = [routes.landing, routes.signIn, routes.signUp] as 
 
 export const journalEntryPath = (id: string) => `${routes.journal}/${id}`;
 export const activityPath = (slug: string) => `${routes.activities}/${slug}`;
+export const conversationPath = (id: string) => `${routes.companion}?c=${id}`;
+export const programmePath = (id: string) => `${routes.companionProgrammes}/${id}`;
 
 export function isProtectedPath(pathname: string) {
   return protectedPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

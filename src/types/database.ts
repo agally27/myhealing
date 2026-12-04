@@ -158,6 +158,107 @@ export type Database = {
         };
         Relationships: [];
       };
+      ai_conversations: {
+        Row: {
+          created_at: string;
+          id: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          title?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      ai_insights: {
+        Row: {
+          content: NonNullable<Json>;
+          created_at: string;
+          entry_count: number;
+          id: string;
+          kind: string;
+          period_end: string;
+          period_start: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content: NonNullable<Json>;
+          created_at?: string;
+          entry_count: number;
+          id?: string;
+          kind: string;
+          period_end: string;
+          period_start: string;
+          user_id: string;
+        };
+        Update: {
+          content?: NonNullable<Json>;
+          created_at?: string;
+          entry_count?: number;
+          id?: string;
+          kind?: string;
+          period_end?: string;
+          period_start?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      ai_messages: {
+        Row: {
+          content: string;
+          context_scopes: string[];
+          conversation_id: string;
+          created_at: string;
+          flagged_support: boolean;
+          id: string;
+          role: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content: string;
+          context_scopes?: string[];
+          conversation_id: string;
+          created_at?: string;
+          flagged_support?: boolean;
+          id?: string;
+          role: string;
+          user_id: string;
+        };
+        Update: {
+          content?: string;
+          context_scopes?: string[];
+          conversation_id?: string;
+          created_at?: string;
+          flagged_support?: boolean;
+          id?: string;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_user_id_fkey";
+            columns: ["conversation_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "ai_conversations";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
       ai_permissions: {
         Row: {
           allow_activity: boolean;
@@ -195,6 +296,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      ai_requests: {
+        Row: {
+          completed_at: string | null;
+          context_scopes: string[];
+          created_at: string;
+          id: string;
+          input_tokens: number | null;
+          kind: string;
+          model: string | null;
+          output_tokens: number | null;
+          status: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_at?: string | null;
+          context_scopes?: string[];
+          created_at?: string;
+          id?: string;
+          input_tokens?: number | null;
+          kind: string;
+          model?: string | null;
+          output_tokens?: number | null;
+          status?: string;
+          user_id: string;
+        };
+        Update: {
+          completed_at?: string | null;
+          context_scopes?: string[];
+          created_at?: string;
+          id?: string;
+          input_tokens?: number | null;
+          kind?: string;
+          model?: string | null;
+          output_tokens?: number | null;
+          status?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       audit_log: {
         Row: {
           action: string;
@@ -223,6 +364,40 @@ export type Database = {
           entity_id?: string | null;
           id?: string;
           metadata?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
+      content_embeddings: {
+        Row: {
+          chunk: string;
+          chunk_index: number;
+          content_id: string;
+          content_type: string;
+          embedding: string;
+          id: string;
+          model: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          chunk: string;
+          chunk_index?: number;
+          content_id: string;
+          content_type: string;
+          embedding: string;
+          id?: string;
+          model: string;
+          updated_at?: string;
+        };
+        Update: {
+          chunk?: string;
+          chunk_index?: number;
+          content_id?: string;
+          content_type?: string;
+          embedding?: string;
+          id?: string;
+          model?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -464,6 +639,7 @@ export type Database = {
           created_at: string;
           id: string;
           position: number;
+          programme_id: string | null;
           reason: string | null;
           rescheduled_from: string | null;
           scheduled_date: string;
@@ -479,6 +655,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           position?: number;
+          programme_id?: string | null;
           reason?: string | null;
           rescheduled_from?: string | null;
           scheduled_date: string;
@@ -493,6 +670,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           position?: number;
+          programme_id?: string | null;
           reason?: string | null;
           rescheduled_from?: string | null;
           scheduled_date?: string;
@@ -507,6 +685,13 @@ export type Database = {
             columns: ["activity_id"];
             isOneToOne: false;
             referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "journey_items_programme_id_fkey";
+            columns: ["programme_id"];
+            isOneToOne: false;
+            referencedRelation: "programmes";
             referencedColumns: ["id"];
           },
         ];
@@ -536,6 +721,95 @@ export type Database = {
           onboarding_completed_at?: string | null;
           timezone?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      programme_days: {
+        Row: {
+          activity_id: string | null;
+          day_number: number;
+          guidance: string;
+          id: string;
+          programme_id: string;
+          title: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id?: string | null;
+          day_number: number;
+          guidance: string;
+          id?: string;
+          programme_id: string;
+          title: string;
+          user_id: string;
+        };
+        Update: {
+          activity_id?: string | null;
+          day_number?: number;
+          guidance?: string;
+          id?: string;
+          programme_id?: string;
+          title?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "programme_days_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "programme_days_programme_id_user_id_fkey";
+            columns: ["programme_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "programmes";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      programmes: {
+        Row: {
+          created_at: string;
+          duration_days: number;
+          focus: string | null;
+          id: string;
+          source: string;
+          start_date: string | null;
+          status: string;
+          summary: string;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          duration_days: number;
+          focus?: string | null;
+          id?: string;
+          source?: string;
+          start_date?: string | null;
+          status?: string;
+          summary: string;
+          title: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          duration_days?: number;
+          focus?: string | null;
+          id?: string;
+          source?: string;
+          start_date?: string | null;
+          status?: string;
+          summary?: string;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
         };
         Relationships: [];
       };
@@ -692,6 +966,11 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      claim_ai_request: { Args: { p_daily_limit: number; p_kind: string; p_scopes: string[] }; Returns: string };
+      complete_ai_request: {
+        Args: { p_id: string; p_input_tokens: number; p_model: string; p_output_tokens: number; p_status: string };
+        Returns: undefined;
+      };
       daily_affirmation: {
         Args: { for_date: string };
         Returns: {
@@ -713,6 +992,15 @@ export type Database = {
         };
       };
       has_role: { Args: { required: Database["public"]["Enums"]["app_role"] }; Returns: boolean };
+      match_content: {
+        Args: { match_count?: number; query_embedding: string };
+        Returns: {
+          chunk: string;
+          content_id: string;
+          content_type: string;
+          similarity: number;
+        }[];
+      };
       set_journal_entry_tags: { Args: { p_entry_id: string; p_tags: string[] }; Returns: undefined };
     };
     Enums: {

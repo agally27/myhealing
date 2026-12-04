@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, Check, Clock, MoreHorizontal, SkipForward, Sparkles, Trash2, Undo2 } from "lucide-react";
+import { CalendarClock, Check, Clock, MessageCircleHeart, MoreHorizontal, SkipForward, Sparkles, Trash2, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { useOptimistic, useTransition } from "react";
 import { toast } from "sonner";
@@ -19,6 +19,7 @@ import { activityPath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import {
   planMyDayAction,
+  planWithCompanionAction,
   removeJourneyItemAction,
   rescheduleJourneyItemAction,
   setJourneyItemStatusAction,
@@ -160,19 +161,23 @@ export function JourneyPlan({ items, compact = false }: { items: PlanItem[]; com
 export function PlanMyDayButton({
   label = "Plan my day",
   variant = "default",
+  mode = "rules",
 }: {
   label?: string;
   variant?: "default" | "secondary" | "outline";
+  /** "companion" asks the AI companion to choose (falls back to the rule-based plan). */
+  mode?: "rules" | "companion";
 }) {
   const [pending, startTransition] = useTransition();
+  const action = mode === "companion" ? planWithCompanionAction : planMyDayAction;
   return (
     <Button
       variant={variant}
       disabled={pending}
       aria-busy={pending || undefined}
-      onClick={() => startTransition(async () => report(await planMyDayAction()))}
+      onClick={() => startTransition(async () => report(await action()))}
     >
-      <Sparkles aria-hidden="true" />
+      {mode === "companion" ? <MessageCircleHeart aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
       {pending ? "Planning…" : label}
     </Button>
   );

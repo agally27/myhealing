@@ -160,19 +160,28 @@ export function scoreActivity(activity: PlannerActivity, input: PlannerInput): {
   return { score, reason: reasons[0]?.text ?? "A gentle practice for today" };
 }
 
+export function planningBudget(input: Pick<PlannerInput, "dailyMinutes">) {
+  return input.dailyMinutes && input.dailyMinutes > 0 ? input.dailyMinutes : DEFAULT_DAILY_MINUTES;
+}
+
+/** Every eligible activity, best first (deterministic tiebreak per day). */
+export function rankActivities(input: PlannerInput): PlannedSuggestion[] {
+  const excluded = new Set(input.alreadyPlanned ?? []);
+  return input.activities
+    .filter((a) => !excluded.has(a.id))
+    .map((activity) => ({ activity, ...scoreActivity(activity, input), tie: stableHash(input.date + activity.slug) }))
+    .sort((a, b) => b.score - a.score || a.tie - b.tie)
+    .map(({ activity, score, reason }) => ({ activity, score, reason }));
+}
+
 /**
  * Choose a small, varied plan: highest scores first, one activity per
  * category, within the member's daily time budget.
  */
 export function planDay(input: PlannerInput): PlannedSuggestion[] {
-  const budget = input.dailyMinutes && input.dailyMinutes > 0 ? input.dailyMinutes : DEFAULT_DAILY_MINUTES;
+  const budget = planningBudget(input);
   const maxItems = input.maxItems ?? 4;
-  const excluded = new Set(input.alreadyPlanned ?? []);
-
-  const ranked = input.activities
-    .filter((a) => !excluded.has(a.id))
-    .map((activity) => ({ activity, ...scoreActivity(activity, input), tie: stableHash(input.date + activity.slug) }))
-    .sort((a, b) => b.score - a.score || a.tie - b.tie);
+  const ranked = rankActivities(input);
 
   const chosen: PlannedSuggestion[] = [];
   const usedCategories = new Set<string>();

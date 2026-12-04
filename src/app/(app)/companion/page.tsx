@@ -1,43 +1,31 @@
-import { CalendarRange, Lightbulb, MessageCircleHeart, NotebookPen } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import { z } from "zod";
 import { PageHeader } from "@/components/shared/page-header";
-import { UpcomingAreas } from "@/components/shared/upcoming-areas";
-import { routes } from "@/lib/routes";
+import { PageSkeleton } from "@/components/shared/page-skeleton";
+import { CompanionWorkspace } from "@/features/companion/components/workspace";
 
 export const metadata: Metadata = { title: "AI Companion" };
 
-const areas = [
-  {
-    title: "Conversations",
-    description: "Talk things through with a calm, supportive companion.",
-    icon: MessageCircleHeart,
-  },
-  { title: "Personal programmes", description: "Routines and multi-day plans made around you.", icon: CalendarRange },
-  {
-    title: "Journal reflections",
-    description: "Gentle themes from your journal, only if you allow it.",
-    icon: NotebookPen,
-  },
-  { title: "Recommendations", description: "Practices and reading suited to how you're feeling.", icon: Lightbulb },
-];
+const searchSchema = z.object({ c: z.uuid().optional().catch(undefined) });
 
-export default function CompanionPage() {
+export default function CompanionPage({ searchParams }: PageProps<"/companion">) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <PageHeader
         eyebrow="AI Companion"
-        title="Guidance that knows you, with your permission"
-        description="Your companion will only ever use what you've chosen to share."
+        title="Talk it through"
+        description="A calm, supportive companion that only uses what you've chosen to share. Wellbeing support — never diagnosis or treatment."
       />
-      <UpcomingAreas areas={areas} note="Your companion is being built. Your privacy choices are already in place." />
-      <p className="text-sm text-muted-foreground">
-        Review what it may use in{" "}
-        <Link href={routes.profilePrivacy} className="font-semibold text-primary hover:underline">
-          Profile → Privacy & AI
-        </Link>
-        . The companion offers wellbeing support, never medical diagnosis or treatment.
-      </p>
+      <Suspense fallback={<PageSkeleton />}>
+        <Workspace searchParams={searchParams} />
+      </Suspense>
     </div>
   );
+}
+
+async function Workspace({ searchParams }: Pick<PageProps<"/companion">, "searchParams">) {
+  const raw = await searchParams;
+  const { c } = searchSchema.parse({ c: Array.isArray(raw.c) ? raw.c[0] : raw.c });
+  return <CompanionWorkspace conversationId={c} />;
 }

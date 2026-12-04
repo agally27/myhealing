@@ -37,5 +37,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    // E2E always uses the simulated AI provider: tests must never call (or pay for) a real model.
+    env: { AI_PROVIDER: "mock", AI_DAILY_LIMIT: "30" },
   },
 });
