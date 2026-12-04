@@ -89,7 +89,8 @@ async function planToday(mode: "rules" | "companion"): Promise<ActionResult> {
           message = "Your companion couldn't find a better fit, so here's a gentle plan for today.";
         }
       } catch (err) {
-        if (err instanceof AiError && (err.code === "rate_limited" || err.code === "unconfigured")) return fail(err.message);
+        if (err instanceof AiError && (err.code === "rate_limited" || err.code === "unconfigured"))
+          return fail(err.message);
         message = "Your companion couldn't plan right now, so here's a gentle plan for today.";
       }
     }
@@ -119,7 +120,9 @@ async function companionPlan(
     prompt: `Choose up to ${maxItems} activities for today (${input.date}, ${dayPartForPlanning(input.localHour)}). Total time budget: ${budget} minutes. Pick at most one per category.\n\nCandidates:\n${describeCandidates(candidates)}`,
     schema: aiPlanSchema,
     simulate: () => ({
-      picks: candidates.slice(0, maxItems).map((c) => ({ slug: c.activity.slug, reason: "Simulated pick (test mode)" })),
+      picks: candidates
+        .slice(0, maxItems)
+        .map((c) => ({ slug: c.activity.slug, reason: "Simulated pick (test mode)" })),
     }),
   });
   return applyAiPlan(plan, candidates, { budget, maxItems });

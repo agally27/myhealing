@@ -15,7 +15,11 @@ function report(res: ActionResult) {
 export function GenerateInsightButton({ label = "Reflect on my last two weeks" }: { label?: string }) {
   const [pending, startTransition] = useTransition();
   return (
-    <Button disabled={pending} aria-busy={pending || undefined} onClick={() => startTransition(async () => report(await generateInsightAction()))}>
+    <Button
+      disabled={pending}
+      aria-busy={pending || undefined}
+      onClick={() => startTransition(async () => report(await generateInsightAction()))}
+    >
       <NotebookPen aria-hidden="true" />
       {pending ? "Reflecting…" : label}
     </Button>

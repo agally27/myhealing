@@ -30,7 +30,9 @@ async function send(page: import("@playwright/test").Page, text: string) {
 test("chat streams a reply, uses only shared data, persists and can be deleted", async ({ page }) => {
   const member = await createMember();
   await grant(member.id, { allow_mood: true });
-  await admin.from("daily_checkins").insert({ user_id: member.id, checkin_date: today(), mood: 2, energy: 2, stress: 4 });
+  await admin
+    .from("daily_checkins")
+    .insert({ user_id: member.id, checkin_date: today(), mood: 2, energy: 2, stress: 4 });
   await signIn(page, member.email);
 
   await page.goto("/companion");
@@ -50,7 +52,9 @@ test("chat streams a reply, uses only shared data, persists and can be deleted",
   // Persisted: survives a reload and appears in the conversation list.
   await page.reload();
   await expect(page.getByRole("log").getByText("I'm feeling flat this week", { exact: true })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Your conversations" }).getByText("I'm feeling flat this week")).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Your conversations" }).getByText("I'm feeling flat this week"),
+  ).toBeVisible();
 
   await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("button", { name: "Delete conversation" }).click();
@@ -111,6 +115,97 @@ test("the daily AI allowance is enforced", async ({ page }) => {
   await send(page, "Hello there");
   await expect(page.getByText(/reached today's AI allowance/)).toBeVisible();
   await expect(page.getByLabel("Message the companion")).toHaveValue("Hello there");
-  const { count } = await admin.from("ai_conversations").select("id", { count: "exact", head: true }).eq("user_id", member.id);
+  const { count } = await admin
+    .from("ai_conversations")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", member.id);
   expect(count).toBe(0);
+});
+
+test.describe("companion features", () => {
+  test.beforeAll(async () => {
+    const { error } = await admin.from("activities").upsert(
+      {
+        slug: "e2e-companion-breath",
+        title: "E2E companion breathing",
+        summary: "Breathe slowly.",
+        instructions: "Step one.",
+        category: "breathing",
+        duration_minutes: 3,
+        status: "published",
+        published_at: new Date().toISOString(),
+      },
+      { onConflict: "slug" },
+    );
+    if (error) throw error;
+  });
+
+  test("journal reflections need permission and never use private entries", async ({ page }) => {
+    const member = await createMember();
+    await admin.from("journal_entries").insert([
+      { user_id: member.id, entry_date: today(), body: "Shared one", is_private: false },
+      { user_id: member.id, entry_date: today(), body: "Shared two", is_private: false },
+      { user_id: member.id, entry_date: today(), body: "Secret", is_private: true },
+    ]);
+    await signIn(page, member.email);
+
+    await page.goto("/companion/reflections");
+    await expect(page.getByText("Your journal stays private")).toBeVisible();
+
+    await grant(member.id, { allow_journal: true });
+    await page.reload();
+    await page.getByRole("button", { name: "Reflect on my last two weeks" }).click();
+    await expect(page.getByText("Based on 2 entries", { exact: true })).toBeVisible();
+    await expect(page.getByText("Test mode", { exact: true })).toBeVisible();
+    expect(await lastRequestScopes(member.id)).toEqual({ context_scopes: ["journal"], status: "completed" });
+
+    await page.getByRole("button", { name: "Delete" }).click();
+    await expect(page.getByText("No reflections yet")).toBeVisible();
+  });
+
+  test("a programme can be created, started onto the journey and deleted", async ({ page }) => {
+    const member = await createMember();
+    await signIn(page, member.email);
+    await page.goto("/companion/programmes");
+    await page.getByLabel("What would you like to focus on?").fill("Calmer evenings");
+    await page.getByLabel("7 days").check();
+    await page.getByRole("button", { name: "Create programme" }).click();
+
+    await expect(page).toHaveURL(/\/companion\/programmes\/[0-9a-f-]{36}$/);
+    await expect(page.getByRole("heading", { name: "[Simulated] Calmer evenings" })).toBeVisible();
+    await expect(page.getByText(/^Day \d: Simulated day/)).toHaveCount(7);
+
+    await page.getByRole("button", { name: "Start today" }).click();
+    await expect(page.getByText("Programme started.")).toBeVisible();
+    await expect(page.locator('[aria-current="date"]')).toContainText("Day 1");
+    const { data: items } = await admin.from("journey_items").select("source").eq("user_id", member.id);
+    expect(items?.length).toBe(7);
+    expect(items?.every((i) => i.source === "programme")).toBe(true);
+
+    const exported = await (await page.request.get("/api/account/export")).json();
+    expect(exported.version).toBe(3);
+    expect(exported.programmes.days).toHaveLength(7);
+    expect(exported.aiCompanion.requestLog).toHaveLength(1);
+
+    await page.getByRole("button", { name: "Delete" }).click();
+    await page.getByRole("button", { name: "Delete programme" }).click();
+    await expect(page).toHaveURL(/\/companion\/programmes$/);
+    await expect(page.getByText("No programmes yet")).toBeVisible();
+    const { count } = await admin
+      .from("journey_items")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", member.id);
+    expect(count).toBe(0);
+  });
+
+  test("the companion can plan today, recorded against the allowance", async ({ page }) => {
+    const member = await createMember();
+    await admin.from("user_preferences").update({ daily_minutes: 30 }).eq("user_id", member.id);
+    await signIn(page, member.email);
+    await page.goto("/journey");
+    await page.getByRole("button", { name: "Plan with your companion" }).click();
+    await expect(page.getByText("Your companion has planned today for you.")).toBeVisible();
+    await expect(page.getByText("Simulated pick (test mode)").first()).toBeVisible();
+    expect(await lastRequestScopes(member.id)).toEqual({ context_scopes: [], status: "completed" });
+  });
 });

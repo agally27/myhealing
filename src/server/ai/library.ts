@@ -30,7 +30,10 @@ export async function loadLibrary(supabase: SupabaseServerClient): Promise<Libra
 export function formatLibrary(library: LibraryActivity[]): string {
   if (!library.length) return "<library>\nThe activity library is currently empty.\n</library>";
   return `<library>\nmyhealing activity library (published):\n${library
-    .map((a) => `- ${a.title} [slug: ${a.slug}; ${a.category}; ${a.duration_minutes} min; ${a.energy_required} energy; best ${a.best_time}]: ${a.summary}`)
+    .map(
+      (a) =>
+        `- ${a.title} [slug: ${a.slug}; ${a.category}; ${a.duration_minutes} min; ${a.energy_required} energy; best ${a.best_time}]: ${a.summary}`,
+    )
     .join("\n")}\n</library>`;
 }
 

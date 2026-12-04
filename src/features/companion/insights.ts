@@ -27,7 +27,10 @@ export function normaliseInsight(insight: Insight): Insight {
       .filter((t) => t.title.trim() && t.observation.trim())
       .slice(0, 4)
       .map((t) => ({ title: clip(t.title, 80), observation: clip(t.observation, 300) })),
-    suggestions: insight.suggestions.filter((s) => s.trim()).slice(0, 3).map((s) => clip(s, 200)),
+    suggestions: insight.suggestions
+      .filter((s) => s.trim())
+      .slice(0, 3)
+      .map((s) => clip(s, 200)),
     needsSupport: insight.needsSupport,
   };
 }
@@ -49,7 +52,9 @@ export function formatEntriesForInsight(entries: Entry[]): string {
 export function simulatedInsight(entryCount: number): Insight {
   return {
     summary: `[Simulated reflection — test mode] Based on ${entryCount} entries. No real analysis has been done.`,
-    themes: [{ title: "Simulated theme", observation: "This placeholder stands in while no AI provider is connected." }],
+    themes: [
+      { title: "Simulated theme", observation: "This placeholder stands in while no AI provider is connected." },
+    ],
     suggestions: ["Simulated suggestion: take a few slow breaths."],
     needsSupport: false,
   };

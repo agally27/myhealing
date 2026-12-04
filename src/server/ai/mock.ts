@@ -15,7 +15,9 @@ export function createMockProvider(): AiProvider {
 
     async *streamChat({ system, messages }) {
       const last = messages.at(-1)?.content ?? "";
-      const shared = system.context ? "I can see the information you chose to share." : "You haven't shared any data with me.";
+      const shared = system.context
+        ? "I can see the information you chose to share."
+        : "You haven't shared any data with me.";
       const text = `${SIMULATED_PREFIX} You said: "${last.slice(0, 80)}". ${shared} This placeholder stands in for the companion while no AI provider is connected.`;
       for (const word of text.split(/(?<= )/)) {
         await new Promise((resolve) => setTimeout(resolve, 5));

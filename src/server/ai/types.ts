@@ -8,8 +8,7 @@ export type SystemPrompt = { stable: string; library?: string; context?: string 
 export type Usage = { inputTokens: number; outputTokens: number };
 
 export type StreamEvent =
-  | { type: "text"; text: string }
-  | { type: "done"; text: string; stopReason: string; model: string; usage: Usage };
+  { type: "text"; text: string } | { type: "done"; text: string; stopReason: string; model: string; usage: Usage };
 
 export type Effort = "low" | "medium" | "high";
 

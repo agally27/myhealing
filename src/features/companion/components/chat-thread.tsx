@@ -41,16 +41,12 @@ function Formatted({ text }: { text: string }) {
   return (
     <>
       {text.split(/\n{2,}/).map((paragraph, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: static split of immutable text
         <p key={i} className="whitespace-pre-wrap">
-          {paragraph.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
-            part.startsWith("**") && part.endsWith("**") ? (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static split of immutable text
-              <strong key={j}>{part.slice(2, -2)}</strong>
-            ) : (
-              part
-            ),
-          )}
+          {paragraph
+            .split(/(\*\*[^*]+\*\*)/g)
+            .map((part, j) =>
+              part.startsWith("**") && part.endsWith("**") ? <strong key={j}>{part.slice(2, -2)}</strong> : part,
+            )}
         </p>
       ))}
     </>
@@ -85,6 +81,7 @@ export function ChatThread({
     }
   }
   const endRef = useRef<HTMLDivElement>(null);
+  const localCounter = useRef(0);
   const showSupport = messages.some((m) => m.support);
 
   useEffect(() => {
@@ -100,8 +97,9 @@ export function ChatThread({
     setPending(true);
     setError(null);
     setInput("");
-    const userId = `local-user-${Date.now()}`;
-    const assistantId = `local-assistant-${Date.now()}`;
+    localCounter.current += 1;
+    const userId = `local-user-${localCounter.current}`;
+    const assistantId = `local-assistant-${localCounter.current}`;
     setMessages((current) => [
       ...current,
       { id: userId, role: "user", content: message, scopes: [], support: false },
@@ -143,7 +141,11 @@ export function ChatThread({
             }
             setMessages((current) =>
               current.map((m) =>
-                m.id === userId ? { ...m, support: event.support } : m.id === assistantId ? { ...m, scopes: event.scopes } : m,
+                m.id === userId
+                  ? { ...m, support: event.support }
+                  : m.id === assistantId
+                    ? { ...m, scopes: event.scopes }
+                    : m,
               ),
             );
           } else if (event.type === "text") {
@@ -186,8 +188,10 @@ export function ChatThread({
               <Sparkles className="size-5" aria-hidden="true" />
             </span>
             <div className="space-y-1">
-              <p className="font-semibold">What's on your mind?</p>
-              <p className="text-sm text-muted-foreground">Talk something through, or ask for a gentle idea for today.</p>
+              <p className="font-semibold">What’s on your mind?</p>
+              <p className="text-sm text-muted-foreground">
+                Talk something through, or ask for a gentle idea for today.
+              </p>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
               {starters.map((starter) => (
@@ -219,14 +223,18 @@ export function ChatThread({
               {m.role === "assistant" && m.scopes.length > 0 && m.status !== "streaming" ? (
                 <p className="text-xs text-muted-foreground">
                   Drew on your{" "}
-                  {m.scopes.map((s) => scopeShortLabel[s as ContextScope] ?? contextScopeLabels[s as ContextScope] ?? s).join(", ")}
+                  {m.scopes
+                    .map((s) => scopeShortLabel[s as ContextScope] ?? contextScopeLabels[s as ContextScope] ?? s)
+                    .join(", ")}
                 </p>
               ) : null}
             </div>
           </div>
         ))}
 
-        {showSupport ? <SupportResources intro="If things feel heavy right now, you don't have to manage alone." /> : null}
+        {showSupport ? (
+          <SupportResources intro="If things feel heavy right now, you don't have to manage alone." />
+        ) : null}
         <div ref={endRef} />
       </div>
 

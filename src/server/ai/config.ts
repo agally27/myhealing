@@ -37,7 +37,13 @@ export function resolveAiConfig(env: EnvLike): AiConfig {
   }
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) return { status: "unconfigured", reason: "No AI API key is configured yet." };
-  return { status: "ready", provider: "anthropic", apiKey, model: env.AI_MODEL?.trim() || DEFAULT_AI_MODEL, dailyLimit };
+  return {
+    status: "ready",
+    provider: "anthropic",
+    apiKey,
+    model: env.AI_MODEL?.trim() || DEFAULT_AI_MODEL,
+    dailyLimit,
+  };
 }
 
 let cached: AiConfig | undefined;

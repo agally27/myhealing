@@ -20,15 +20,16 @@ Local auth emails (magic links, password resets) are caught by Mailpit at http:/
 
 ## Scripts
 
-| Script                   | What it does                                                                                        |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| `npm run check`          | Typecheck, lint, unit tests                                                                         |
-| `npm test`               | Unit tests (Vitest)                                                                                 |
-| `npm run test:db`        | Row Level Security tests (pgTAP, needs local Supabase)                                              |
-| `npm run test:e2e`       | End-to-end tests (Playwright; run `npm run build` first)                                            |
-| `npm run db:reset`       | Rebuild the local database from migrations + `seed.sql`                                             |
-| `npm run db:types`       | Regenerate `src/types/database.ts` after changing migrations                                        |
-| `npm run db:dev-publish` | **Local only.** Publish the draft seed content so the app can be previewed (refuses non-local URLs) |
+| Script                   | What it does                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `npm run check`          | Typecheck, lint, unit tests                                                                            |
+| `npm test`               | Unit tests (Vitest)                                                                                    |
+| `npm run test:db`        | Row Level Security tests (pgTAP, needs local Supabase)                                                 |
+| `npm run test:e2e`       | End-to-end tests (Playwright; run `npm run build` first)                                               |
+| `npm run db:reset`       | Rebuild the local database from migrations + `seed.sql`                                                |
+| `npm run db:types`       | Regenerate `src/types/database.ts` after changing migrations                                           |
+| `npm run db:dev-publish` | **Local only.** Publish the draft seed content so the app can be previewed (refuses non-local URLs)    |
+| `npm run ai:embed`       | Embed published activities for companion retrieval (needs `VOYAGE_API_KEY`; `-- --dry-run` to preview) |
 
 To use an already-installed Chromium for E2E instead of `npx playwright install`, set `PLAYWRIGHT_CHROMIUM_PATH`.
 
@@ -63,18 +64,24 @@ Rules the code follows:
 - **Input is validated with Zod** before it reaches the database. "Today" is always computed on the server in the member's own timezone.
 - **Cache Components is on.** Anything that reads the session sits inside `<Suspense>`, and `createSupabaseServerClient` calls `io()` so auth's clock reads never happen during prerendering.
 - **Content honesty.** Seed content is inserted as `draft` and must be published by an editor. Features not yet built are labelled "Coming soon" and are never faked.
+- **AI only sees what the member allows.** Every model call goes through `src/server/ai/` (server-only). Context is loaded per granted permission (`features/companion/server/context.ts`), private journal entries are never read, at most three relevant journal excerpts are shared, and each request is logged in `ai_requests` with the data categories it used and counted against a rolling 24-hour allowance. Without an API key, AI features say they're not switched on. They never fake replies.
 - **Private files.** Journal photos live in the private `journal-media` bucket under `<user_id>/<entry_id>/`, are served only through short-lived signed URLs, and are deleted with their entry or account.
 
 ## Environment variables
 
 See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browser.
 
-| Variable                               | Where  | Notes                                      |
-| -------------------------------------- | ------ | ------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`                 | all    | Used for auth email redirect links         |
-| `NEXT_PUBLIC_SUPABASE_URL`             | all    |                                            |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | all    | Publishable (or legacy anon) key           |
-| `SUPABASE_SECRET_KEY`                  | server | **Secret.** Bypasses RLS. Never expose it. |
+| Variable                               | Where  | Notes                                                                                           |
+| -------------------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                 | all    | Used for auth email redirect links                                                              |
+| `NEXT_PUBLIC_SUPABASE_URL`             | all    |                                                                                                 |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | all    | Publishable (or legacy anon) key                                                                |
+| `SUPABASE_SECRET_KEY`                  | server | **Secret.** Bypasses RLS. Never expose it.                                                      |
+| `ANTHROPIC_API_KEY`                    | server | **Secret.** Enables the AI companion.                                                           |
+| `AI_PROVIDER`                          | server | `anthropic` (default) or `mock` (simulated replies for dev/tests; refused on Vercel production) |
+| `AI_MODEL`                             | server | Optional; defaults to `claude-opus-5-5`                                                         |
+| `AI_DAILY_LIMIT`                       | server | Optional; AI requests per member per rolling 24 hours (default 30)                              |
+| `VOYAGE_API_KEY`                       | server | Optional, **secret**. Embeddings for grounding answers in published content                     |
 
 ## Deploying (Supabase + Vercel)
 
@@ -83,7 +90,7 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
    - In Auth settings, enable email confirmation and set a minimum password length of 10 with letters and digits, matching `config.jsonc`.
    - Set the Site URL and redirect URLs to `https://<domain>/auth/callback`.
    - Configure custom SMTP (for example Resend) before real users arrive.
-2. **Vercel:** import the repo and set the four variables above per environment. Preview deployments should point at the dev Supabase project, and production at the production project.
+2. **Vercel:** import the repo and set the variables above per environment (the AI ones are optional). Preview deployments should point at the dev Supabase project, and production at the production project.
 3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
 4. **Roles:** grant an administrator or editor with SQL, never from the app:
    `insert into public.user_roles (user_id, role) values ('<uuid>', 'admin');`

@@ -14,7 +14,10 @@ export function SharingPanel({
   allowance?: { used: number; limit: number };
 }) {
   return (
-    <section aria-labelledby="sharing-heading" className="space-y-3 rounded-(--radius) border border-border p-4 text-sm">
+    <section
+      aria-labelledby="sharing-heading"
+      className="space-y-3 rounded-(--radius) border border-border p-4 text-sm"
+    >
       <h2 id="sharing-heading" className="font-semibold">
         What your companion can see
       </h2>

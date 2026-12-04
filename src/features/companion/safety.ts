@@ -12,7 +12,7 @@ const riskPatterns: readonly RegExp[] = [
   /\bbetter\s+off\s+(dead|without\s+me)\b/i,
   /\bno\s+(reason|point)\s+(to|in)\s+(live|living|going\s+on)\b/i,
   /\bself[-\s]?harm/i,
-  /\b(hurt|harm|cut|cutting)\s+my\s*self\b/i,
+  /\b(hurt|hurting|harm|harming|cut|cutting|burn|burning|starve|starving)\s+my\s*self\b/i,
   /\boverdos/i,
   /\bwant\s+to\s+die\b/i,
   /\b(hurt|kill)\s+(someone|somebody|him|her|them)\b/i,

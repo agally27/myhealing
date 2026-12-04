@@ -83,7 +83,9 @@ async function JourneyToday() {
                 action={
                   <div className="flex flex-wrap justify-center gap-2">
                     <PlanMyDayButton />
-                    {companion ? <PlanMyDayButton label="Plan with your companion" variant="outline" mode="companion" /> : null}
+                    {companion ? (
+                      <PlanMyDayButton label="Plan with your companion" variant="outline" mode="companion" />
+                    ) : null}
                   </div>
                 }
               />

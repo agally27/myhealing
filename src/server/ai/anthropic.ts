@@ -27,7 +27,8 @@ function textOf(message: BetaMessage) {
 }
 
 function translate(error: unknown): never {
-  if (error instanceof Anthropic.RateLimitError || error instanceof Anthropic.InternalServerError) throw aiError("unavailable");
+  if (error instanceof Anthropic.RateLimitError || error instanceof Anthropic.InternalServerError)
+    throw aiError("unavailable");
   if (error instanceof Anthropic.APIConnectionError) throw aiError("unavailable");
   if (error instanceof Anthropic.APIError) {
     console.error("[ai] provider error", error.status, error.message);

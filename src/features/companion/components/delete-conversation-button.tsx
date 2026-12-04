@@ -28,7 +28,9 @@ export function DeleteConversationButton({ conversationId }: { conversationId: s
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete this conversation?</DialogTitle>
-          <DialogDescription>All of its messages will be permanently deleted. This can&apos;t be undone.</DialogDescription>
+          <DialogDescription>
+            All of its messages will be permanently deleted. This can&apos;t be undone.
+          </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>

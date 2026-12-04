@@ -23,6 +23,12 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     journeyItems,
     completions,
     favourites,
+    conversations,
+    messages,
+    aiRequests,
+    insights,
+    programmes,
+    programmeDays,
   ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
@@ -46,6 +52,12 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
       .order("scheduled_date"),
     supabase.from("activity_completions").select("*").eq("user_id", user.id).order("completed_on"),
     supabase.from("favourites").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("ai_conversations").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("ai_messages").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("ai_requests").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("ai_insights").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("programmes").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("programme_days").select("*").eq("user_id", user.id).order("day_number"),
   ]);
 
   const results = [
@@ -63,6 +75,12 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     journeyItems,
     completions,
     favourites,
+    conversations,
+    messages,
+    aiRequests,
+    insights,
+    programmes,
+    programmeDays,
   ];
   for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
@@ -70,7 +88,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
 
   return {
     format: "myhealing-export",
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -89,5 +107,12 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     journeyItems: journeyItems.data,
     activityCompletions: completions.data,
     favourites: favourites.data,
+    aiCompanion: {
+      conversations: conversations.data,
+      messages: messages.data,
+      requestLog: aiRequests.data,
+      reflections: insights.data,
+    },
+    programmes: { programmes: programmes.data, days: programmeDays.data },
   };
 }
