@@ -1,14 +1,13 @@
-import { Apple, AudioLines, BookOpen, Flower2, Leaf, Mic, Newspaper, Wind } from "lucide-react";
+import { Apple, BookOpen, Leaf, Mic, Newspaper } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { UpcomingAreas } from "@/components/shared/upcoming-areas";
+import { studioCards } from "@/features/studios/nav";
 
 export const metadata: Metadata = { title: "Explore" };
 
-const areas = [
-  { title: "Breathing studio", description: "Guided patterns with a calming visual guide.", icon: Wind },
-  { title: "Meditation & yoga", description: "Guided sessions for every level.", icon: Flower2 },
-  { title: "Sleep & sound", description: "Sleep stories, nature sounds and timers.", icon: AudioLines },
+const upcoming = [
   {
     title: "Nutrition",
     description: "Recipes, gut health and meal planning that respects your allergies.",
@@ -22,15 +21,38 @@ const areas = [
 
 export default function ExplorePage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader
         eyebrow="Explore"
         title="Discover what helps you"
         description="Practices, learning and inspiration for body and mind."
       />
+      <section aria-labelledby="studios-heading" className="space-y-4">
+        <h2 id="studios-heading" className="font-heading text-2xl">
+          Studios
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {studioCards.map(({ href, title, description, icon: Icon }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="flex h-full gap-4 rounded-(--radius) border border-border bg-card p-5 transition-colors hover:bg-muted"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="space-y-1">
+                  <span className="block font-semibold">{title}</span>
+                  <span className="block text-sm text-muted-foreground">{description}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <UpcomingAreas
-        areas={areas}
-        note="Our studios and library are being prepared with care. Your interests from onboarding will shape what you see first."
+        areas={upcoming}
+        note="Our library is being prepared with care. Your interests from onboarding will shape what you see first."
       />
     </div>
   );

@@ -18,6 +18,11 @@ export const routes = {
   activities: "/journey/activities",
   saved: "/journey/saved",
   explore: "/explore",
+  breathe: "/explore/breathe",
+  meditate: "/explore/meditate",
+  yoga: "/explore/yoga",
+  sleepStudio: "/explore/sleep",
+  sounds: "/explore/sounds",
   companion: "/companion",
   companionReflections: "/companion/reflections",
   companionProgrammes: "/companion/programmes",
@@ -48,6 +53,7 @@ export const guestOnlyPaths = [routes.landing, routes.signIn, routes.signUp] as 
 export const journalEntryPath = (id: string) => `${routes.journal}/${id}`;
 export const activityPath = (slug: string) => `${routes.activities}/${slug}`;
 export const conversationPath = (id: string) => `${routes.companion}?c=${id}`;
+export const yogaPracticePath = (slug: string) => `/explore/yoga/${slug}`;
 export const programmePath = (id: string) => `${routes.companionProgrammes}/${id}`;
 
 export function isProtectedPath(pathname: string) {

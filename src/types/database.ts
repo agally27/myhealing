@@ -81,6 +81,7 @@ export type Database = {
           duration_minutes: number | null;
           id: string;
           journey_item_id: string | null;
+          practice_session_id: string | null;
           user_id: string;
         };
         ComputedFields: never;
@@ -92,6 +93,7 @@ export type Database = {
           duration_minutes?: number | null;
           id?: string;
           journey_item_id?: string | null;
+          practice_session_id?: string | null;
           user_id: string;
         };
         Update: {
@@ -102,6 +104,7 @@ export type Database = {
           duration_minutes?: number | null;
           id?: string;
           journey_item_id?: string | null;
+          practice_session_id?: string | null;
           user_id?: string;
         };
         Relationships: [
@@ -117,6 +120,13 @@ export type Database = {
             columns: ["journey_item_id"];
             isOneToOne: true;
             referencedRelation: "journey_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activity_completions_practice_session_id_fkey";
+            columns: ["practice_session_id"];
+            isOneToOne: true;
+            referencedRelation: "practice_sessions";
             referencedColumns: ["id"];
           },
         ];
@@ -333,6 +343,61 @@ export type Database = {
           output_tokens?: number | null;
           status?: string;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      audio_tracks: {
+        Row: {
+          created_at: string;
+          credit: string | null;
+          description: string;
+          duration_seconds: number;
+          id: string;
+          licence: string | null;
+          mime_type: string;
+          published_at: string | null;
+          review_note: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          storage_path: string;
+          studio: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          credit?: string | null;
+          description: string;
+          duration_seconds: number;
+          id?: string;
+          licence?: string | null;
+          mime_type: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          storage_path: string;
+          studio: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          credit?: string | null;
+          description?: string;
+          duration_seconds?: number;
+          id?: string;
+          licence?: string | null;
+          mime_type?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          storage_path?: string;
+          studio?: string;
+          title?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -695,6 +760,40 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      practice_sessions: {
+        Row: {
+          completed_seconds: number;
+          created_at: string;
+          id: string;
+          planned_seconds: number | null;
+          practice: string;
+          session_date: string;
+          studio: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed_seconds: number;
+          created_at?: string;
+          id?: string;
+          planned_seconds?: number | null;
+          practice: string;
+          session_date: string;
+          studio: string;
+          user_id: string;
+        };
+        Update: {
+          completed_seconds?: number;
+          created_at?: string;
+          id?: string;
+          planned_seconds?: number | null;
+          practice?: string;
+          session_date?: string;
+          studio?: string;
+          user_id?: string;
+        };
+        Relationships: [];
       };
       profiles: {
         Row: {

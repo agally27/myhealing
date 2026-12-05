@@ -29,6 +29,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     insights,
     programmes,
     programmeDays,
+    practiceSessions,
   ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
@@ -58,6 +59,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     supabase.from("ai_insights").select("*").eq("user_id", user.id).order("created_at"),
     supabase.from("programmes").select("*").eq("user_id", user.id).order("created_at"),
     supabase.from("programme_days").select("*").eq("user_id", user.id).order("day_number"),
+    supabase.from("practice_sessions").select("*").eq("user_id", user.id).order("created_at"),
   ]);
 
   const results = [
@@ -81,6 +83,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     insights,
     programmes,
     programmeDays,
+    practiceSessions,
   ];
   for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
@@ -88,7 +91,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
 
   return {
     format: "myhealing-export",
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -114,5 +117,6 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
       reflections: insights.data,
     },
     programmes: { programmes: programmes.data, days: programmeDays.data },
+    practiceSessions: practiceSessions.data,
   };
 }

@@ -183,7 +183,7 @@ test.describe("companion features", () => {
     expect(items?.every((i) => i.source === "programme")).toBe(true);
 
     const exported = await (await page.request.get("/api/account/export")).json();
-    expect(exported.version).toBe(3);
+    expect(exported.version).toBe(4);
     expect(exported.programmes.days).toHaveLength(7);
     expect(exported.aiCompanion.requestLog).toHaveLength(1);
 
