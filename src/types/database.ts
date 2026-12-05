@@ -1814,6 +1814,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      applied_migration: { Args: Record<PropertyKey, never>; Returns: string };
       claim_ai_request: { Args: { p_daily_limit: number; p_kind: string; p_scopes: string[] }; Returns: string };
       complete_ai_request: {
         Args: { p_id: string; p_input_tokens: number; p_model: string; p_output_tokens: number; p_status: string };

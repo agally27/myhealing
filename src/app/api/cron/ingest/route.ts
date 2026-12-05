@@ -1,22 +1,14 @@
-import { timingSafeEqual } from "node:crypto";
 import { writeAuditLog } from "@/server/audit";
 import { createSupabaseAdminClient } from "@/server/db/admin";
 import { runIngest } from "@/server/integrations/ingest";
+import { cronSecretAuth } from "@/server/secret-header";
 
 /**
  * Scheduled ingest (Vercel Cron, see vercel.json). Vercel sends
  * `Authorization: Bearer $CRON_SECRET`; anything else is refused.
  */
-function authorised(request: Request) {
-  const secret = process.env.CRON_SECRET ?? "";
-  if (secret.length < 16) return "unconfigured" as const;
-  const given = Buffer.from(request.headers.get("authorization") ?? "");
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return given.length === expected.length && timingSafeEqual(given, expected);
-}
-
 export async function GET(request: Request) {
-  const auth = authorised(request);
+  const auth = cronSecretAuth(request);
   if (auth === "unconfigured") {
     return Response.json({ error: "Scheduled ingest is not configured (CRON_SECRET)." }, { status: 503 });
   }

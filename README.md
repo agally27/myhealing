@@ -80,7 +80,7 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
 
 | Variable                                      | Where  | Notes                                                                                           |
 | --------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                        | all    | Used for auth email redirect links                                                              |
+| `NEXT_PUBLIC_SITE_URL`                        | all    | Used for auth email redirect links. Leave unset on Vercel previews (the branch URL is used)     |
 | `NEXT_PUBLIC_SUPABASE_URL`                    | all    |                                                                                                 |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`        | all    | Publishable (or legacy anon) key                                                                |
 | `SUPABASE_SECRET_KEY`                         | server | **Secret.** Bypasses RLS. Never expose it.                                                      |
@@ -93,6 +93,8 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
 | `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` | server | Optional, **secret**. Adds Spotify to the editors' podcast finder; Apple works without keys     |
 
 ## Deploying (Supabase + Vercel)
+
+The full step-by-step runbook, including every environment variable and the `/api/health` readiness check, is in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In short:
 
 1. **Supabase:** create projects for preview/dev and production (London `eu-west-2` region recommended for UK GDPR). Then:
    - Run `npx supabase link --project-ref <ref>` followed by `npx supabase db push`.

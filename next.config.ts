@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The card route reads its font from disk at runtime; make sure Vercel
+  // bundles it with the function even if tracing misses the dynamic path.
+  outputFileTracingIncludes: {
+    "/api/affirmations/card": ["./assets/fonts/YoungSerif-Regular.ttf"],
+  },
   images: {
     // Podcast artwork is fetched by our server (next/image), so members'
     // browsers never contact Apple's or Spotify's image hosts directly.
