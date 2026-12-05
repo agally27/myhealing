@@ -531,6 +531,60 @@ export type Database = {
         };
         Relationships: [];
       };
+      food_diary_entries: {
+        Row: {
+          comfort_after: number | null;
+          created_at: string;
+          description: string;
+          energy_after: number | null;
+          entry_date: string;
+          hunger_before: number | null;
+          id: string;
+          meal: string;
+          notes: string | null;
+          recipe_id: string | null;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          comfort_after?: number | null;
+          created_at?: string;
+          description: string;
+          energy_after?: number | null;
+          entry_date: string;
+          hunger_before?: number | null;
+          id?: string;
+          meal: string;
+          notes?: string | null;
+          recipe_id?: string | null;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          comfort_after?: number | null;
+          created_at?: string;
+          description?: string;
+          energy_after?: number | null;
+          entry_date?: string;
+          hunger_before?: number | null;
+          id?: string;
+          meal?: string;
+          notes?: string | null;
+          recipe_id?: string | null;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "food_diary_entries_recipe_id_fkey";
+            columns: ["recipe_id"];
+            isOneToOne: false;
+            referencedRelation: "recipes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       hydration_records: {
         Row: {
           glasses: number;
@@ -761,6 +815,83 @@ export type Database = {
           },
         ];
       };
+      meal_plan_items: {
+        Row: {
+          created_at: string;
+          id: string;
+          meal: string;
+          plan_date: string;
+          plan_id: string;
+          recipe_id: string;
+          servings: number;
+          source: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          meal: string;
+          plan_date: string;
+          plan_id: string;
+          recipe_id: string;
+          servings?: number;
+          source?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          meal?: string;
+          plan_date?: string;
+          plan_id?: string;
+          recipe_id?: string;
+          servings?: number;
+          source?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "meal_plan_items_plan_id_user_id_fkey";
+            columns: ["plan_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "meal_plans";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "meal_plan_items_recipe_id_fkey";
+            columns: ["recipe_id"];
+            isOneToOne: false;
+            referencedRelation: "recipes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      meal_plans: {
+        Row: {
+          created_at: string;
+          id: string;
+          updated_at: string;
+          user_id: string;
+          week_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          updated_at?: string;
+          user_id: string;
+          week_start: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+          week_start?: string;
+        };
+        Relationships: [];
+      };
       practice_sessions: {
         Row: {
           completed_seconds: number;
@@ -911,6 +1042,205 @@ export type Database = {
           user_id?: string;
         };
         Relationships: [];
+      };
+      recipe_ingredients: {
+        Row: {
+          aisle: string;
+          allergens: string[];
+          created_at: string;
+          id: string;
+          name: string;
+          note: string | null;
+          position: number;
+          quantity: number | null;
+          recipe_id: string;
+          unit: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          aisle?: string;
+          allergens?: string[];
+          created_at?: string;
+          id?: string;
+          name: string;
+          note?: string | null;
+          position?: number;
+          quantity?: number | null;
+          recipe_id: string;
+          unit?: string | null;
+        };
+        Update: {
+          aisle?: string;
+          allergens?: string[];
+          created_at?: string;
+          id?: string;
+          name?: string;
+          note?: string | null;
+          position?: number;
+          quantity?: number | null;
+          recipe_id?: string;
+          unit?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "recipe_ingredients_recipe_id_fkey";
+            columns: ["recipe_id"];
+            isOneToOne: false;
+            referencedRelation: "recipes";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      recipes: {
+        Row: {
+          allergens: string[];
+          allergens_reviewed: boolean;
+          cook_minutes: number;
+          created_at: string;
+          credit: string | null;
+          id: string;
+          meal_types: string[];
+          method: string;
+          prep_minutes: number;
+          published_at: string | null;
+          review_note: string | null;
+          servings: number;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          suitable_for: string[];
+          summary: string;
+          tips: string | null;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allergens?: string[];
+          allergens_reviewed?: boolean;
+          cook_minutes?: number;
+          created_at?: string;
+          credit?: string | null;
+          id?: string;
+          meal_types: string[];
+          method: string;
+          prep_minutes?: number;
+          published_at?: string | null;
+          review_note?: string | null;
+          servings?: number;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          suitable_for?: string[];
+          summary: string;
+          tips?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          allergens?: string[];
+          allergens_reviewed?: boolean;
+          cook_minutes?: number;
+          created_at?: string;
+          credit?: string | null;
+          id?: string;
+          meal_types?: string[];
+          method?: string;
+          prep_minutes?: number;
+          published_at?: string | null;
+          review_note?: string | null;
+          servings?: number;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          suitable_for?: string[];
+          summary?: string;
+          tips?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      shopping_list_items: {
+        Row: {
+          aisle: string;
+          checked: boolean;
+          created_at: string;
+          id: string;
+          list_id: string;
+          name: string;
+          position: number;
+          quantity: number | null;
+          unit: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          aisle?: string;
+          checked?: boolean;
+          created_at?: string;
+          id?: string;
+          list_id: string;
+          name: string;
+          position?: number;
+          quantity?: number | null;
+          unit?: string | null;
+          user_id: string;
+        };
+        Update: {
+          aisle?: string;
+          checked?: boolean;
+          created_at?: string;
+          id?: string;
+          list_id?: string;
+          name?: string;
+          position?: number;
+          quantity?: number | null;
+          unit?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "shopping_list_items_list_id_user_id_fkey";
+            columns: ["list_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "shopping_lists";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      shopping_lists: {
+        Row: {
+          created_at: string;
+          id: string;
+          meal_plan_id: string | null;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          meal_plan_id?: string | null;
+          title: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          meal_plan_id?: string | null;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "shopping_lists_meal_plan_id_fkey";
+            columns: ["meal_plan_id"];
+            isOneToOne: false;
+            referencedRelation: "meal_plans";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       sleep_records: {
         Row: {
@@ -1101,6 +1431,7 @@ export type Database = {
         }[];
       };
       set_journal_entry_tags: { Args: { p_entry_id: string; p_tags: string[] }; Returns: undefined };
+      uk_allergens: { Args: Record<PropertyKey, never>; Returns: string[] };
     };
     Enums: {
       app_role: "admin" | "editor";

@@ -3,7 +3,7 @@ import type { SupabaseServerClient } from "@/server/db/server";
 import { aiError } from "./errors";
 import type { Usage } from "./types";
 
-export type AiRequestKind = "chat" | "insight" | "recommendation" | "programme";
+export type AiRequestKind = "chat" | "insight" | "recommendation" | "programme" | "meal_plan";
 
 /**
  * Claim one unit of the member's rolling 24-hour allowance and record which

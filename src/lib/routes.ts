@@ -23,6 +23,10 @@ export const routes = {
   yoga: "/explore/yoga",
   sleepStudio: "/explore/sleep",
   sounds: "/explore/sounds",
+  nutrition: "/explore/nutrition",
+  mealPlanner: "/explore/nutrition/planner",
+  shoppingLists: "/explore/nutrition/shopping",
+  foodDiary: "/journey/food",
   companion: "/companion",
   companionReflections: "/companion/reflections",
   companionProgrammes: "/companion/programmes",
@@ -54,6 +58,9 @@ export const journalEntryPath = (id: string) => `${routes.journal}/${id}`;
 export const activityPath = (slug: string) => `${routes.activities}/${slug}`;
 export const conversationPath = (id: string) => `${routes.companion}?c=${id}`;
 export const yogaPracticePath = (slug: string) => `/explore/yoga/${slug}`;
+export const recipePath = (slug: string) => `/explore/nutrition/recipes/${slug}`;
+export const plannerWeekPath = (weekStart: string) => `/explore/nutrition/planner?week=${weekStart}`;
+export const shoppingListPath = (id: string) => `/explore/nutrition/shopping/${id}`;
 export const programmePath = (id: string) => `${routes.companionProgrammes}/${id}`;
 
 export function isProtectedPath(pathname: string) {

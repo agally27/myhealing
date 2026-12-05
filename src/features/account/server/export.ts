@@ -30,6 +30,11 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     programmes,
     programmeDays,
     practiceSessions,
+    foodDiary,
+    mealPlans,
+    mealPlanItems,
+    shoppingLists,
+    shoppingListItems,
   ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
@@ -60,6 +65,11 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     supabase.from("programmes").select("*").eq("user_id", user.id).order("created_at"),
     supabase.from("programme_days").select("*").eq("user_id", user.id).order("day_number"),
     supabase.from("practice_sessions").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("food_diary_entries").select("*").eq("user_id", user.id).order("entry_date"),
+    supabase.from("meal_plans").select("*").eq("user_id", user.id).order("week_start"),
+    supabase.from("meal_plan_items").select("*, recipe:recipes(slug, title)").eq("user_id", user.id).order("plan_date"),
+    supabase.from("shopping_lists").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("shopping_list_items").select("*").eq("user_id", user.id).order("position"),
   ]);
 
   const results = [
@@ -84,6 +94,11 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     programmes,
     programmeDays,
     practiceSessions,
+    foodDiary,
+    mealPlans,
+    mealPlanItems,
+    shoppingLists,
+    shoppingListItems,
   ];
   for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
@@ -91,7 +106,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
 
   return {
     format: "myhealing-export",
-    version: 4,
+    version: 5,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -118,5 +133,12 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     },
     programmes: { programmes: programmes.data, days: programmeDays.data },
     practiceSessions: practiceSessions.data,
+    nutrition: {
+      foodDiary: foodDiary.data,
+      mealPlans: mealPlans.data,
+      mealPlanItems: mealPlanItems.data,
+      shoppingLists: shoppingLists.data,
+      shoppingListItems: shoppingListItems.data,
+    },
   };
 }

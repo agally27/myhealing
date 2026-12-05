@@ -67,6 +67,7 @@ Rules the code follows:
 - **AI only sees what the member allows.** Every model call goes through `src/server/ai/` (server-only). Context is loaded per granted permission (`features/companion/server/context.ts`), private journal entries are never read, at most three relevant journal excerpts are shared, and each request is logged in `ai_requests` with the data categories it used and counted against a rolling 24-hour allowance. Without an API key, AI features say they're not switched on. They never fake replies.
 - **Private files.** Journal photos live in the private `journal-media` bucket under `<user_id>/<entry_id>/`, are served only through short-lived signed URLs, and are deleted with their entry or account.
 - **Studios make no false claims about sound.** Bells and soundscapes are generated in the browser (Web Audio) and named as what they are. Recorded audio lives in the private `studio-audio` bucket. Members can only open files that belong to a **published** `audio_tracks` row, through 3-hour signed URLs. Until recordings exist, the studios say so instead of showing placeholders.
+- **Allergies are checked in layers, and fail closed.** Every recipe ingredient declares its UK allergens, and a recipe always includes them (database trigger). Diet labels can't contradict allergens (checks). A recipe can't be published until an editor marks its allergens reviewed. The app also scans ingredient names for allergen keywords (`features/nutrition/allergy.ts`). The database refuses to put a conflicting recipe in a member's meal plan, whatever the app sends. The AI meal planner only ever sees recipes that already passed these checks, never the member's allergies or diary.
 - **Practice counts automatically.** Studio sessions of a minute or more are saved to `practice_sessions`, and a database trigger adds the matching `activity_completions` row, so progress and streaks include them.
 
 ## Environment variables
@@ -95,7 +96,8 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
 2. **Vercel:** import the repo and set the variables above per environment (the AI ones are optional). Preview deployments should point at the dev Supabase project, and production at the production project.
 3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
 4. **Studio recordings** (until the Phase 7 admin dashboard): an editor uploads a file to the `studio-audio` bucket under `<studio>/<file>` (for example `sleep/evening-body-scan.mp3`) in Supabase Studio. They then insert an `audio_tracks` row with title, studio, duration, storage path, MIME type, **credit and licence**, and finally set `status = 'published'` and `published_at = now()`.
-5. **Roles:** grant an administrator or editor with SQL, never from the app:
+5. **Recipes** (until the Phase 7 admin dashboard): an editor inserts a `recipes` row and its `recipe_ingredients` in Supabase Studio, declaring each ingredient's allergens. They check every declaration against real product labels, set `allergens_reviewed = true`, then publish. Draft seed recipes exist locally only and still need this review.
+6. **Roles:** grant an administrator or editor with SQL, never from the app:
    `insert into public.user_roles (user_id, role) values ('<uuid>', 'admin');`
 
 ## Disclaimer

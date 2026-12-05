@@ -13,10 +13,17 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url)) {
 }
 const admin = createClient(url, key, { auth: { persistSession: false } });
 const now = new Date().toISOString();
-for (const table of ["activities", "affirmations"]) {
+for (const table of ["activities", "affirmations", "recipes"]) {
+  // Recipes can't be published unless allergens are marked reviewed; locally only, the seed's are.
+  const extra = table === "recipes" ? { allergens_reviewed: true } : {};
   const { data, error } = await admin
     .from(table)
-    .update({ status: "published", published_at: now, review_note: "Published locally for development preview" })
+    .update({
+      status: "published",
+      published_at: now,
+      review_note: "Published locally for development preview",
+      ...extra,
+    })
     .eq("status", "draft")
     .like("review_note", "Seed draft%")
     .select("id");
