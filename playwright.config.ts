@@ -38,6 +38,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
     // E2E always uses the simulated AI provider: tests must never call (or pay for) a real model.
-    env: { AI_PROVIDER: "mock", AI_DAILY_LIMIT: "30" },
+    // CRON_SECRET lets tests check the ingest route refuses bad tokens; the job itself is tested with fixtures.
+    env: { AI_PROVIDER: "mock", AI_DAILY_LIMIT: "30", CRON_SECRET: "e2e-only-cron-secret-0123456789" },
   },
 });

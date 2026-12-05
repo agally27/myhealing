@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    // Podcast artwork is fetched by our server (next/image), so members'
+    // browsers never contact Apple's or Spotify's image hosts directly.
+    remotePatterns: [
+      { protocol: "https", hostname: "*.mzstatic.com" },
+      { protocol: "https", hostname: "i.scdn.co" },
+    ],
+  },
   experimental: {
     // Journal photos are resized in the browser first (typically < 1 MB);
     // this stays below Vercel's 4.5 MB request limit.

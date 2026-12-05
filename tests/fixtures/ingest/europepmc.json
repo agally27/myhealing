@@ -1,0 +1,1887 @@
+{
+  "version": "6.9",
+  "hitCount": 20289,
+  "nextCursorMark": "AoJwwPqi56IDKDU2NDc4ODUw",
+  "nextPageUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28mindfulness+OR+yoga+OR+meditation%29+AND+%28PUB_TYPE%3A%22Systematic+Review%22+OR+PUB_TYPE%3A%22Randomized+Controlled+Trial%22+OR+SRC%3APPR%29&cursorMark=AoJwwPqi56IDKDU2NDc4ODUw&resultType=core&pageSize=8&sort=P_PDATE_D+desc&format=json",
+  "request": {
+    "queryString": "(mindfulness OR yoga OR meditation) AND (PUB_TYPE:\"Systematic Review\" OR PUB_TYPE:\"Randomized Controlled Trial\" OR SRC:PPR)",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 8,
+    "sort": "P_PDATE_D desc",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "43109139",
+        "source": "MED",
+        "pmid": "43109139",
+        "pmcid": "PMC13817586",
+        "fullTextIdList": { "fullTextId": ["PMC13817586"] },
+        "doi": "10.1111/bjhp.70128",
+        "title": "Efficacy of a digital self-help compassion-based intervention (Compas-Y) for individuals living with cancer: A multiple-baseline study.",
+        "authorString": "Wang J, Drossaert CHC, Austin J, Bohlmeijer ET, Schroevers MJ.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Wang J",
+              "lastName": "Wang",
+              "firstName": "Jun",
+              "initials": "J",
+              "authorId": { "type": "ORCID", "value": "0000-0003-1158-0509" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Health Sciences, University Medical Center Groningen, University of Groningen, Groningen, the Netherlands."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Drossaert CHC",
+              "lastName": "Drossaert",
+              "firstName": "Constance H C",
+              "initials": "CHC",
+              "authorId": { "type": "ORCID", "value": "0000-0002-7083-3169" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Section of Psychology, Health and Technology, University of Twente, Enschede, the Netherlands."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Austin J",
+              "lastName": "Austin",
+              "firstName": "Judith",
+              "initials": "J",
+              "authorId": { "type": "ORCID", "value": "0000-0002-5338-7558" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Section of Psychology, Health and Technology, University of Twente, Enschede, the Netherlands."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bohlmeijer ET",
+              "lastName": "Bohlmeijer",
+              "firstName": "Ernst T",
+              "initials": "ET",
+              "authorId": { "type": "ORCID", "value": "0000-0002-7861-1245" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Section of Psychology, Health and Technology, University of Twente, Enschede, the Netherlands."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schroevers MJ",
+              "lastName": "Schroevers",
+              "firstName": "Maya J",
+              "initials": "MJ",
+              "authorId": { "type": "ORCID", "value": "0000-0001-8518-9153" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Health Sciences, University Medical Center Groningen, University of Groningen, Groningen, the Netherlands."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            { "type": "ORCID", "value": "0000-0001-8518-9153" },
+            { "type": "ORCID", "value": "0000-0002-5338-7558" },
+            { "type": "ORCID", "value": "0000-0002-7083-3169" },
+            { "type": "ORCID", "value": "0000-0002-7861-1245" },
+            { "type": "ORCID", "value": "0000-0003-1158-0509" }
+          ]
+        },
+        "dataLinksTagsList": { "dataLinkstag": ["supporting_data"] },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "32",
+          "journalIssueId": 4319760,
+          "dateOfPublication": "2027 Feb",
+          "monthOfPublication": 2,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "Br J Health Psychol",
+            "title": "British journal of health psychology",
+            "essn": "2044-8287",
+            "issn": "1359-107X",
+            "nlmid": "9605409",
+            "isoabbreviation": "Br J Health Psychol"
+          },
+          "printPublicationDate": "2027-02-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "e70128",
+        "abstractText": "<h4>Objective</h4>Compassion-based interventions can improve psychological health among individuals living with cancer, yet access to face-to-face support remains limited for many individuals. This study evaluated the efficacy of Compas-Y, a theory-based, self-guided digital intervention designed for people with cancer to cultivate self-compassion.<h4>Method</h4>A multiple-baseline design was used to evaluate Compas-Y in 28 individuals living with cancer and experiencing psychological distress. Following a 2- to 3-week baseline phase, participants completed a 6-week intervention. Ecological momentary assessments (EMA) were administered three times weekly to assess self-compassion and self-criticism, as well as secondary outcomes including mindfulness, rumination, experiential avoidance, acceptance, positive reappraisal and affect. Randomization tests and Tau-U analyses evaluated intervention effects, and multilevel regression analyses examined associations between app use and treatment benefits.<h4>Results</h4>Participants demonstrated a large increase in self-compassion (d = 1.01) and a moderate decrease in self-criticism (d = .56) during the intervention phase, compared with the baseline phase. At the individual level, 24 of the 28 participants showed significant improvements in self-compassion, and 21 showed significant reductions in self-criticism. Small-to-moderate improvements were also observed across secondary outcomes, including increased mindfulness, acceptance, positive reappraisal and positive affect, and decreased rumination, experiential avoidance and negative affect. Greater app usage was associated with larger improvements in self-compassion and acceptance, and greater reductions in self-criticism and rumination.<h4>Conclusions</h4>Findings suggest that Compas-Y may increase self-compassion and reduce self-criticism among distressed individuals living with cancer. Self-guided mobile compassion training may offer an accessible and scalable supplement to traditional psychosocial care.",
+        "affiliation": "Department of Health Sciences, University Medical Center Groningen, University of Groningen, Groningen, the Netherlands.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": { "pubType": ["research-article", "Randomized Controlled Trial", "Journal Article"] },
+        "grantsList": { "grant": [{ "agency": "Universitair Medisch Centrum Groningen", "orderIn": 0 }] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Self Care" },
+            { "majorTopic_YN": "Y", "descriptorName": "Empathy" },
+            { "majorTopic_YN": "N", "descriptorName": "Self Concept" },
+            { "majorTopic_YN": "N", "descriptorName": "Adult" },
+            { "majorTopic_YN": "N", "descriptorName": "Aged" },
+            { "majorTopic_YN": "N", "descriptorName": "Middle Aged" },
+            { "majorTopic_YN": "N", "descriptorName": "Female" },
+            { "majorTopic_YN": "N", "descriptorName": "Male" },
+            { "majorTopic_YN": "N", "descriptorName": "Mindfulness" },
+            { "majorTopic_YN": "N", "descriptorName": "Ecological Momentary Assessment" },
+            { "majorTopic_YN": "N", "descriptorName": "Psychological Distress" },
+            { "majorTopic_YN": "N", "descriptorName": "Digital Health" },
+            { "majorTopic_YN": "N", "descriptorName": "Digital Media" }
+          ]
+        },
+        "keywordList": { "keyword": ["Cancer Support", "Ehealth", "Self‐compassion", "Compassion‐based Intervention"] },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1111/bjhp.70128"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC13817586"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC13817586?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "N",
+        "hasData": "Y",
+        "license": "cc by-nc",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": { "accessionType": ["nct"] },
+        "dateOfCompletion": "2026-11-30",
+        "dateOfCreation": "2026-11-30",
+        "dateOfRevision": "2026-12-03",
+        "firstPublicationDate": "2027-02-01",
+        "firstIndexDate": "2026-11-30",
+        "fullTextReceivedDate": "2026-12-03",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43033561",
+        "source": "MED",
+        "pmid": "43033561",
+        "doi": "10.1016/j.addbeh.2026.108909",
+        "title": "Psychosocial interventions for adolescent substance use and related outcomes: a systematic review of randomized controlled trials.",
+        "authorString": "Mateu-Mollá J, Mesas-Fernández J, Villanueva-Blasco VJ.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Mateu-Mollá J",
+              "lastName": "Mateu-Mollá",
+              "firstName": "Joaquín",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  { "affiliation": "Faculty of Health Sciences, Valencian International University, Valencia, Spain." }
+                ]
+              }
+            },
+            {
+              "fullName": "Mesas-Fernández J",
+              "lastName": "Mesas-Fernández",
+              "firstName": "Javier",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  { "affiliation": "Faculty of Health Sciences, Valencian International University, Valencia, Spain." }
+                ]
+              }
+            },
+            {
+              "fullName": "Villanueva-Blasco VJ",
+              "lastName": "Villanueva-Blasco",
+              "firstName": "Víctor José",
+              "initials": "VJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Faculty of Health Sciences, Valencian International University, Valencia, Spain. Electronic address: vjvillanueva@universidadviu.com."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "dataLinksTagsList": { "dataLinkstag": ["altmetrics"] },
+        "journalInfo": {
+          "volume": "185",
+          "journalIssueId": 4327284,
+          "dateOfPublication": "2027 Feb",
+          "monthOfPublication": 2,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "Addict Behav",
+            "title": "Addictive behaviors",
+            "essn": "1873-6327",
+            "issn": "0306-4603",
+            "nlmid": "7603486",
+            "isoabbreviation": "Addict Behav"
+          },
+          "printPublicationDate": "2027-02-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "108909",
+        "abstractText": "<h4>Background</h4>This systematic review synthesized evidence on the effectiveness of psychosocial interventions for reducing adolescent substance use and improving related psychiatric and psychosocial outcomes.<h4>Methods</h4>A systematic review was conducted following PRISMA guidelines and registered in PROSPERO (CRD420261284775) on January 14, 2026. The review was conducted between November 13, 2025, and February 14, 2026, and searched PubMed/MEDLINE, Scopus, and Web of Science for randomized controlled trials published between January 2015 and December 2025. Risk of bias was assessed using the Cochrane RoB 2 tool.<h4>Results</h4>Thirty-four RCTs were included. Cognitive-behavioral and motivational approaches were the most frequently investigated interventions (29.41 % and 32.35 % of studies, respectively), although their comparative superiority could not be established. Selected trials reported favorable effects on substance use outcomes, including reduced odds of substance use disorder following a personality-targeted cognitive-behavioral intervention (OR = 0.66, 95 % CI: 0.46-0.92) and reduced smoking initiation following a school-based intervention (OR = 0.65, 95 % CI: 0.44-0.97). However, findings were mixed: a digital intervention showed no significant effect on smoking (OR = 1.01, 95 % CI: 0.62-1.66), and a mindfulness-based intervention showed no advantage over usual treatment in reducing cannabis use (d = 0.02, p = 0.930). Other interventions showed benefits restricted to specific outcomes, subgroups, or follow-up periods. Risk-of-bias assessments identified some concerns in 20 studies (58.82 %) and high risk in 14 (41.18 %).<h4>Conclusions</h4>Psychosocial interventions may improve selected adolescent substance use outcomes, but findings are heterogeneous and frequently include non-significant or time-limited effects. Methodological limitations, variability in outcome measures, and the absence of a pooled quantitative synthesis prevent firm conclusions regarding comparative effectiveness and clinical significance.",
+        "affiliation": "Faculty of Health Sciences, Valencian International University, Valencia, Spain.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Systematic Review", "Review", "Journal Article"] },
+        "grantsList": { "grant": [{ "agency": "Junta de Castilla y León", "orderIn": 0 }] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Substance-Related Disorders",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Treatment Outcome" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Adolescent Behavior",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Adolescent" },
+            { "majorTopic_YN": "N", "descriptorName": "Randomized Controlled Trials as Topic" },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cognitive Behavioral Therapy",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Psychosocial Intervention",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": ["Prevention", "Adolescents", "Substance Use Disorder", "Psychosocial Intervention"]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.addbeh.2026.108909"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-02",
+        "dateOfCreation": "2026-11-14",
+        "dateOfRevision": "2026-12-02",
+        "electronicPublicationDate": "2026-11-11",
+        "firstPublicationDate": "2026-11-11",
+        "firstIndexDate": "2026-11-15",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "42982351",
+        "source": "MED",
+        "pmid": "42982351",
+        "doi": "10.1016/j.jad.2026.122692",
+        "title": "MBCT improves working memory and sustained attention in generalized anxiety disorder: A randomized controlled trial.",
+        "authorString": "Yang Y, Sun L, Li P, Ding Y, Wang C, Yang T, Zhang J, Zhang C, Zhang Y.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Yang Y",
+              "lastName": "Yang",
+              "firstName": "Yani",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  { "affiliation": "School of Health in Social Science, University of Edinburgh, Edinburgh, UK." }
+                ]
+              }
+            },
+            {
+              "fullName": "Sun L",
+              "lastName": "Sun",
+              "firstName": "Lei",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China. Electronic address: sunlei@tmu.edu.cn."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Li P",
+              "lastName": "Li",
+              "firstName": "Peiqin",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Psychology, Tianjin Medical University, Tianjin, China; Department of Mental Health and Psychology, Tianjin Medical University, Tianjin, China; Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ding Y",
+              "lastName": "Ding",
+              "firstName": "Yu",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wang C",
+              "lastName": "Wang",
+              "firstName": "Chuan",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yang T",
+              "lastName": "Yang",
+              "firstName": "Tengfen",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang J",
+              "lastName": "Zhang",
+              "firstName": "Jin",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang C",
+              "lastName": "Zhang",
+              "firstName": "Cancan",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang Y",
+              "lastName": "Zhang",
+              "firstName": "Yan",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Clinical Psychology Department, Tianjin Anding Hospital, Mental Health Center of Tianjin Medical University, Tianjin, China."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "journalInfo": {
+          "volume": "418",
+          "journalIssueId": 4318781,
+          "dateOfPublication": "2027 Feb",
+          "monthOfPublication": 2,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "J Affect Disord",
+            "title": "Journal of affective disorders",
+            "essn": "1573-2517",
+            "issn": "0165-0327",
+            "nlmid": "7906073",
+            "isoabbreviation": "J Affect Disord"
+          },
+          "printPublicationDate": "2027-02-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "122692",
+        "abstractText": "<h4>Background</h4>Mindfulness-based cognitive therapy (MBCT) is a promising intervention for generalized anxiety disorder (GAD). Although GAD is associated with cognitive impairments, it remains unclear whether MBCT benefits cognitive functioning in clinical practice. This study examined outcomes of MBCT among adults with GAD in a routine clinical setting.<h4>Methods</h4>In this assessor blinded randomized trial, 140 adults with GAD received 8 weeks of group-based MBCT or structured psychoeducation alongside stable pharmacological treatment. Anxiety, mindfulness, working memory, sustained attention, and inhibitory control were assessed at baseline and post-intervention. Linear mixed models tested intervention effects, and within-group regression analyses examined factors associated with cognitive improvement.<h4>Results</h4>GAD patients receiving MBCT showed greater reductions in clinician-rated and self-reported anxiety and greater improvements in mindfulness, sustained attention, and working memory than those receiving psychoeducation. No between group difference in change was found for inhibitory control. Within the MBCT group, lower baseline cognitive performance predicted greater gains. Reduced self-reported anxiety was associated with working memory and subsequent sustained attention gains.<h4>Conclusions</h4>These findings support the effectiveness of MBCT in reducing anxiety symptoms and increasing mindfulness in adults with GAD. MBCT also improved sustained attention and working memory without significantly affecting inhibitory control. Cognitive gains varied with baseline performance, self-reported anxiety reduction, and improvement in related cognitive domains. Trial registration Chinese Clinical Trial Registry, ChiCTR2400090284.",
+        "affiliation": "School of Health in Social Science, University of Edinburgh, Edinburgh, UK.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Randomized Controlled Trial", "Journal Article"] },
+        "grantsList": { "grant": [{ "agency": "Tianjin Municipal Education Committee", "orderIn": 0 }] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            { "majorTopic_YN": "N", "descriptorName": "Treatment Outcome" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Memory, Short-Term",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PH", "qualifierName": "physiology" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Attention",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PH", "qualifierName": "physiology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Adult" },
+            { "majorTopic_YN": "N", "descriptorName": "Middle Aged" },
+            { "majorTopic_YN": "N", "descriptorName": "Female" },
+            { "majorTopic_YN": "N", "descriptorName": "Male" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Mindfulness",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Cognitive Behavioral Therapy",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Generalized Anxiety Disorder",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Working memory",
+            "Inhibitory Control",
+            "Generalized Anxiety Disorder",
+            "Mindfulness-based Cognitive Therapy",
+            "Sustained Attention"
+          ]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.jad.2026.122692"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-11-24",
+        "dateOfCreation": "2026-11-04",
+        "dateOfRevision": "2026-11-25",
+        "electronicPublicationDate": "2026-11-04",
+        "firstPublicationDate": "2026-11-04",
+        "firstIndexDate": "2026-11-06",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43108675",
+        "source": "MED",
+        "pmid": "43108675",
+        "pmcid": "PMC13817316",
+        "fullTextIdList": { "fullTextId": ["PMC13817316"] },
+        "doi": "10.1002/dev.70226",
+        "title": "Associations Between Motor Development and Caregiver-Child Interaction in Early Childhood: A Systematic Review.",
+        "authorString": "Briet RN, Oliveira DS, Borges LB, Silva-Barbosa RN, Santos LHFR, Mendes TB, Shephard E.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Briet RN",
+              "lastName": "Briet",
+              "firstName": "R N",
+              "initials": "RN",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychiatry, University of São Paulo Medical School, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Oliveira DS",
+              "lastName": "Oliveira",
+              "firstName": "D S",
+              "initials": "DS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychology of Learning, Development and Personality, Institute of Psychology, University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Borges LB",
+              "lastName": "Borges",
+              "firstName": "L B",
+              "initials": "LB",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychology of Learning, Development and Personality, Institute of Psychology, University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Silva-Barbosa RN",
+              "lastName": "Silva-Barbosa",
+              "firstName": "R N",
+              "initials": "RN",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Postgraduate Program in Neurology and Neurosciences, Federal University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Santos LHFR",
+              "lastName": "Santos",
+              "firstName": "L H F R",
+              "initials": "LHFR",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychology of Learning, Development and Personality, Institute of Psychology, University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mendes TB",
+              "lastName": "Mendes",
+              "firstName": "T B",
+              "initials": "TB",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychology of Learning, Development and Personality, Institute of Psychology, University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Shephard E",
+              "lastName": "Shephard",
+              "firstName": "E",
+              "initials": "E",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychology of Learning, Development and Personality, Institute of Psychology, University of São Paulo, São Paulo, Brazil."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "69",
+          "journalIssueId": 4322238,
+          "dateOfPublication": "2027 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "Dev Psychobiol",
+            "title": "Developmental psychobiology",
+            "essn": "1098-2302",
+            "issn": "0012-1630",
+            "nlmid": "0164074",
+            "isoabbreviation": "Dev Psychobiol"
+          },
+          "printPublicationDate": "2027-01-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "e70226",
+        "abstractText": "The association between motor development and caregiver-child interaction is central to early development; motor abilities support children's exploration of the environment, and caregiver actions change with the acquisition of new motor milestones. Although empirical studies suggest that interaction may contribute to early motor development, findings have been reported across diverse samples and methodological approaches, making it difficult to identify consistent patterns. This systematic review aimed to clarify the association between caregiver-child interaction and motor development in children aged 0-12 years. Observational and longitudinal peer-reviewed studies assessing both constructs were included, with no publication date restrictions. Gray literature and studies lacking statistical analyses were excluded. Searches were conducted in major databases up to May 31, 2025. Risk of bias was independently assessed using the JBI tool, and results were synthesized narratively. A total of 1917 records were screened, of which 25 met inclusion criteria. Most samples focused on children under 36 months, limiting generalizability to older age groups. Eighteen studies (72%) reported at least one statistically significant association between motor development and caregiver-child interaction. Most findings indicated small-to-moderate positive associations between higher interaction quality and better motor outcomes, although null or mixed results were observed. Methodological quality was predominantly high (60%), with the remaining studies rated as moderate (40%). Studies included different biological and environmental contexts, such as prematurity, low-income families, adolescent mothers, and adopted children. This review highlights gaps, including the underrepresentation of older children, low-income settings, diverse racial and ethnic groups, and neurodivergent populations. Addressing these gaps is essential to advance understanding of how interaction quality shapes motor development across early childhood. Trial Registration: PROSPERO registration number: CRD420251064181.",
+        "affiliation": "Department of Psychiatry, University of São Paulo Medical School, São Paulo, Brazil.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": { "pubType": ["Systematic Review", "review-article", "Review", "Journal Article"] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Child Development",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PH", "qualifierName": "physiology" }]
+              }
+            },
+            { "majorTopic_YN": "Y", "descriptorName": "Parent-Child Relations" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Motor Skills",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PH", "qualifierName": "physiology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Child" },
+            { "majorTopic_YN": "N", "descriptorName": "Child, Preschool" },
+            { "majorTopic_YN": "N", "descriptorName": "Infant" },
+            { "majorTopic_YN": "N", "descriptorName": "Caregivers" }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Motor development",
+            "Systematic review",
+            "Early Childhood",
+            "Developmental Outcomes",
+            "Caregiver–child Interaction"
+          ]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1002/dev.70226"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC13817316"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC13817316?pdf=render"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "PPR",
+              "id": "PPR1168587",
+              "type": "Preprint in",
+              "note": "Link created based on a title-first author match",
+              "orderIn": 10002
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "N",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-11-30",
+        "dateOfCreation": "2026-11-30",
+        "dateOfRevision": "2026-12-02",
+        "firstPublicationDate": "2027-01-01",
+        "firstIndexDate": "2026-11-30",
+        "fullTextReceivedDate": "2026-12-03",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43044381",
+        "source": "MED",
+        "pmid": "43044381",
+        "doi": "10.1016/j.psychres.2026.117575",
+        "title": "Mindfulness-based cognitive therapy modulates dorsolateral prefrontal cortex activation during self-referential processing in obsessive-compulsive disorder.",
+        "authorString": "Porta-Casteràs D, Cano M, Alonso P, Vicent-Gil M, De la Peña-Arteaga V, Miquel-Giner N, Martínez-Zalacaín I, Mar-Barrutia L, López-Solà M, Andrews-Hanna JR, Soriano-Mas C, Cardoner N, López-Solà C, Serra-Blasco M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Porta-Casteràs D",
+              "lastName": "Porta-Casteràs",
+              "firstName": "Daniel",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cano M",
+              "lastName": "Cano",
+              "firstName": "Marta",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain; Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Alonso P",
+              "lastName": "Alonso",
+              "firstName": "Pino",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain; Psychiatry and Mental Health Group, Neuroscience Programme, Institut d'Investigació Biomèdica de Bellvitge - IDIBELL, Avinguda Granvia de l'Hospitalet 199, 08908 L'Hospitalet de Llobregat, Spain; Department of Clinical Sciences. Faculty of Medicine. Bellvitge Campus, Universitat de Barcelona - UB, Carrer de la Feixa Llarga s/n, 08907 L'Hospitalet de Llobregat, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vicent-Gil M",
+              "lastName": "Vicent-Gil",
+              "firstName": "Muriel",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain; Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "De la Peña-Arteaga V",
+              "lastName": "De la Peña-Arteaga",
+              "firstName": "Víctor",
+              "initials": "V",
+              "authorId": { "type": "ORCID", "value": "0000-0001-8627-2653" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Miquel-Giner N",
+              "lastName": "Miquel-Giner",
+              "firstName": "Neus",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Facultat de Medicina i Ciències de la Salut, Universitat de Barcelona (UB), Carrer Casanova 143, 08036 Barcelona, Spain; Department of Mental Health, Parc Sanitari Sant Joan de Déu, Carrer del Dr. Antoni Pujadas, 42, 08830 Sant Boi de Llobregat, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Martínez-Zalacaín I",
+              "lastName": "Martínez-Zalacaín",
+              "firstName": "Ignacio",
+              "initials": "I",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Psychiatry and Mental Health Group, Neuroscience Programme, Institut d'Investigació Biomèdica de Bellvitge - IDIBELL, Avinguda Granvia de l'Hospitalet 199, 08908 L'Hospitalet de Llobregat, Spain; Department of Radiology, Hospital Universitari de Bellvitge, Carrer de la Feixa Llarga s/n, 08907 L'Hospitalet de Llobregat, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mar-Barrutia L",
+              "lastName": "Mar-Barrutia",
+              "firstName": "Lorea",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Psychiatry, Osakidetza Basque Health Service, Araba University Hospital, Bioaraba Health Research Institute, Álava 43, 01006 Vitoria-Gasteiz, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "López-Solà M",
+              "lastName": "López-Solà",
+              "firstName": "Marina",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medicine, School of Medicine and Health Sciences, Universitat de Barcelona - UB, Carrer Casanova 143, 08036 Barcelona, Spain; Institute of Neuroscience, Universitat de Barcelona - UB, Passeig Vall d'Hebron 171, 08035 Barcelona, Spain; Institut d'Investigacions Mèdiques August Pi i Sunyer (IDIBAPS), Carrer del Rosselló, 149, 08036, Barcelona, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Andrews-Hanna JR",
+              "lastName": "Andrews-Hanna",
+              "firstName": "Jessica R",
+              "initials": "JR",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  { "affiliation": "Department of Psychology; Cognitive Science, University of Arizona, Tucson, USA." }
+                ]
+              }
+            },
+            {
+              "fullName": "Soriano-Mas C",
+              "lastName": "Soriano-Mas",
+              "firstName": "Carles",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Social Psychology and Quantitative Psychology, Institute of Neurosciences, University of Barcelona, Passeig de la Vall d'Hebron 171 and Bellvitge Biomedical Research Institute (IDIBELL) and CIBERSAM, Barcelona, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cardoner N",
+              "lastName": "Cardoner",
+              "firstName": "Narcís",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain; Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain; Department of Psychiatry and Forensic Medicine, School of Medicine Bellaterra, Universitat Autònoma de Barcelona, Avinguda de Can Domènech 08193 Bellaterra, Barcelona, Spain. Electronic address: ncardoner@santpau.cat."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "López-Solà C",
+              "lastName": "López-Solà",
+              "firstName": "Clara",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain; Health Clinical Psychology Section, Department of Psychiatry & Clinical Psychology, Institut Clínic de Neurociències (ICN), Fundació de Recerca Clínic Barcelona-Institut d'Investigacions Biomèdiques August Pi i Sunyer (IDIBAPS), Hospital Clínic of Barcelona, Carrer Rosselló, 149-153, 08036 Barcelona, Spain; Co-Director of the Master's in Mindfulness for Health: Practice, Research and Applications; Universitat de Barcelona (UB), Spain. Electronic address: clalopez@clinic.cat."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Serra-Blasco M",
+              "lastName": "Serra-Blasco",
+              "firstName": "Maria",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Network Centre for Biomedical Research on Mental Health (CIBERSAM), Instituto de Salud Carlos III (ISCIII), Avenida Monforte de Lemos 5, 28029 Madrid, Spain; ICOnnecta't Digital Health Programme, Catalan Institute of Oncology, Avinguda Granvia de l'Hospitalet, 199-203, 08908 Hospitalet del Llobregat, Spain; The Bellvitge Biomedical Research Institute IDIBELL, Psychooncology and Digital Health Group, Avinguda Granvia de l'Hospitalet, 199, 08908 Hospitalet de Llobregat, Spain."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": { "authorId": [{ "type": "ORCID", "value": "0000-0001-8627-2653" }] },
+        "journalInfo": {
+          "volume": "367",
+          "journalIssueId": 4324184,
+          "dateOfPublication": "2027 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "Psychiatry Res",
+            "title": "Psychiatry research",
+            "essn": "1872-7123",
+            "issn": "0165-1781",
+            "nlmid": "7911385",
+            "isoabbreviation": "Psychiatry Res"
+          },
+          "printPublicationDate": "2027-01-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "117575",
+        "abstractText": "Mindfulness-based cognitive therapy (MBCT) has emerged as a promising strategy for patients with obsessive-compulsive disorder (OCD) who do not fully respond to cognitive behavioral therapy. However, the neurobiological mechanisms underlying the effects of MBCT remain unclear. Functional magnetic resonance imaging (fMRI) is a critical tool for identifying brain changes associated with therapeutic interventions. We aimed to identify the neurobiological underpinnings of MBCT for clinically complex OCD by evaluating task-based fMRI during self-referential processing. Thirty-one patients with OCD (i.e., 15 randomized to a 3-month MBCT program and 16 to a treatment-as-usual group) underwent task-based fMRI scanning sessions focused on self-referential processing at baseline and after 3 months. During the fMRI sessions, participants completed a self-referential processing task, where they responded \"yes\" or \"no\" to whether an adjective described themselves. A flexible factorial model and within-group paired t-tests were used to evaluate the impact of the treatment group on longitudinal changes in brain activation. Our analyses revealed a group-by-time interaction in the dorsolateral prefrontal cortex (dlPFC) activity during self-referential processing. Patients with OCD treated with MBCT showed a reduction in dlPFC activation. An exploratory psychophysiological interaction analysis did not identify significant group-by-time changes in task-dependent functional connectivity between the dlPFC and regions within the default mode network. This study highlights that MBCT was associated with reduced dlPFC recruitment during self-referential processing in OCD, potentially reflecting less reliance on executive control during self-referential judgments. This dlPFC down-shift offers a plausible neurobiological correlate of MBCT effects in OCD.",
+        "affiliation": "Sant Pau Mental Health Research Group, Institut de Recerca Sant Pau (IR SANT PAU), Sant Quintí 77-79, 08041 Barcelona, Spain.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Randomized Controlled Trial", "Journal Article"] },
+        "grantsList": {
+          "grant": [
+            { "agency": "European Social Fund Plus", "grantId": "RYC2024-050082-I", "orderIn": 0 },
+            { "agency": "Instituto de Salud Carlos III", "grantId": "CD25/00029", "orderIn": 0 },
+            { "agency": "Agencia Estatal de Investigación", "orderIn": 0 },
+            { "agency": "Centres de Recerca de Catalunya", "orderIn": 0 },
+            { "agency": "Federación Española de Enfermedades Raras", "orderIn": 0 },
+            { "agency": "Generalitat de Catalunya", "grantId": "2021 SGR 00832", "orderIn": 0 },
+            { "agency": "Ministerio de Ciencia e Innovación", "grantId": "PID2022-139081OB-C22", "orderIn": 0 },
+            { "agency": "European Commission", "orderIn": 0 },
+            {
+              "agency": "Agència de Gestió d&apos;Ajuts Universitaris i de Recerca",
+              "grantId": "2021SGR01017",
+              "orderIn": 0
+            },
+            { "agency": "Instituto de Salud Carlos III", "grantId": "PI18/00856", "orderIn": 0 },
+            { "agency": "Instituto de Salud Carlos III", "grantId": "PI19/01184", "orderIn": 0 },
+            { "agency": "Ministerio de Ciencia, Innovación y Universidades", "orderIn": 0 }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Prefrontal Cortex",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PP", "qualifierName": "physiopathology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            { "majorTopic_YN": "N", "descriptorName": "Magnetic Resonance Imaging" },
+            { "majorTopic_YN": "Y", "descriptorName": "Self Concept" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Obsessive-Compulsive Disorder",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "DG", "qualifierName": "diagnostic imaging" },
+                  { "majorTopic_YN": "N", "abbreviation": "PP", "qualifierName": "physiopathology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Adult" },
+            { "majorTopic_YN": "N", "descriptorName": "Female" },
+            { "majorTopic_YN": "N", "descriptorName": "Male" },
+            { "majorTopic_YN": "N", "descriptorName": "Young Adult" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Mindfulness",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Cognitive Behavioral Therapy",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Dorsolateral Prefrontal Cortex",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "DG", "qualifierName": "diagnostic imaging" },
+                  { "majorTopic_YN": "N", "abbreviation": "PP", "qualifierName": "physiopathology" }
+                ]
+              }
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Functional magnetic resonance imaging (fMRI)",
+            "Mindfulness",
+            "Self",
+            "Task-based",
+            "Obsessive-compulsive Disorder (Ocd)"
+          ]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.psychres.2026.117575"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-02",
+        "dateOfCreation": "2026-11-17",
+        "dateOfRevision": "2026-12-03",
+        "electronicPublicationDate": "2026-11-11",
+        "firstPublicationDate": "2026-11-11",
+        "firstIndexDate": "2026-11-18",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "43008376",
+        "source": "MED",
+        "pmid": "43008376",
+        "doi": "10.1016/j.psychres.2026.117554",
+        "title": "Effectiveness of mindfulness-based interventions in UHR individuals and patients experiencing a first episode of psychosis: a systematic review and meta-analysis.",
+        "authorString": "Dalfin W, Tursini K, Laruelle F, Buschmann S, Krebs MO, Bernardin F, Laprévote V.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Dalfin W",
+              "lastName": "Dalfin",
+              "firstName": "W",
+              "initials": "W",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Centre psychothérapique de Nancy, Laxou, France; INSERM UMR-S 1329, Strasbourg Translational Neuroscience & Psychiatry, Regional University Hospital of Strasbourg, Strasbourg, France; Faculté de Médecine, Maïeutique, Métiers de la Santé, Université de Lorraine, Vandoeuvre-lès-Nancy, France. Electronic address: william.dalfin@cpn-laxou.com."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tursini K",
+              "lastName": "Tursini",
+              "firstName": "K",
+              "initials": "K",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [{ "affiliation": "Centre psychothérapique de Nancy, Laxou, France." }]
+              }
+            },
+            {
+              "fullName": "Laruelle F",
+              "lastName": "Laruelle",
+              "firstName": "F",
+              "initials": "F",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [{ "affiliation": "Centre psychothérapique de Nancy, Laxou, France." }]
+              }
+            },
+            {
+              "fullName": "Buschmann S",
+              "lastName": "Buschmann",
+              "firstName": "S",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [{ "affiliation": "Centre psychothérapique de Nancy, Laxou, France." }]
+              }
+            },
+            {
+              "fullName": "Krebs MO",
+              "lastName": "Krebs",
+              "firstName": "M-O",
+              "initials": "MO",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Université Paris Cité, Institute of Psychiatry and Neuroscience of Paris (IPNP), INSERM U1266, Physiopathology of psychiatric disorders, 75014, Paris, France; GHU-Paris Psychiatrie et Neurosciences, Hôpital Sainte Anne, pôle PEPIT, F-75014, Paris, France; Institut de Psychiatrie, Transition Network, CNRS GDR 3557, Paris, France."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bernardin F",
+              "lastName": "Bernardin",
+              "firstName": "F",
+              "initials": "F",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Centre psychothérapique de Nancy, Laxou, France; INSERM UMR-S 1329, Strasbourg Translational Neuroscience & Psychiatry, Regional University Hospital of Strasbourg, Strasbourg, France."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Laprévote V",
+              "lastName": "Laprévote",
+              "firstName": "V",
+              "initials": "V",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Centre psychothérapique de Nancy, Laxou, France; INSERM UMR-S 1329, Strasbourg Translational Neuroscience & Psychiatry, Regional University Hospital of Strasbourg, Strasbourg, France; Faculté de Médecine, Maïeutique, Métiers de la Santé, Université de Lorraine, Vandoeuvre-lès-Nancy, France."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "dataLinksTagsList": { "dataLinkstag": ["altmetrics"] },
+        "journalInfo": {
+          "volume": "367",
+          "journalIssueId": 4324184,
+          "dateOfPublication": "2027 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "Psychiatry Res",
+            "title": "Psychiatry research",
+            "essn": "1872-7123",
+            "issn": "0165-1781",
+            "nlmid": "7911385",
+            "isoabbreviation": "Psychiatry Res"
+          },
+          "printPublicationDate": "2027-01-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "117554",
+        "abstractText": "<h4>Introduction</h4>Guided and structured mindfulness-based interventions (MBIs) have shown good tolerance and promising effects on negative effects and psychosocial functioning. The evaluation of these approaches in Ultra High Risk (UHR) populations or during first-episode psychosis (FEP) is developing. This systematic review and meta-analysis aims to examine the effectiveness of MBIs in these populations.<h4>Method</h4>A systematic search was conducted (PubMed, PsychInfo, Embase, ClinicalTrials.gov). The included studies offered MBIs to participants meeting UHR and FEP criteria. Randomized controlled trials (RCTs) were included in a meta-analysis using a random-effects model.<h4>Results</h4>Three RCTs, three prospective studies, one qualitative study, and one case study published between 2013 and 2023 were selected. The studies suggest perceived benefits for stress management, self-reassurance and feelings of empowerment. The meta-analysis, based on only two RCTs comparing MBIs with treatment as usual, shows a significant post-intervention effect on negative symptoms (SMD = -0.67 [-1.12, -0.22]), which was not maintained at the 3-month follow-up (SMD = -0.40 [-0.99, 0.19]). Furthermore, no significant effect of MBIs on quality of life, social functioning, or mindfulness ability was observed, either immediately after the intervention or at the 3-month follow-up.<h4>Conclusion</h4>MBIs appear promising in UHR and FEP but evidence remains limited with small RCT pool, limited durability at follow-up, heterogeneity of patients and MBIs studied . Well-designed RCTs using standardized mindfulness protocols and relevant outcome measures are needed to confirm their usefulness in early intervention.",
+        "affiliation": "Centre psychothérapique de Nancy, Laxou, France; INSERM UMR-S 1329, Strasbourg Translational Neuroscience & Psychiatry, Regional University Hospital of Strasbourg, Strasbourg, France; Faculté de Médecine, Maïeutique, Métiers de la Santé, Université de Lorraine, Vandoeuvre-lès-Nancy, France. Electronic address: william.dalfin@cpn-laxou.com.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Meta-Analysis", "Systematic Review", "Review", "Journal Article"] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Psychotic Disorders",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Mindfulness",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            },
+            { "majorTopic_YN": "Y", "descriptorName": "Outcome Assessment, Health Care" }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Meta-analysis",
+            "Mindfulness",
+            "First Episode Of Psychosis (Fep)",
+            "Ultra High-risk For Psychosis"
+          ]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.psychres.2026.117554"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-12-02",
+        "dateOfCreation": "2026-11-10",
+        "dateOfRevision": "2026-12-03",
+        "electronicPublicationDate": "2026-10-26",
+        "firstPublicationDate": "2026-10-26",
+        "firstIndexDate": "2026-11-11",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "42901396",
+        "source": "MED",
+        "pmid": "42901396",
+        "doi": "10.1016/j.jad.2026.122646",
+        "title": "The effects of an online mindfulness-based intervention for parents of children with attention deficit/hyperactivity disorder.",
+        "authorString": "Zhang ZJ, Lo HHM, Cheung RYM, Chen Q, Yeung WT, Chan SKC, Au A, Wong EWY, Lee EK, Woo DMS, Bögels SM, Lau EN, Ng SM.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Zhang ZJ",
+              "lastName": "Zhang",
+              "firstName": "Zoe Jiwen",
+              "initials": "ZJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong; School of Nursing, Kunming Medical University, Kunming, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lo HHM",
+              "lastName": "Lo",
+              "firstName": "Herman Hay Ming",
+              "initials": "HHM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong. Electronic address: herman.lo@polyu.edu.hk."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cheung RYM",
+              "lastName": "Cheung",
+              "firstName": "Rebecca Y M",
+              "initials": "RYM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Education Studies, The Xi'an Jiaotong-Liverpool University, Suzhou, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen Q",
+              "lastName": "Chen",
+              "firstName": "Qirong",
+              "initials": "Q",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yeung WT",
+              "lastName": "Yeung",
+              "firstName": "Wing Tung",
+              "initials": "WT",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chan SKC",
+              "lastName": "Chan",
+              "firstName": "Stanley Kam Chung",
+              "initials": "SKC",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Jockey Club School of Public Health and Primary Care, The Chinese University of Hong Kong, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Au A",
+              "lastName": "Au",
+              "firstName": "Alma",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wong EWY",
+              "lastName": "Wong",
+              "firstName": "Elisabeth Wai Yin",
+              "initials": "EWY",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [{ "affiliation": "The Hong Kong College of Psychiatrists, Hong Kong." }]
+              }
+            },
+            {
+              "fullName": "Lee EK",
+              "lastName": "Lee",
+              "firstName": "Eric Kam-Pui",
+              "initials": "EK",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Jockey Club School of Public Health and Primary Care, The Chinese University of Hong Kong, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Woo DMS",
+              "lastName": "Woo",
+              "firstName": "Doris Mei Sum",
+              "initials": "DMS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Clinical Psychology, The Hong Kong Psychological Society, Hong Kong; Woo Mei Sum Psychological Service, Hong Kong."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bögels SM",
+              "lastName": "Bögels",
+              "firstName": "Susan M",
+              "initials": "SM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Faculty of Social and Behavioural Sciences, The University of Amsterdam, Amsterdam, Netherlands."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lau EN",
+              "lastName": "Lau",
+              "firstName": "Elsa Ngar-Sze",
+              "initials": "EN",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  { "affiliation": "School of Education, The Chinese University of Hong Kong, Hong Kong." }
+                ]
+              }
+            },
+            {
+              "fullName": "Ng SM",
+              "lastName": "Ng",
+              "firstName": "Siu-Man",
+              "initials": "SM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Social Work & Social Administration, The University of Hong Kong, Hong Kong."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "journalInfo": {
+          "volume": "417",
+          "journalIssueId": 4314624,
+          "dateOfPublication": "2027 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "J Affect Disord",
+            "title": "Journal of affective disorders",
+            "essn": "1573-2517",
+            "issn": "0165-0327",
+            "nlmid": "7906073",
+            "isoabbreviation": "J Affect Disord"
+          },
+          "printPublicationDate": "2027-01-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "122646",
+        "abstractText": "Mindfulness-based interventions (MBIs) have been identified as a complementary treatment for children with ADHD. While there is a growing interest in developing MBIs in online formats, its application in parents is largely based on healthy populations. A two-arm randomized controlled trial (RCT) was designed to investigate the effectiveness of an online MBI (arm 1) compared with an online psychoeducation (PSY) program (arm 2). Outcomes were measured before the intervention, after the intervention, and at 3-month follow-up. A total of 248 parents whose children with ADHD symptoms aged 6 to 12 years old participated in the study, with 131 parents assigned to the online MBI group and 117 to the PSY group. Both groups indicated significant and lasting improvements in their children's ADHD symptoms, executive functioning, and parental well-being. In addition, parental stress levels and two dimensions of expressed emotion, including critical comments and initial statements, decreased significantly in both groups. Notably, a specific benefit of the online MBI was identified for insomnia. A small-magnitude improvement in parent-child relationship quality, as a dimension of expressed emotion, was observed in the repeated measures ANOVA but was not consistently supported by the sensitivity analysis. Future studies should verify the specific and sustainable treatment effects of MBIs, strengthening parental engagement and support.",
+        "affiliation": "Department of Applied Social Sciences, The Hong Kong Polytechnic University, Hong Kong; School of Nursing, Kunming Medical University, Kunming, China.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Randomized Controlled Trial", "Journal Article"] },
+        "grantsList": { "grant": [{ "agency": "University Grants Committee Research Grants Council", "orderIn": 0 }] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            { "majorTopic_YN": "N", "descriptorName": "Treatment Outcome" },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Stress, Psychological",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Expressed Emotion" },
+            { "majorTopic_YN": "N", "descriptorName": "Parent-Child Relations" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Parents",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "ED", "qualifierName": "education" },
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Attention Deficit Disorder with Hyperactivity",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Internet" },
+            { "majorTopic_YN": "N", "descriptorName": "Adult" },
+            { "majorTopic_YN": "N", "descriptorName": "Child" },
+            { "majorTopic_YN": "N", "descriptorName": "Female" },
+            { "majorTopic_YN": "N", "descriptorName": "Male" },
+            { "majorTopic_YN": "N", "descriptorName": "Executive Function" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Mindfulness",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" }]
+              }
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Parents",
+            "Randomized controlled trial",
+            "Attention Deficit/hyperactivity Disorder",
+            "Online",
+            "Mindfulness-based Intervention"
+          ]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.jad.2026.122646"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-11-11",
+        "dateOfCreation": "2026-10-20",
+        "dateOfRevision": "2026-11-12",
+        "electronicPublicationDate": "2026-10-20",
+        "firstPublicationDate": "2026-10-20",
+        "firstIndexDate": "2026-10-21",
+        "hasEvaluations": "N"
+      },
+      {
+        "id": "42778032",
+        "source": "MED",
+        "pmid": "42778032",
+        "doi": "10.1016/j.jad.2026.122555",
+        "title": "Effects of transcendental meditation on mental health and work productivity among university staff in Australia: A randomised controlled trial.",
+        "authorString": "Khanal MK, Karimi L, Saunders P, Nguyen K, Lee K, Hallam KT, de Courten B.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Khanal MK",
+              "lastName": "Khanal",
+              "firstName": "Mahesh Kumar",
+              "initials": "MK",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Karimi L",
+              "lastName": "Karimi",
+              "firstName": "Leila",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia; School of Medicine and Healthcare Management, Caucasus University, Tbilisi, Georgia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Saunders P",
+              "lastName": "Saunders",
+              "firstName": "Peter",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Nguyen K",
+              "lastName": "Nguyen",
+              "firstName": "Kathy",
+              "initials": "K",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lee K",
+              "lastName": "Lee",
+              "firstName": "Kevin",
+              "initials": "K",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Faculty of Medicine, Nursing and Health Sciences, Monash University, Melbourne, VIC, 3168, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hallam KT",
+              "lastName": "Hallam",
+              "firstName": "Karen T",
+              "initials": "KT",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "de Courten B",
+              "lastName": "de Courten",
+              "firstName": "Barbora",
+              "initials": "B",
+              "authorId": { "type": "ORCID", "value": "0000-0001-8760-2511" },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia; Department of Medicine, School of Clinical Sciences at Monash Health, Monash University, Melbourne, VIC, 3168, Australia; Department of Diabetes and Vascular Medicine, Monash Health, Clayton, VIC, 3186, Australia. Electronic address: barbora.decourten@rmit.edu.au."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": { "authorId": [{ "type": "ORCID", "value": "0000-0001-8760-2511" }] },
+        "journalInfo": {
+          "volume": "416",
+          "journalIssueId": 4294464,
+          "dateOfPublication": "2027 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2027,
+          "journal": {
+            "medlineAbbreviation": "J Affect Disord",
+            "title": "Journal of affective disorders",
+            "essn": "1573-2517",
+            "issn": "0165-0327",
+            "nlmid": "7906073",
+            "isoabbreviation": "J Affect Disord"
+          },
+          "printPublicationDate": "2027-01-01"
+        },
+        "pubYear": "2027",
+        "pageInfo": "122555",
+        "abstractText": "<h4>Background</h4>Chronic psychological stress is a major public health problem with adverse effects on mental health, health-related quality of life (HRQoL), and work functioning. Transcendental Meditation (TM) is a standardised meditation that may reduce stress and enhance wellbeing, yet long-term evidence in workplace settings is limited. This study evaluated the effect of TM on perceived stress and related outcomes among Australian university staff.<h4>Methods</h4>This two-arm, open-label randomised controlled trial enrolled staff of an Australian university into TM (5-day training plus regular practice, n = 65) or control (usual wellbeing resources, n = 64) groups. Symptoms of perceived stress (primary outcome), anxiety and depression symptoms, workplace burnout, poor sleep, well-being, HRQoL, and productivity impairment were assessed at baseline, 3, and 6 months. Analyses were conducted using baseline-adjusted linear mixed models under the intention-to-treat principle.<h4>Results</h4>TM significantly reduced perceived stress over 6 months compared with control (adjusted mean difference - 2.25 [95% CI: -3.33, -1.17], p < .001) with a moderate effect size (Hedge g = -0.52). Significant improvements were also observed in symptoms of anxiety, depression, burnout, sleep quality (mean differences -0.25 to -2.89), well-being, and HRQoL (1.08 to 1.64). Exploratory analysis showed that twice-daily practice was significantly associated with improvements in perceived stress, well-being, HRQoL, symptoms of depression and burnout (p < .05). No adverse effects were reported.<h4>Conclusions</h4>TM produced significant improvements in stress, mental health, sleep, and HRQoL over six months and warrants consideration as a safe, effective workplace mental health strategy, but active-comparator trials with longer follow-up are needed.",
+        "affiliation": "School of Health and Biomedical Sciences, RMIT University, Melbourne, VIC, 3083, Australia.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": { "pubType": ["Randomized Controlled Trial", "Journal Article"] },
+        "grantsList": { "grant": [{ "agency": "David Lynch Foundation", "orderIn": 0 }] },
+        "meshHeadingList": {
+          "meshHeading": [
+            { "majorTopic_YN": "N", "descriptorName": "Humans" },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Meditation",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "MT", "qualifierName": "methods" },
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Depression",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Stress, Psychological",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Anxiety",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            { "majorTopic_YN": "Y", "descriptorName": "Mental Health" },
+            { "majorTopic_YN": "Y", "descriptorName": "Efficiency" },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Burnout, Professional",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  { "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" },
+                  { "majorTopic_YN": "N", "abbreviation": "TH", "qualifierName": "therapy" }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Quality of Life",
+              "meshQualifierList": {
+                "meshQualifier": [{ "majorTopic_YN": "N", "abbreviation": "PX", "qualifierName": "psychology" }]
+              }
+            },
+            { "majorTopic_YN": "N", "descriptorName": "Universities" },
+            { "majorTopic_YN": "N", "descriptorName": "Adult" },
+            { "majorTopic_YN": "N", "descriptorName": "Middle Aged" },
+            { "majorTopic_YN": "N", "descriptorName": "Australia" },
+            { "majorTopic_YN": "N", "descriptorName": "Female" },
+            { "majorTopic_YN": "N", "descriptorName": "Male" },
+            { "majorTopic_YN": "N", "descriptorName": "Psychological Well-Being" },
+            { "majorTopic_YN": "N", "descriptorName": "Subjective Stress" }
+          ]
+        },
+        "keywordList": {
+          "keyword": ["Distress", "Emotion Regulation", "Transcendental Meditation", "Work Impairment"]
+        },
+        "subsetList": { "subset": [{ "code": "IM", "name": "Index Medicus" }] },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.jad.2026.122555"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 1,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-10-16",
+        "dateOfCreation": "2026-09-23",
+        "dateOfRevision": "2026-10-20",
+        "electronicPublicationDate": "2026-09-23",
+        "firstPublicationDate": "2026-09-23",
+        "firstIndexDate": "2026-09-25",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

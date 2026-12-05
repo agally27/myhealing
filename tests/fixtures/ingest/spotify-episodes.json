@@ -1,0 +1,28 @@
+{
+  "_fixture_note": "Hand-written from the Spotify Web API reference (Get show episodes). Not a recorded response.",
+  "href": "https://api.spotify.com/v1/shows/4rOoJ6Egrf8K2IrywzwOMk/episodes?offset=0&limit=2&market=GB",
+  "limit": 2,
+  "next": null,
+  "offset": 0,
+  "total": 2,
+  "items": [
+    {
+      "id": "512ojhOuo1ktJprKbVcKyQ",
+      "name": "Episode 12: Slowing down",
+      "description": "Why rest matters.",
+      "release_date": "2026-11-20",
+      "release_date_precision": "day",
+      "duration_ms": 1686230,
+      "external_urls": { "spotify": "https://open.spotify.com/episode/512ojhOuo1ktJprKbVcKyQ" }
+    },
+    {
+      "id": "7makk4oTQel546B0PZlDM5",
+      "name": "Episode 11: Breathing",
+      "description": "A guided breathing practice.",
+      "release_date": "2026-11-13",
+      "release_date_precision": "day",
+      "duration_ms": 900000,
+      "external_urls": { "spotify": "https://open.spotify.com/episode/7makk4oTQel546B0PZlDM5" }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_fixture_note": "Hand-written from the Spotify Web API reference (Search for item, type=show). Not a recorded response: no Spotify credentials were available when fixtures were recorded.",
+  "shows": {
+    "href": "https://api.spotify.com/v1/search?query=mindfulness&type=show&market=GB&offset=0&limit=2",
+    "limit": 2,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total": 2,
+    "items": [
+      {
+        "id": "4rOoJ6Egrf8K2IrywzwOMk",
+        "name": "Example &amp; Calm Show",
+        "publisher": "Example Publisher",
+        "description": "<p>Weekly conversations about rest &amp; recovery.</p>",
+        "explicit": false,
+        "total_episodes": 120,
+        "media_type": "audio",
+        "type": "show",
+        "uri": "spotify:show:4rOoJ6Egrf8K2IrywzwOMk",
+        "href": "https://api.spotify.com/v1/shows/4rOoJ6Egrf8K2IrywzwOMk",
+        "external_urls": { "spotify": "https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk" },
+        "images": [
+          { "url": "https://i.scdn.co/image/example-64", "height": 64, "width": 64 },
+          { "url": "https://i.scdn.co/image/example-640", "height": 640, "width": 640 }
+        ]
+      },
+      null,
+      {
+        "id": "2bAdLinkShow0000000000",
+        "name": "Show with an unsafe link",
+        "publisher": "Nobody",
+        "description": "",
+        "explicit": true,
+        "total_episodes": 3,
+        "external_urls": { "spotify": "javascript:alert(1)" },
+        "images": []
+      }
+    ]
+  }
+}

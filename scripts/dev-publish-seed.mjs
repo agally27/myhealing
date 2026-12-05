@@ -13,9 +13,17 @@ if (!/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url)) {
 }
 const admin = createClient(url, key, { auth: { persistSession: false } });
 const now = new Date().toISOString();
-for (const table of ["activities", "affirmations", "recipes"]) {
+// Articles and therapies can't be published without a named reviewer. Locally,
+// that field says plainly that nobody has reviewed them.
+const unreviewed = { reviewed_by: "Local preview only: NOT reviewed", reviewed_at: now.slice(0, 10) };
+for (const table of ["activities", "affirmations", "recipes", "articles", "natural_therapies"]) {
   // Recipes can't be published unless allergens are marked reviewed; locally only, the seed's are.
-  const extra = table === "recipes" ? { allergens_reviewed: true } : {};
+  const extra =
+    table === "recipes"
+      ? { allergens_reviewed: true }
+      : table === "articles" || table === "natural_therapies"
+        ? unreviewed
+        : {};
   const { data, error } = await admin
     .from(table)
     .update({

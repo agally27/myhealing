@@ -346,6 +346,70 @@ export type Database = {
         };
         Relationships: [];
       };
+      articles: {
+        Row: {
+          author_id: string | null;
+          author_name: string | null;
+          body: string;
+          created_at: string;
+          evidence_level: Database["public"]["Enums"]["evidence_level"] | null;
+          featured: boolean;
+          id: string;
+          published_at: string | null;
+          review_note: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          search: unknown;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          title: string;
+          topic: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          author_name?: string | null;
+          body: string;
+          created_at?: string;
+          evidence_level?: Database["public"]["Enums"]["evidence_level"] | null;
+          featured?: boolean;
+          id?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          search?: never;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          title: string;
+          topic: string;
+          updated_at?: string;
+        };
+        Update: {
+          author_id?: string | null;
+          author_name?: string | null;
+          body?: string;
+          created_at?: string;
+          evidence_level?: Database["public"]["Enums"]["evidence_level"] | null;
+          featured?: boolean;
+          id?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          search?: never;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary?: string;
+          title?: string;
+          topic?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       audio_tracks: {
         Row: {
           created_at: string;
@@ -465,6 +529,52 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      content_references: {
+        Row: {
+          article_id: string | null;
+          citation: string;
+          created_at: string;
+          id: string;
+          position: number;
+          therapy_id: string | null;
+          url: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          article_id?: string | null;
+          citation: string;
+          created_at?: string;
+          id?: string;
+          position?: number;
+          therapy_id?: string | null;
+          url?: string | null;
+        };
+        Update: {
+          article_id?: string | null;
+          citation?: string;
+          created_at?: string;
+          id?: string;
+          position?: number;
+          therapy_id?: string | null;
+          url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "content_references_article_id_fkey";
+            columns: ["article_id"];
+            isOneToOne: false;
+            referencedRelation: "articles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "content_references_therapy_id_fkey";
+            columns: ["therapy_id"];
+            isOneToOne: false;
+            referencedRelation: "natural_therapies";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       daily_checkins: {
         Row: {
@@ -892,6 +1002,282 @@ export type Database = {
         };
         Relationships: [];
       };
+      natural_therapies: {
+        Row: {
+          author_id: string | null;
+          created_at: string;
+          evidence_level: Database["public"]["Enums"]["evidence_level"];
+          evidence_summary: string;
+          id: string;
+          name: string;
+          overview: string;
+          practitioner_advice: string | null;
+          published_at: string | null;
+          review_note: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          safety: string;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          updated_at: string;
+          what_to_expect: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          created_at?: string;
+          evidence_level: Database["public"]["Enums"]["evidence_level"];
+          evidence_summary: string;
+          id?: string;
+          name: string;
+          overview: string;
+          practitioner_advice?: string | null;
+          published_at?: string | null;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          safety: string;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          updated_at?: string;
+          what_to_expect?: string | null;
+        };
+        Update: {
+          author_id?: string | null;
+          created_at?: string;
+          evidence_level?: Database["public"]["Enums"]["evidence_level"];
+          evidence_summary?: string;
+          id?: string;
+          name?: string;
+          overview?: string;
+          practitioner_advice?: string | null;
+          published_at?: string | null;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          safety?: string;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary?: string;
+          updated_at?: string;
+          what_to_expect?: string | null;
+        };
+        Relationships: [];
+      };
+      news_items: {
+        Row: {
+          created_at: string;
+          guid: string;
+          id: string;
+          journal: string | null;
+          kind: string;
+          published_at: string;
+          source_id: string;
+          status: Database["public"]["Enums"]["content_status"];
+          study_type: string | null;
+          summary: string | null;
+          title: string;
+          url: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          guid: string;
+          id?: string;
+          journal?: string | null;
+          kind: string;
+          published_at: string;
+          source_id: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          study_type?: string | null;
+          summary?: string | null;
+          title: string;
+          url: string;
+        };
+        Update: {
+          created_at?: string;
+          guid?: string;
+          id?: string;
+          journal?: string | null;
+          kind?: string;
+          published_at?: string;
+          source_id?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          study_type?: string | null;
+          summary?: string | null;
+          title?: string;
+          url?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "news_items_source_id_fkey";
+            columns: ["source_id"];
+            isOneToOne: false;
+            referencedRelation: "news_sources";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      news_sources: {
+        Row: {
+          auto_publish: boolean;
+          category: string;
+          created_at: string;
+          enabled: boolean;
+          feed_url: string | null;
+          homepage: string | null;
+          id: string;
+          kind: string;
+          last_error: string | null;
+          last_fetched_at: string | null;
+          last_status: string | null;
+          name: string;
+          query: string | null;
+          review_note: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auto_publish?: boolean;
+          category: string;
+          created_at?: string;
+          enabled?: boolean;
+          feed_url?: string | null;
+          homepage?: string | null;
+          id?: string;
+          kind: string;
+          last_error?: string | null;
+          last_fetched_at?: string | null;
+          last_status?: string | null;
+          name: string;
+          query?: string | null;
+          review_note?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          auto_publish?: boolean;
+          category?: string;
+          created_at?: string;
+          enabled?: boolean;
+          feed_url?: string | null;
+          homepage?: string | null;
+          id?: string;
+          kind?: string;
+          last_error?: string | null;
+          last_fetched_at?: string | null;
+          last_status?: string | null;
+          name?: string;
+          query?: string | null;
+          review_note?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      podcast_episodes: {
+        Row: {
+          created_at: string;
+          duration_seconds: number | null;
+          external_id: string;
+          external_url: string;
+          id: string;
+          podcast_id: string;
+          published_at: string | null;
+          summary: string | null;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          duration_seconds?: number | null;
+          external_id: string;
+          external_url: string;
+          id?: string;
+          podcast_id: string;
+          published_at?: string | null;
+          summary?: string | null;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          duration_seconds?: number | null;
+          external_id?: string;
+          external_url?: string;
+          id?: string;
+          podcast_id?: string;
+          published_at?: string | null;
+          summary?: string | null;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "podcast_episodes_podcast_id_fkey";
+            columns: ["podcast_id"];
+            isOneToOne: false;
+            referencedRelation: "podcasts";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      podcasts: {
+        Row: {
+          added_by: string | null;
+          artwork_url: string | null;
+          created_at: string;
+          description: string | null;
+          editor_note: string | null;
+          episodes_refreshed_at: string | null;
+          external_id: string;
+          external_url: string;
+          id: string;
+          provider: string;
+          published_at: string | null;
+          publisher: string | null;
+          refresh_error: string | null;
+          status: Database["public"]["Enums"]["content_status"];
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_by?: string | null;
+          artwork_url?: string | null;
+          created_at?: string;
+          description?: string | null;
+          editor_note?: string | null;
+          episodes_refreshed_at?: string | null;
+          external_id: string;
+          external_url: string;
+          id?: string;
+          provider: string;
+          published_at?: string | null;
+          publisher?: string | null;
+          refresh_error?: string | null;
+          status?: Database["public"]["Enums"]["content_status"];
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          added_by?: string | null;
+          artwork_url?: string | null;
+          created_at?: string;
+          description?: string | null;
+          editor_note?: string | null;
+          episodes_refreshed_at?: string | null;
+          external_id?: string;
+          external_url?: string;
+          id?: string;
+          provider?: string;
+          published_at?: string | null;
+          publisher?: string | null;
+          refresh_error?: string | null;
+          status?: Database["public"]["Enums"]["content_status"];
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       practice_sessions: {
         Row: {
           completed_seconds: number;
@@ -1282,6 +1668,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      user_affirmations: {
+        Row: {
+          affirmation_id: string | null;
+          body: string | null;
+          created_at: string;
+          id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          affirmation_id?: string | null;
+          body?: string | null;
+          created_at?: string;
+          id?: string;
+          user_id: string;
+        };
+        Update: {
+          affirmation_id?: string | null;
+          body?: string | null;
+          created_at?: string;
+          id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_affirmations_affirmation_id_fkey";
+            columns: ["affirmation_id"];
+            isOneToOne: false;
+            referencedRelation: "affirmations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       user_preferences: {
         Row: {
           activity_level: string | null;
@@ -1436,6 +1855,7 @@ export type Database = {
     Enums: {
       app_role: "admin" | "editor";
       content_status: "draft" | "published" | "archived";
+      evidence_level: "strong" | "moderate" | "emerging" | "traditional" | "insufficient";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -1548,6 +1968,7 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "editor"],
       content_status: ["draft", "published", "archived"],
+      evidence_level: ["strong", "moderate", "emerging", "traditional", "insufficient"],
     },
   },
 } as const;

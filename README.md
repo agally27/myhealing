@@ -20,16 +20,17 @@ Local auth emails (magic links, password resets) are caught by Mailpit at http:/
 
 ## Scripts
 
-| Script                   | What it does                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `npm run check`          | Typecheck, lint, unit tests                                                                            |
-| `npm test`               | Unit tests (Vitest)                                                                                    |
-| `npm run test:db`        | Row Level Security tests (pgTAP, needs local Supabase)                                                 |
-| `npm run test:e2e`       | End-to-end tests (Playwright; run `npm run build` first)                                               |
-| `npm run db:reset`       | Rebuild the local database from migrations + `seed.sql`                                                |
-| `npm run db:types`       | Regenerate `src/types/database.ts` after changing migrations                                           |
-| `npm run db:dev-publish` | **Local only.** Publish the draft seed content so the app can be previewed (refuses non-local URLs)    |
-| `npm run ai:embed`       | Embed published activities for companion retrieval (needs `VOYAGE_API_KEY`; `-- --dry-run` to preview) |
+| Script                     | What it does                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run check`            | Typecheck, lint, unit tests                                                                            |
+| `npm test`                 | Unit tests (Vitest)                                                                                    |
+| `npm run test:db`          | Row Level Security tests (pgTAP, needs local Supabase)                                                 |
+| `npm run test:integration` | News and podcast ingest, end to end against local Supabase, using recorded fixtures                    |
+| `npm run test:e2e`         | End-to-end tests (Playwright; run `npm run build` first)                                               |
+| `npm run db:reset`         | Rebuild the local database from migrations + `seed.sql`                                                |
+| `npm run db:types`         | Regenerate `src/types/database.ts` after changing migrations                                           |
+| `npm run db:dev-publish`   | **Local only.** Publish the draft seed content so the app can be previewed (refuses non-local URLs)    |
+| `npm run ai:embed`         | Embed published activities for companion retrieval (needs `VOYAGE_API_KEY`; `-- --dry-run` to preview) |
 
 To use an already-installed Chromium for E2E instead of `npx playwright install`, set `PLAYWRIGHT_CHROMIUM_PATH`.
 
@@ -54,7 +55,8 @@ supabase/
   migrations/          Version-controlled SQL
   seed.sql             Local-only seed (draft content only)
   tests/database/      pgTAP RLS tests
-tests/unit, tests/e2e
+tests/unit, tests/e2e, tests/integration
+tests/fixtures/ingest   Recorded feed/API responses for ingest tests
 ```
 
 Rules the code follows:
@@ -68,23 +70,27 @@ Rules the code follows:
 - **Private files.** Journal photos live in the private `journal-media` bucket under `<user_id>/<entry_id>/`, are served only through short-lived signed URLs, and are deleted with their entry or account.
 - **Studios make no false claims about sound.** Bells and soundscapes are generated in the browser (Web Audio) and named as what they are. Recorded audio lives in the private `studio-audio` bucket. Members can only open files that belong to a **published** `audio_tracks` row, through 3-hour signed URLs. Until recordings exist, the studios say so instead of showing placeholders.
 - **Allergies are checked in layers, and fail closed.** Every recipe ingredient declares its UK allergens, and a recipe always includes them (database trigger). Diet labels can't contradict allergens (checks). A recipe can't be published until an editor marks its allergens reviewed. The app also scans ingredient names for allergen keywords (`features/nutrition/allergy.ts`). The database refuses to put a conflicting recipe in a member's meal plan, whatever the app sends. The AI meal planner only ever sees recipes that already passed these checks, never the member's allergies or diary.
+- **Evidence is labelled, not implied.** Articles that make health claims, and every natural therapy, carry an evidence level (strong → insufficient) and can't be published without a named reviewer and at least one reference (database checks and triggers). News comes only from sources an editor has approved (`news_sources.enabled`), is shown as the source wrote it with a link, and lands as a draft unless that source is set to auto-publish. Research items always say what kind of study they are.
+- **External calls are server-only.** Feeds, Europe PMC, Apple and Spotify are fetched in `src/server/integrations/` (https only, timeouts, size caps, no entity expansion). Podcast artwork is proxied through `next/image`; listening happens on Apple or Spotify, by link.
 - **Practice counts automatically.** Studio sessions of a minute or more are saved to `practice_sessions`, and a database trigger adds the matching `activity_completions` row, so progress and streaks include them.
 
 ## Environment variables
 
 See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browser.
 
-| Variable                               | Where  | Notes                                                                                           |
-| -------------------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | all    | Used for auth email redirect links                                                              |
-| `NEXT_PUBLIC_SUPABASE_URL`             | all    |                                                                                                 |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | all    | Publishable (or legacy anon) key                                                                |
-| `SUPABASE_SECRET_KEY`                  | server | **Secret.** Bypasses RLS. Never expose it.                                                      |
-| `ANTHROPIC_API_KEY`                    | server | **Secret.** Enables the AI companion.                                                           |
-| `AI_PROVIDER`                          | server | `anthropic` (default) or `mock` (simulated replies for dev/tests; refused on Vercel production) |
-| `AI_MODEL`                             | server | Optional; defaults to `claude-opus-5-5`                                                         |
-| `AI_DAILY_LIMIT`                       | server | Optional; AI requests per member per rolling 24 hours (default 30)                              |
-| `VOYAGE_API_KEY`                       | server | Optional, **secret**. Embeddings for grounding answers in published content                     |
+| Variable                                      | Where  | Notes                                                                                           |
+| --------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                        | all    | Used for auth email redirect links                                                              |
+| `NEXT_PUBLIC_SUPABASE_URL`                    | all    |                                                                                                 |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`        | all    | Publishable (or legacy anon) key                                                                |
+| `SUPABASE_SECRET_KEY`                         | server | **Secret.** Bypasses RLS. Never expose it.                                                      |
+| `ANTHROPIC_API_KEY`                           | server | **Secret.** Enables the AI companion.                                                           |
+| `AI_PROVIDER`                                 | server | `anthropic` (default) or `mock` (simulated replies for dev/tests; refused on Vercel production) |
+| `AI_MODEL`                                    | server | Optional; defaults to `claude-opus-5-5`                                                         |
+| `AI_DAILY_LIMIT`                              | server | Optional; AI requests per member per rolling 24 hours (default 30)                              |
+| `VOYAGE_API_KEY`                              | server | Optional, **secret**. Embeddings for grounding answers in published content                     |
+| `CRON_SECRET`                                 | server | **Secret**, 16+ characters. Vercel Cron sends it to `/api/cron/ingest` (daily news + podcasts)  |
+| `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` | server | Optional, **secret**. Adds Spotify to the editors' podcast finder; Apple works without keys     |
 
 ## Deploying (Supabase + Vercel)
 
@@ -97,7 +103,9 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
 3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
 4. **Studio recordings** (until the Phase 7 admin dashboard): an editor uploads a file to the `studio-audio` bucket under `<studio>/<file>` (for example `sleep/evening-body-scan.mp3`) in Supabase Studio. They then insert an `audio_tracks` row with title, studio, duration, storage path, MIME type, **credit and licence**, and finally set `status = 'published'` and `published_at = now()`.
 5. **Recipes** (until the Phase 7 admin dashboard): an editor inserts a `recipes` row and its `recipe_ingredients` in Supabase Studio, declaring each ingredient's allergens. They check every declaration against real product labels, set `allergens_reviewed = true`, then publish. Draft seed recipes exist locally only and still need this review.
-6. **Roles:** grant an administrator or editor with SQL, never from the app:
+6. **Library, therapies and news** (until the Phase 7 admin dashboard): in Supabase Studio, an editor reviews each draft article or therapy and its `content_references`, sets `reviewed_by` and `reviewed_at`, then publishes. To approve a news source, set `enabled = true` (and `auto_publish = true` only if its items may go live without review).
+7. **Podcasts:** an editor curates shows at `/explore/podcasts/manage`. Publishing a show fetches its latest episodes; the daily cron keeps them fresh.
+8. **Roles:** grant an administrator or editor with SQL, never from the app:
    `insert into public.user_roles (user_id, role) values ('<uuid>', 'admin');`
 
 ## Disclaimer

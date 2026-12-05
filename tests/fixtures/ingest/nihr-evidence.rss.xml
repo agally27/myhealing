@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>NIHR Evidence</title>
+	<atom:link href="https://evidence.nihr.ac.uk/feed/" rel="self" type="application/rss+xml" />
+	<link>https://evidence.nihr.ac.uk/</link>
+	<description>Informative and accessible health and care research</description>
+	<lastBuildDate>Thu, 11 Dec 2025 09:09:27 +0000</lastBuildDate>
+	<language>en-GB</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+	<item>
+		<title>Cardiovascular disease: new ways to detect risk and improve outcomes</title>
+		<link>https://evidence.nihr.ac.uk/collection/cardiovascular-disease-new-ways-to-detect-risk-and-improve-outcomes/</link>
+		
+		<dc:creator><![CDATA[Sam Cassidy]]></dc:creator>
+		<pubDate>Tue, 22 Jul 2025 09:26:45 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<guid isPermaLink="false">https://evidence.nihr.ac.uk/?p=66159</guid>
+
+					<description><![CDATA[Cardiovascular disease (conditions affecting the heart or blood vessels) accounts for around 1 in 4 deaths in the UK each year, according to the British Heart Foundation, with healthcare costs in England estimated at £10 billion a year.&#160; A person’s risk of cardiovascular disease depends on their blood pressure, weight, cholesterol, smoking status, family history, ...]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Cardiovascular disease (conditions affecting the heart or blood vessels) accounts for around 1 in 4 deaths in the UK each year, according to the <a href="https://www.bhf.org.uk/-/media/files/for-professionals/research/heart-statistics/bhf-cvd-statistics-england-factsheet.pdf" target="_blank" rel="noreferrer noopener">British Heart Foundation</a>, with healthcare costs in England estimated at £10 billion a year.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">A person’s risk of cardiovascular disease depends on their blood pressure, weight, cholesterol, smoking status, family history, and other factors. Identifying someone at increased risk allows them to take preventive measures, for example, changing their lifestyle or taking medicines. Such measures can reduce risk and&nbsp;improve health outcomes, and potentially delay or prevent cardiovascular disease.</p>
+
+
+
+<p class="wp-block-paragraph">Predicting and preventing ill health is a priority in the Government’s <a href="https://www.gov.uk/government/publications/10-year-health-plan-for-england-fit-for-the-future/fit-for-the-future-10-year-health-plan-for-england-executive-summary" target="_blank" rel="noreferrer noopener">10 year plan for the NHS</a> in England. An assessment of cardiovascular risk is part of routine care during the NHS Health Check, but research suggests that the identification of individuals’ future risk could be improved.&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">In July 2025, an NIHR Evidence webinar highlighted 3 promising NIHR projects, based on information from clinical care. The research points to new ways to identify people at risk of heart and circulation problems.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="new-qrisk4-tool-predicts-10-year-cardiovascular-risk">New QRISK4 tool predicts 10 year cardiovascular risk</h2>
+
+
+
+<p class="wp-block-paragraph">Cardiovascular risk calculators, such as <a href="https://www.qrisk.org/" target="_blank" rel="noreferrer noopener">QRISK3</a>, are tools used by clinicians to estimate people’s risk of having or developing a heart condition over time. They use routinely collected information such as age, sex, and blood pressure. <a href="https://www.nice.org.uk/guidance/ng238/chapter/Recommendations#:~:text=Use%20the%20QRISK3%20tool%20to%20calculate%20the%20estimated%20CVD%20risk%20within%20the%20next%2010%C2%A0years%20for%20people%20aged%20between%2025%20and%2084%20without%20CVD.%20%5BMay%202023%5D" target="_blank" rel="noreferrer noopener">QRISK3 is recommended by the National Institute for Health and Care Excellence (NICE)</a> as part of formal assessments of cardiovascular disease risk for people aged between 25 and 84.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Julia Hippisley-Cox, Professor of Clinical Epidemiology and Predictive Medicine, Queen Mary University of London and Honorary Consultant in Public Health, Barts NHS Trust, delivered the first presentation at the webinar. She discussed the latest version of her team’s cardiovascular risk calculator: QRISK4.&nbsp;The findings were published in <a href="https://www.nature.com/articles/s41591-024-02905-y#Abs1" target="_blank" rel="noreferrer noopener">Nature Medicine</a>.&nbsp;</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="QRISK4: a new 10‑year cardiovascular risk prediction tool" width="1200" height="675" src="https://www.youtube.com/embed/nCZ7zN48hac?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Development and validation of a new algorithm for improved cardiovascular risk prediction; Julia Hippisley-Cox, Carol A. C. Coupland, Mona Bafadhel, Richard E. K. Russell, Aziz Sheikh, Peter Brindle &amp; Keith M. Channon. Nat Med 30, 1440–1447 (2024). https://doi.org/10.1038/s41591-024-02905-y. Funding: NIHR, John Fell Fund, Oxford. Data: QResearch database &amp; NHS England &amp; GP practices</em>&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="ai-enabled-ecg-for-cardiovascular-disease-risk-prediction">AI-enabled ECG for cardiovascular disease risk prediction&nbsp;</h2>
+
+
+
+<p class="wp-block-paragraph">An ECG (electrocardiogram) records the electrical activity of the heart. It is used to diagnose cardiovascular problems and predict people’s risk of future problems. Recently, researchers have developed AI (artificial intelligence) tools that improve diagnosis and risk detection from ECGs.&nbsp;&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Fu Siong Ng, Reader in Cardiac Electrophysiology, Imperial College London, and Consultant Cardiologist, Imperial College Healthcare NHS Trust and Chelsea and Westminster Hospital NHS Foundation Trust, delivered the second presentation. He discussed an AI-enabled ECG that his team developed. Their main findings were published in <a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(24)00172-9/fulltext" target="_blank" rel="noreferrer noopener">The Lancet Digital Health</a>.&nbsp;</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="AI-enhanced ECGs for cardiovascular disease risk prediction" width="1200" height="675" src="https://www.youtube.com/embed/bEGnHEroXy4?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="personalised-cardiovascular-risk-prediction-with-cardiac-ct">Personalised cardiovascular risk prediction with cardiac CT</h2>
+
+
+
+<p class="wp-block-paragraph">People with sustained chest pain may be referred for a CT scan (computed tomography) of the heart. The scan may reveal a build-up of plaque on the walls of arteries, which narrows them and can lead to heart problems; it can be treated with surgery. However, for someone who does not have narrowed arteries, management is less clear and they may be discharged. Many of these people go on to develop heart problems.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Standard heart scans do not detect inflammation of the arteries, which is another cause of heart problems. Now, researchers have developed a method of assessing inflammation of the arteries in CT scans by analysing fat tissue.&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Kenneth Chan, Clinical Research Fellow in Cardiology, University of Oxford, gave the third presentation. He described the tool developed by his team. It uses AI to predict the risk of heart problems among people with sustained chest pain but without narrowed arteries. The tool combines information from CT scans (such as the level of inflammation in the arteries and plaque build-up) with routinely collected data (on age, sex, and health conditions, for instance). The findings were published in <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)00596-8/fulltext" target="_blank" rel="noreferrer noopener">The Lancet</a>.&nbsp;&nbsp;</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<iframe title="Cardiac CT: personalised cardiovascular risk prediction" width="1200" height="675" src="https://www.youtube.com/embed/szpa4jhOhAk?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"><strong>How to cite</strong>: NIHR Evidence; Cardiovascular disease: new ways to detect risk and improve outcomes; July 2025; doi: 10.3310/nihrevidence_66159</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclaimer: </strong>This publication is not a substitute for professional healthcare advice. It provides information about research which is funded or supported by the NIHR. Please note that views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"><br></p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Prostate cancer research: what&#039;s next?</title>
+		<link>https://evidence.nihr.ac.uk/collection/prostate-cancer-research-whats-next/</link>
+		
+		<dc:creator><![CDATA[arun_kumar]]></dc:creator>
+		<pubDate>Mon, 31 Mar 2025 09:14:08 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<guid isPermaLink="false">https://s47751.p622.sites.pressdns.com/?p=66140</guid>
+
+					<description><![CDATA[Prostate cancer is the most common cancer in men, with more than 55,000 new cases each year in the UK. Most men with localised cancer (confined to the prostate) are likely to live for a long time. Treatment options for localised cancer are based on how likely the cancer is to spread beyond the prostate. Based on ...]]></description>
+										<content:encoded><![CDATA[<p>Prostate cancer is the most common cancer in men, with <a href="https://www.cancerresearchuk.org/health-professional/cancer-statistics/statistics-by-cancer-type/prostate-cancer/incidence#heading-Zero" target="_blank" rel="noreferrer noopener" aria-label="more than 55,000 new cases each year (Opens in a new window)">more than 55,000 new cases each year</a> in the UK. Most men with localised cancer (<a href="https://prostatecanceruk.org/prostate-information-and-support/just-diagnosed/localised-prostate-cancer" target="_blank" rel="noreferrer noopener" aria-label="confined to the prostate (Opens in a new window)">confined to the prostate</a>) are likely to live for a long time.</p>
+<p>Treatment options for localised cancer are based on how likely the cancer is to spread beyond the prostate. Based on the available evidence including findings from the <a href="https://www.nejm.org/doi/10.1056/NEJMoa1606220?url_ver=Z39.88-2003&amp;rfr_id=ori:rid:crossref.org&amp;rfr_dat=cr_pub%20%200www.ncbi.nlm.nih.gov" target="_blank" rel="noreferrer noopener" aria-label="landmark NIHR trial (Opens in a new window)">landmark NIHR trial</a>, <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1606221" target="_blank" rel="noreferrer noopener" aria-label="ProtecT (Opens in a new window)">ProtecT</a>, guidelines from the <a href="https://www.nice.org.uk/guidance/ng131" target="_blank" rel="noreferrer noopener" aria-label="National Institute for Health and Care Excellence (NICE) (Opens in a new window)">National Institute for Health and Care Excellence (NICE)</a> recommend offering men with lower risk localised cancer active surveillance, surgery or radiotherapy. Active surveillance means closely monitoring prostate cancer, rather than treating it straight away. Men with a higher risk that their cancer will spread beyond the prostate are recommended surgery or radiotherapy. But more can be done to optimise treatment for the future.</p>
+<p>In March 2025, an NIHR Evidence webinar brought together 3 large, ongoing NIHR randomised controlled trials that could improve prostate cancer care. All involve men with localised cancer, but with different levels of risk of their cancer spreading beyond the prostate:</p>
+<ul class="wp-block-list">
+<li>The <a href="https://fundingawards.nihr.ac.uk/award/NIHR152027" target="_blank" rel="noreferrer noopener" aria-label="ATLAS trial (Opens in a new window)">ATLAS trial </a>is looking at whether regular MRI scans improve active surveillance in low to medium risk prostate cancer compared to standard care</li>
+<li>The <a href="https://fundingawards.nihr.ac.uk/award/17/150/01" target="_blank" rel="noreferrer noopener" aria-label="PART trial (Opens in a new window)">PART trial </a>is examining whether treating only the part of the prostate containing the cancer is as effective as treating the whole prostate, and has fewer side effects, for medium risk prostate cancer</li>
+<li>The <a href="https://fundingawards.nihr.ac.uk/award/NIHR152686" target="_blank" rel="noreferrer noopener" aria-label="ELIPSE trial (Opens in a new window)">ELIPSE trial</a> is looking at whether to remove lymph nodes, as well as the whole prostate, during surgery for high risk prostate cancer.</li>
+</ul>
+<h2 id="could-regular-mri-scans-improve-active-surveillance-for-low-to-medium-risk-prostate-cancer" class="wp-block-heading">Could regular MRI scans improve active surveillance for low to medium risk prostate cancer?</h2>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S2588931124001767#b0025" target="_blank" rel="noreferrer noopener" aria-label="Increasing numbers of men (Opens in a new window)">Increasing numbers of men</a> with low and certain types of medium risk localised prostate cancer are choosing active surveillance rather than treatment. This is because these cancers grow slowly, or not at all, and treatments can cause side-effects. However, if the cancer does progress, it may be <a href="https://prostatecanceruk.org/prostate-information-and-support/treatments/active-surveillance#differences-between-active-surveillance-and-watchful-waiting" target="_blank" rel="noreferrer noopener" aria-label="noticed late (Opens in a new window)">noticed late</a>.</p>
+<p>Active surveillance involves regular tests. Currently, <a href="https://www.nice.org.uk/guidance/ng131/chapter/Recommendations#localised-and-locally-advanced-prostate-cancer" target="_blank" rel="noreferrer noopener" aria-label="NICE (Opens in a new window)">NICE</a> recommends prostate specific antigen (PSA) blood tests every 3-6 months and a rectal exam every 12 months. A magnetic resonance imaging (MRI) scan is recommended 12 to 18 months after starting active surveillance if an MRI scan was not done before the first biopsy, or where there is concern about clinical or PSA change. There is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7443696/" target="_blank" rel="noreferrer noopener" aria-label="some evidence (Opens in a new window)">some evidence</a> that regular MRI scans could improve active surveillance, but a definitive clinical trial is needed.</p>
+<p>At the webinar, Archana Gopalakrishnan, a clinical research fellow in urology at Imperial College London, presented the <a href="https://fundingawards.nihr.ac.uk/award/NIHR152027" target="_blank" rel="noreferrer noopener" aria-label="ATLAS (Approaches To Long-Term Active Surveillance) trial (Opens in a new window)">ATLAS (Approaches To Long-Term Active Surveillance) trial</a>. The trial is exploring whether the addition of regular MRI scans improves on current standard care at detecting progression of prostate cancer. The trial includes men on active surveillance for low to medium risk prostate cancer.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+<div class="wp-block-embed__wrapper">
+<div class="responsive-embed"><iframe loading="lazy" id="170945295" title="Could regular MRI scans improve active surveillance for low to medium risk prostate cancer?" src="https://www.youtube.com/embed/dS7FDU25MHo?feature=oembed&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fevidence.nihr.ac.uk" width="1200" height="675" frameborder="0" allowfullscreen="allowfullscreen" data-cli-class="cli-blocker-script" data-cli-label="Youtube embed" data-cli-script-type="advertisement" data-cli-block="true" data-cli-block-if-ccpa-optout="false" data-cli-element-position="body" data-cli-placeholder="Accept &lt;a class=&quot;cli_manage_current_consent&quot; tabindex=&quot;0&quot;&gt;Advertisement&lt;/a&gt; cookies to view the content." data-cli-src="https://www.youtube.com/embed/dS7FDU25MHo?feature=oembed" data-gtm-yt-inspected-129797802_10="true" data-gtm-yt-inspected-12="true" data-mce-fragment="1"></iframe></div>
+</div>
+</figure>
+<h2 id="is-limiting-treatment-to-the-part-of-the-prostate-containing-cancer-as-effective-as-treating-the-whole-prostate-for-medium-risk-cancer" class="wp-block-heading">Is limiting treatment to the part of the prostate containing cancer as effective as treating the whole prostate for medium risk cancer?</h2>
+<p>Treating the whole prostate with surgery or radiotherapy (radical treatment) is effective, but can result in urinary, bowel, and sexual <a href="https://www.nice.org.uk/guidance/ng131/chapter/recommendations" target="_blank" rel="noreferrer noopener" aria-label="side effects (Opens in a new window)">side effects</a>. Some men have cancer on one side of the prostate and new technologies make it possible to treat part of the prostate only (<a href="https://www.ncbi.nlm.nih.gov/books/NBK526326/" target="_blank" rel="noreferrer noopener" aria-label="partial ablation (Opens in a new window)">partial ablation</a>). Partial ablation may reduce side effects compared to radical treatment, but a trial is needed to ensure it is safe and effective.</p>
+<p>At the webinar, Richard Bryant, Associate Professor of Urology and Clinical Lead for Urology at Oxford University Hospitals NHS Foundation Trust presented the <a href="https://fundingawards.nihr.ac.uk/award/17/150/01" target="_blank" rel="noreferrer noopener" aria-label="PART trial (A randomised controlled trial of Partial prostate Ablation versus Radical Treatment) (Opens in a new window)">PART trial (A randomised controlled trial of Partial prostate Ablation versus Radical Treatment)</a>, which is comparing the effectiveness of the two treatment options for men with medium risk prostate cancer. The findings will provide evidence on the treatments’ comparative benefits and risks to help inform decision-making.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+<div class="wp-block-embed__wrapper">
+<div class="responsive-embed"><iframe loading="lazy" id="210047707" title="Is treating part of the prostate as effective as treating the whole prostate for medium risk cancer?" src="https://www.youtube.com/embed/0yf06XcgCdM?feature=oembed&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fevidence.nihr.ac.uk" width="1200" height="675" frameborder="0" allowfullscreen="allowfullscreen" data-cli-class="cli-blocker-script" data-cli-label="Youtube embed" data-cli-script-type="advertisement" data-cli-block="true" data-cli-block-if-ccpa-optout="false" data-cli-element-position="body" data-cli-placeholder="Accept &lt;a class=&quot;cli_manage_current_consent&quot; tabindex=&quot;0&quot;&gt;Advertisement&lt;/a&gt; cookies to view the content." data-cli-src="https://www.youtube.com/embed/0yf06XcgCdM?feature=oembed" data-gtm-yt-inspected-129797802_10="true" data-gtm-yt-inspected-12="true" data-mce-fragment="1"></iframe></div>
+</div>
+</figure>
+<h2 id="does-removing-lymph-nodes-at-the-same-time-as-surgery-to-remove-the-prostate-improve-outcomes-for-localised-high-risk-prostate-cancer" class="wp-block-heading">Does removing lymph nodes at the same time as surgery to remove the prostate improve outcomes for localised high-risk prostate cancer?</h2>
+<p>Surgery to remove the whole prostate (radical prostatectomy) is <a href="https://www.nice.org.uk/guidance/ng131/chapter/Recommendations#localised-and-locally-advanced-prostate-cancer" target="_blank" rel="noreferrer noopener" aria-label="recommended (Opens in a new window)">recommended</a> for people with localised cancer at high risk of spreading beyond the prostate. Some surgeons believe that removing the lymph nodes from the pelvis during surgery can reduce the risk of the cancer returning, but <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8407534/" target="_blank" rel="noreferrer noopener" aria-label="research is limited (Opens in a new window)">research is limited</a>. Further, removing these lymph nodes can lead to <a href="https://prostatecanceruk.org/prostate-information-and-support/treatments/surgery" target="_blank" rel="noreferrer noopener" aria-label="complications (Opens in a new window)">complications</a>, such as swelling in the scrotum, and in one or both legs, which can be painful and limit mobility.</p>
+<p>At the webinar, Krishna Narahari, a consultant urologist at the University Hospital of Wales described the <a href="https://fundingawards.nihr.ac.uk/award/NIHR152686" target="_blank" rel="noreferrer noopener" aria-label="ELIPSE Study (a randomised controlled trial comparing the clinical and cost-effectiveness of lymph node removal in patients undergoing curative surgery for localised high-risk prostate cancer) (Opens in a new window)">ELIPSE Study (a randomised controlled trial comparing the clinical and cost-effectiveness of lymph node removal in patients undergoing curative surgery for localised high-risk prostate cancer)</a>. The trial is comparing lymph node removal to no lymph node removal in people with localised high-risk prostate cancer undergoing radical prostatectomy. The findings will help men with prostate cancer and their surgeons make informed decisions about their care.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+<div class="wp-block-embed__wrapper">
+<div class="responsive-embed"><iframe loading="lazy" id="569588728" title="Is lymph node removal effective in people having curative surgery for high-risk prostate cancer?" src="https://www.youtube.com/embed/0ZbvJNAnoSU?feature=oembed&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fevidence.nihr.ac.uk" width="1200" height="675" frameborder="0" allowfullscreen="allowfullscreen" data-cli-class="cli-blocker-script" data-cli-label="Youtube embed" data-cli-script-type="advertisement" data-cli-block="true" data-cli-block-if-ccpa-optout="false" data-cli-element-position="body" data-cli-placeholder="Accept &lt;a class=&quot;cli_manage_current_consent&quot; tabindex=&quot;0&quot;&gt;Advertisement&lt;/a&gt; cookies to view the content." data-cli-src="https://www.youtube.com/embed/0ZbvJNAnoSU?feature=oembed" data-gtm-yt-inspected-129797802_10="true" data-gtm-yt-inspected-12="true" data-mce-fragment="1"></iframe></div>
+</div>
+</figure>
+<p>&nbsp;</p>
+<hr class="wp-block-separator has-alpha-channel-opacity" />
+<p><strong>How to cite this Collection</strong>: NIHR Evidence; Prostate cancer research: what's next?; March 2025; doi:</p>
+<p><strong>Disclaimer: </strong>This publication is not a substitute for professional healthcare advice. It provides information about research which is funded or supported by the NIHR. Please note that views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Population-level policies on risk factors for dementia could reduce costs</title>
+		<link>https://evidence.nihr.ac.uk/alert/population-level-policies-on-risk-factors-for-dementia-could-reduce-costs/</link>
+		
+		<dc:creator><![CDATA[arun_kumar]]></dc:creator>
+		<pubDate>Mon, 31 Mar 2025 06:48:08 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<guid isPermaLink="false">https://s47751.p622.sites.pressdns.com/?p=66138</guid>
+
+					<description><![CDATA[This is a plain English summary of an&#160;original research article. The views expressed are those of the author(s) and reviewer(s) at the time of publication. Population-level health interventions relating to high blood pressure, smoking and obesity, for example, become more effective and cost effective when their impact on future dementia risk is taken into account. ...]]></description>
+										<content:encoded><![CDATA[
+<p class="original-statement wp-block-paragraph">This is a plain English summary of an&nbsp;<a title="External link to view the Original Article" href="https://doi.org/10.1016/S2666-7568(24)00117-X" target="_blank" rel="noopener" aria-label="original research article (Opens in a new window)">original research article</a>. The views expressed are those of the author(s) and reviewer(s) at the time of publication.</p>
+
+
+
+<p class="wp-block-paragraph">Population-level health interventions relating to high blood pressure, smoking and obesity, for example, become more effective and cost effective when their impact on future dementia risk is taken into account. A modelling study demonstrated that these policies save money and give people extra years in good health. They include, for example, legislation to reduce salt and sugar in food, or introduce low emission zones.</p>
+
+
+
+<p class="wp-block-paragraph">These interventions reduce individual responsibility for lifestyle changes and benefit all sectors of society.</p>
+
+
+
+<p class="wp-block-paragraph">Given the likely increase in the number of people with dementia as our population ages, the benefits of these population-level policies could outweigh their costs.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers hope their findings will encourage policymakers to implement population-level interventions.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.nhs.uk/conditions/dementia/" target="_blank" rel="noreferrer noopener" aria-label="More information about dementia can be found on the NHS website (Opens in a new window)">More information about dementia can be found on the NHS website</a>.</p>
+
+
+
+<h2 class="wp-block-heading" id="the-issue-can-population-level-policies-on-dementia-risk-factors-save-money">The issue: Can population-level policies on dementia risk factors save money?</h2>
+
+
+
+<p class="wp-block-paragraph">More than&nbsp;<a href="https://www.nhs.uk/conditions/dementia/about-dementia/what-is-dementia/" target="_blank" rel="noreferrer noopener" aria-label="944,000 people in the UK are living with dementia (Opens in a new window)">944,000 people in the UK are living with dementia</a>; the NHS estimates that by 2030 this will rise to more than 1 million. The total&nbsp;<a href="https://www.alzheimers.org.uk/blog/how-much-does-dementia-care-cost" target="_blank" rel="noreferrer noopener" aria-label="cost of dementia in the UK is £42 billion (Opens in a new window)">cost of dementia in the UK is £42 billion</a>; most (63%) is shouldered by people with dementia and their families.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01296-0/abstract" target="_blank" rel="noreferrer noopener" aria-label="A recent Lancet report (Opens in a new window)">A recent Lancet report</a>&nbsp;states that high blood pressure, smoking and other risk factors account for up to 45% of dementia diagnoses worldwide. Action to reduce these risks might therefore delay or prevent dementia in many people.</p>
+
+
+
+<p class="wp-block-paragraph">Individual-level interventions (dietary advice and help to stop smoking, for instance) can improve health, but they tend to bring most benefit to people at lowest risk (such as those with better education or more resources). Population-level approaches (reducing the salt in the food we buy, for instance, or increasing the price of cigarettes) might be more effective than individual interventions across the whole population.</p>
+
+
+
+<p class="wp-block-paragraph">In this study, researchers modelled the likely costs and impact of population-level approaches to reduce risk factors for dementia.</p>
+
+
+
+<h2 class="wp-block-heading" id="whats-new">What’s new?</h2>
+
+
+
+<p class="wp-block-paragraph">The researchers analysed the impact of population-level policies (on salt, sugar, tobacco, and so on) that had not been introduced in England (or were in place but could be extended). The policies aim to reduce risk factors for dementia such as high blood pressure, heavy drinking, air pollution and obesity.</p>
+
+
+
+<p class="wp-block-paragraph">Previous research had explored the impact of these risk factors on dementia. Researchers also had data on the effectiveness of each intervention at reducing a risk factor. They brought the evidence together to estimate how many extra years in good health (quality-adjusted life-years or QALYs) people would have if a population-level approach was introduced. They calculated the combined cost savings of reducing dementia risk factors over the course of an individual’s life (for the NHS, social care and informal care, in 2021 prices) and then extrapolated to the overall benefit over future generations.</p>
+
+
+
+<p class="wp-block-paragraph">They estimate that:</p>
+
+
+
+<ul class="wp-block-list">
+<li>reduced salt in food could give 39,433 quality-adjusted life-years (equivalent to 39,433 people each having an additional year of good health) and save £2.4 billion</li>
+
+
+
+<li>reduced sugar in food could give 17,985 quality-adjusted life-years and save £1 billion</li>
+
+
+
+<li>low emission zones in English cities with populations of 100,000 or more could give 5119 quality-adjusted life-years and save £260 million</li>
+
+
+
+<li>minimum alcohol unit pricing could give 4767 extra years in good health and save £280 million</li>
+
+
+
+<li>a 10% increase in cigarette prices could give 2277 quality-adjusted life-years and save £157 million</li>
+
+
+
+<li>compulsory bike helmets for children aged 5 to 18 years could give 1554 quality-adjusted life-years and save £91 million.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading" id="why-is-this-important">Why is this important?</h2>
+
+
+
+<p class="wp-block-paragraph">All population-level approaches in this analysis improved health and led to savings for the NHS, social care and informal care. Legislation to reduce salt and sugar in processed food led to the biggest increase in years of good health, and the greatest savings.</p>
+
+
+
+<p class="wp-block-paragraph">Some risk factors for dementia (high blood pressure, obesity and diabetes) are expected to increase in the next few decades as the population ages. Population-level approaches address the risk factors, without placing the responsibility for behaviour change solely on individuals. The potential benefits could outweigh the initial costs of implementing such policies.</p>
+
+
+
+<p class="wp-block-paragraph">Dementia prevention is not usually part of the evaluation of population-level interventions. This study shows that including dementia prevention would probably increase the estimated benefits of interventions. The findings are in line with a&nbsp;<a href="https://www.thelancet.com/article/S2468-2667(20)30116-X/fulltext" target="_blank" rel="noreferrer noopener" aria-label="New Zealand study (Opens in a new window)">New Zealand study</a>&nbsp;that found that food taxes led to health gains and cost-savings.</p>
+
+
+
+<p class="wp-block-paragraph">The study relied on observational data from previous research to estimate the impact of the policy approaches to reduce dementia. The evidence used was good quality, but observational studies do not directly prove that the interventions themselves cause the reduction in dementia.</p>
+
+
+
+<h2 class="wp-block-heading" id="whats-next">What’s next?</h2>
+
+
+
+<p class="wp-block-paragraph">Further research could confirm how much each factor increases dementia risk in the UK, since the estimates used in this study were drawn from international research.</p>
+
+
+
+<h2 class="wp-block-heading" id="you-may-be-interested-to-read">You may be interested to read</h2>
+
+
+
+<p class="wp-block-paragraph">This is a summary of: Mukadam N, and others.&nbsp;<a href="https://doi.org/10.1016/S2666-7568(24)00117-X" target="_blank" rel="noreferrer noopener" aria-label="Benefits of population-level interventions for dementia risk factors: an economic modelling study for England (Opens in a new window)">Benefits of population-level interventions for dementia risk factors: an economic modelling study for England</a>.&nbsp;<em>The Lancet Health Longevity</em>&nbsp;2024; 5: 100611.</p>
+
+
+
+<p class="wp-block-paragraph">A press release from NIHR about the study.&nbsp;<a href="https://www.nihr.ac.uk/news/public-health-measures-to-reduce-dementia-risk-could-save-up-to-4-billion/36441" target="_blank" rel="noreferrer noopener" aria-label="Public health measures to reduce dementia risk could save up to £4 billion (Opens in a new window)">Public health measures to reduce dementia risk could save up to £4 billion</a>. August 2024.</p>
+
+
+
+<p class="wp-block-paragraph">An article about the impact of hearing loss on dementia risk. Munro KJ, Dawes P.&nbsp;<a href="https://www.entandaudiologynews.com/features/audiology-features/post/commentary-dementia-hearing-loss-and-the-danger-of-professional-rabbit-holes" target="_blank" rel="noreferrer noopener" aria-label="Commentary: dementia, hearing loss, and the danger of professional rabbit holes (Opens in a new window)">Commentary: dementia, hearing loss, and the danger of professional rabbit holes</a>. ENT &amp; Audiology News. September 2024.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Funding:&nbsp;</strong>This study was funded by the&nbsp;<a href="https://www.sscr.nihr.ac.uk/dementia-research-programme/" target="_blank" rel="noreferrer noopener" aria-label="NIHR Three Schools’ Dementia Research Programme (Opens in a new window)">NIHR Three Schools’ Dementia Research Programme</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Conflicts of Interest:</strong>&nbsp;No relevant conflicts were declared. Full disclosures are available on the&nbsp;<a href="https://doi.org/10.1016/S2666-7568(24)00117-X" target="_blank" rel="noreferrer noopener" aria-label="original paper (Opens in a new window)">original paper</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclaimer:&nbsp;</strong>Summaries on NIHR Evidence are not a substitute for professional medical advice. They provide information about research which is funded or supported by the NIHR. Please note that the views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Hospital at home and virtual wards: What works?</title>
+		<link>https://evidence.nihr.ac.uk/collection/hospital-at-home-and-virtual-wards-what-works/</link>
+		
+		<dc:creator><![CDATA[arun_kumar]]></dc:creator>
+		<pubDate>Mon, 31 Mar 2025 06:27:12 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<category><![CDATA[featured]]></category>
+		<guid isPermaLink="false">https://s47751.p622.sites.pressdns.com/?p=66136</guid>
+
+					<description><![CDATA[Hospital at home and virtual wards provide safe alternatives to hospital care in the community. There is considerable variation in how they are operationalised at a local level. In general, their common feature is to provide healthcare in people’s homes through a multidisciplinary clinical team. Care is delivered both remotely and face to face. They ...]]></description>
+										<content:encoded><![CDATA[<p>Hospital at home and virtual wards provide safe alternatives to hospital care in the community. There is considerable variation in how they are operationalised at a local level. In general, their common feature is to provide healthcare in people’s homes through a multidisciplinary clinical team. Care is delivered both remotely and face to face. They aim to help avoid admission as well as facilitate rapid discharge.</p>
+<p>The models vary in terms of who leads the service; the hours of operation; the staffing model; the conditions they support; the length of support; how technology is used; and how patients and professionals access the service.</p>
+<p>In March 2025, NIHR Evidence held a webinar showcasing research on 2 home-based alternatives to hospital care from 3 evidence reviews: admission avoidance hospital at home and virtual wards for people with frailty. Definitions for these models can vary, but for the purposes of this webinar, we have used the following definitions.</p>
+<ol class="wp-block-list">
+<li><strong>Admission avoidance hospital at home</strong> - active treatment by healthcare professionals in the patient's home for a condition that would otherwise require acute hospital inpatient care, and always for a limited time period.</li>
+<li><strong>Virtual wards for people with frailty</strong> - care is provided to the patient in their own home; a multidisciplinary team makes decisions and plans care remotely from the patient and provides oversight of care.</li>
+</ol>
+<p>The webinar addressed:</p>
+<ul class="wp-block-list">
+<li>the key elements of hospital at home and virtual wards</li>
+<li>their impact on outcomes</li>
+<li>their impact on service costs</li>
+<li>factors that contribute to their success.</li>
+</ul>
+<h2 id="background" class="wp-block-heading">Background</h2>
+<p>An ageing population, with increasing numbers of people living with frailty, are placing growing demands on hospital services. A 2022 Health Foundation projection suggested that based on current trends England could need between <a href="https://www.health.org.uk/sites/default/files/upload/publications/2022/Final_Beds_analysis_July2022.pdf" target="_blank" rel="noreferrer noopener" aria-label="23,000 - 39,000 additional hospital beds by 2030/31 (Opens in a new window)">23,000 - 39,000 additional hospital beds by 2030/31</a>.</p>
+<p>On <a href="https://www.england.nhs.uk/nhsimpact/resources-and-materials/integrated-urgent-and-emergency-care-improvement/expanding-care-outside-hospital/#:~:text=expanding%20virtual%20wards.-,Expanding%20and%20better%20joining%20up%20new%20types%20of%20care%20outside,of%20community%20mental%20health%20services." target="_blank" rel="noreferrer noopener" aria-label="current estimates (Opens in a new window)">current estimates</a> 1 in 5 emergency hospital admissions are avoidable. <a href="https://www.nuffieldtrust.org.uk/resource/delayed-discharges-from-hospital" target="_blank" rel="noreferrer noopener" aria-label="The number of people who faced discharge delays increased by 43% between 2021 and 2024 (Opens in a new window)">The number of people who faced discharge delays increased by 43% between 2021 and 2024</a>, reaching a peak of 14,096 people per day in January 2024. Aside from the inappropriate use of hospital resources, there are compelling reasons to reduce the reliance on hospitals from a patient’s perspective. A long hospital stay can reduce someone’s independence and trigger a move from home to long-term supported care with associated emotional and financial cost. This is particularly true for <a href="https://www.nice.org.uk/about/what-we-do/into-practice/measuring-the-use-of-nice-guidance/impact-of-our-guidance/niceimpact-dementia/ch3-hospital-care" target="_blank" rel="noreferrer noopener" aria-label="vulnerable people, such as the growing number of people with dementia (Opens in a new window)">vulnerable people, such as the growing number of people with dementia</a>.</p>
+<p>Shifting care from hospital to the community is <a href="https://www.gov.uk/government/news/government-issues-rallying-cry-to-the-nation-to-help-fix-nhs#:~:text=The%20public%20engagement%20exercise%20will,sickness%20to%20prevention" target="_blank" rel="noreferrer noopener" aria-label="core to the government’s ambition (Opens in a new window)">core to the government’s ambition</a> to build a health and social care system fit for the future. The success of home based alternatives to hospital care will be key to the achievement of this ambition.</p>
+<h2 id="hospital-at-home-outcomes-costs-and-factors-for-success" class="wp-block-heading">Hospital at home: outcomes, costs and factors for success</h2>
+<p>The first presentation was delivered by Sasha Shepperd, Professor of Health Services Research, University of Oxford and Graham Ellis, Professor at Glasgow Caledonian Universities, geriatrician, and Deputy Chief Medical Officer for Scotland. Their talk focused on hospital at home, including effectiveness, costs and factors for success. It drew upon findings from <a href="https://www.journalslibrary.nihr.ac.uk/hsdr/HTAF1569" target="_blank" rel="noreferrer noopener" aria-label="a randomised trial of hospital at home versus hospital admission (Opens in a new window)">a randomised trial of hospital at home versus hospital admission</a> and 2 Cochrane evidence reviews authored by Sasha Shepperd: <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD007491.pub3/full" target="_blank" rel="noreferrer noopener" aria-label="Admission avoidance hospital at home (Opens in a new window)">Admission avoidance hospital at home</a> and <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD014765.pub2/full?highlightAbstract=hospital%7Chospit%7Chome" target="_blank" rel="noreferrer noopener" aria-label="Factors influencing the implementation of hospital at home (Opens in a new window)">Factors influencing the implementation of hospital at home</a>.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+<div class="wp-block-embed__wrapper">
+<div class="responsive-embed"><iframe loading="lazy" id="714603237" title="Hospital at home: outcomes, costs and factors for success" src="https://www.youtube.com/embed/QnM8UjJkMOQ?feature=oembed&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fevidence.nihr.ac.uk" width="1200" height="675" frameborder="0" allowfullscreen="allowfullscreen" data-cli-class="cli-blocker-script" data-cli-label="Youtube embed" data-cli-script-type="advertisement" data-cli-block="true" data-cli-block-if-ccpa-optout="false" data-cli-element-position="body" data-cli-placeholder="Accept &lt;a class=&quot;cli_manage_current_consent&quot; tabindex=&quot;0&quot;&gt;Advertisement&lt;/a&gt; cookies to view the content." data-cli-src="https://www.youtube.com/embed/QnM8UjJkMOQ?feature=oembed" data-gtm-yt-inspected-129797802_10="true" data-gtm-yt-inspected-12="true" data-mce-fragment="1"></iframe></div>
+</div>
+</figure>
+<p>The findings from the Cochrane reviews showed that there was no difference in the number of deaths after 6 months, or readmissions to hospital 3 to 12 months after being admitted to hospital at home or a hospital. Patient satisfaction was higher for hospital at home and treatment costs and the number of people in residential care after 6 months were lower compared to hospital care. Research indicated that maintaining routines at home facilitated faster recovery.</p>
+<p>Key factors to support successful implementation included: having staff with acute care experience; effective teamwork and task sharing; and time-limited services.</p>
+<h2 id="virtual-wards-for-people-with-frailty" class="wp-block-heading">Virtual wards for people with frailty</h2>
+<p>Around 10% of people aged over 65 live with frailty. This figure rises to between 25 to 50% for those aged over 85. <a href="https://www.ageuk.org.uk/our-impact/policy-research/frailty-in-older-people/understanding-frailty/" target="_blank" rel="noreferrer noopener" aria-label="People with frailty lose their in-built reserves and their health becomes increasingly vulnerable to events such as an infection or change in medication or environment (Opens in a new window)">People with frailty lose their in-built reserves and their health becomes increasingly vulnerable to events such as an infection or change in medication or environment</a>. Discharging people with frailty from hospital and managing people with frailty at home who are acutely unwell can be a challenge.</p>
+<p>Maggie Westby, Senior Research Associate, NIHR Applied Research Collaboration West, presented findings from <a href="https://academic.oup.com/ageing/article/53/3/afae039/7625490" target="_blank" rel="noreferrer noopener" aria-label="a rapid realist review on virtual wards for people with frailty (Opens in a new window)">a rapid realist review on virtual wards for people with frailty</a>.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+<div class="wp-block-embed__wrapper">
+<div class="responsive-embed"><iframe loading="lazy" id="856778869" title="Virtual wards for people with frailty: a realist review" src="https://www.youtube.com/embed/1cJpvjPfkII?feature=oembed&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fevidence.nihr.ac.uk" width="1200" height="675" frameborder="0" allowfullscreen="allowfullscreen" data-cli-class="cli-blocker-script" data-cli-label="Youtube embed" data-cli-script-type="advertisement" data-cli-block="true" data-cli-block-if-ccpa-optout="false" data-cli-element-position="body" data-cli-placeholder="Accept &lt;a class=&quot;cli_manage_current_consent&quot; tabindex=&quot;0&quot;&gt;Advertisement&lt;/a&gt; cookies to view the content." data-cli-src="https://www.youtube.com/embed/1cJpvjPfkII?feature=oembed" data-gtm-yt-inspected-129797802_10="true" data-gtm-yt-inspected-12="true" data-mce-fragment="1"></iframe></div>
+</div>
+</figure>
+<p>The review informed a <a href="https://bristol.ac.uk/policybristol/policy-briefings/virtual-wards-frailty/" target="_blank" rel="noreferrer noopener" aria-label="policy brief (Opens in a new window)">policy brief</a> for commissioners, which made recommendations for virtual wards for people with frailty. These included:</p>
+<ul class="wp-block-list">
+<li>virtual wards require 5 building blocks – common standards agreements, information sharing, appropriate multidisciplinary team composition, multidisciplinary meetings ('virtual ward rounds'), and a virtual ward coordinator</li>
+<li>virtual wards enabling the delivery of frailty management</li>
+<li>ensure patient and carer involvement and empowerment, such as communication via a known point of contact and shared decision making</li>
+<li>motivate professionals to work together – a ‘team-of-teams’ providing mutual support, trusting in shared goals, and reciprocal learning through team meetings</li>
+<li>work with primary care and integrated neighbourhood teams on a whole-system approach – provide reactive care to those experiencing a frailty crisis as well as proactive care to those at high risk of a crisis and ensure continuity of proactive care after discharge.</li>
+</ul>
+<h2 id="conclusion" class="wp-block-heading">Conclusion</h2>
+<p>The webinar concluded with the researchers’ priorities for home-based alternatives to hospital care. These included:</p>
+<ul class="wp-block-list">
+<li>ensuring staff are properly trained and work effectively as a team</li>
+<li>supporting family members and carers to care for their loved one at home - these individuals are often not in full health themselves</li>
+<li>locating virtual wards within a whole system approach to frailty management, with proactive care to prevent frailty crises.</li>
+</ul>
+<hr class="wp-block-separator has-alpha-channel-opacity" />
+<p><strong>How to cite this Collection</strong>: NIHR Evidence; Hospital at home and virtual wards: What works?; March 2025; doi: 10.3310/nihrevidence_66104</p>
+<p><strong>Disclaimer: </strong>This publication is not a substitute for professional healthcare advice. It provides information about research which is funded or supported by the NIHR. Please note that views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Culturally-adapted therapy improved postnatal depression in British South Asian women</title>
+		<link>https://evidence.nihr.ac.uk/alert/culturally-adapted-therapy-improved-postnatal-depression-in-british-south-asian-women/</link>
+		
+		<dc:creator><![CDATA[Kathrin Fischer]]></dc:creator>
+		<pubDate>Thu, 13 Mar 2025 09:00:00 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<guid isPermaLink="false">http://evidence.nihr.ac.uk/?p=66043</guid>
+
+					<description><![CDATA[Cognitive behavioural therapy (CBT) is recommended for women with postnatal depression. But there is limited evidence for the effectiveness of this talking therapy in minority ethnic groups. Researchers developed culturally-adapted therapy. They found that it helped British women from South Asian backgrounds (Pakistani, Indian, Bangladeshi and Sri Lankan) to recover from postnatal depression faster than ...]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Cognitive behavioural therapy (CBT) is recommended for women with postnatal depression. But there is limited evidence for the effectiveness of this talking therapy in minority ethnic groups.</p>
+
+
+
+<p class="wp-block-paragraph">Researchers developed culturally-adapted therapy. They found that it helped British women from South Asian backgrounds (Pakistani, Indian, Bangladeshi and Sri Lankan) to recover from postnatal depression faster than usual care alone.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers hope their findings will encourage further development and commissioning of culturally-adapted CBT for postnatal depression.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" target="_blank" rel="noreferrer noopener">More information about postnatal depression can be found on the NHS website</a>.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="the-issue-is-standard-therapy-for-postnatal-depression-suitable-for-everyone">The issue: is standard therapy for postnatal depression suitable for everyone?</h2>
+
+
+
+<p class="wp-block-paragraph">More than 1 in 10 women experience postnatal depression (depression within a year of giving birth, usually starting in the few weeks after birth). <a href="https://assets.publishing.service.gov.uk/media/605c5e61d3bf7f2f0d94183a/The_best_start_for_life_a_vision_for_the_1_001_critical_days.pdf" target="_blank" rel="noreferrer noopener">A child’s first years (conception to age 2)</a> provide the foundation for a healthy life. Untreated postnatal depression is linked with <a href="https://core.ac.uk/reader/35437734?utm_source=linkout" target="_blank" rel="noreferrer noopener">childhood difficulties</a> (for example, reduced growth, and intellectual, social and emotional development and behavioural problems).</p>
+
+
+
+<p class="wp-block-paragraph">Postnatal depression is estimated to cost around £75,000 per mother and child over the course of their lifetime (2012/2013 prices) through poor mental health, loss of productivity and unpaid care. Most costs (£53,000; 70%) are for the child.</p>
+
+
+
+<p class="wp-block-paragraph">The <a href="https://www.nice.org.uk/guidance/cg192" target="_blank" rel="noreferrer noopener">National Institute for Health and Care Excellence</a> (NICE) recommends cognitive behavioural therapy (CBT) for women with postnatal depression who typically have persistent symptoms that impact daily life (such as sadness, low energy, loss of interest in daily activities). However, fewer than half the women with these symptoms seek or access treatment. People from British ethnic minorities are less likely than others to engage with NHS talking therapies. Further, there is little evidence to show the effectiveness and acceptability of standard CBT among minority ethnic groups. Stigma, language and cultural barriers can be barriers to both diagnosis and treatment.</p>
+
+
+
+<p class="wp-block-paragraph">Researchers adapted group CBT for British women of South Asian backgrounds. Their <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6350293/" target="_blank" rel="noreferrer noopener">Positive Health Programme</a> provides education about depression, tailored for women from a British South Asian background. It addresses issues such as a lack of confidence, alongside the positive role of religion and spirituality in mental health. The programme was delivered by NHS researchers with backgrounds in psychology but little experience of delivering psychological therapies.</p>
+
+
+
+<p class="wp-block-paragraph">The study compared the impact of this programme with usual care among women from South Asian backgrounds.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="whats-new">What’s new?</h2>
+
+
+
+<p class="wp-block-paragraph">Researchers invited 732 British South Asian women with infants younger than 1 year to take part in the study. About half (55%) were Pakistani, others were Indian (24%), Bangladeshi (18%) or Sri Lankan (3%). On average, they were 32 years old with a 24-week-old baby on entry to the study.</p>
+
+
+
+<p class="wp-block-paragraph">The study was carried out between 2017 and 2020 in 5 UK centres (including GP surgeries and community settings). All women received usual care (which included GP care, referral to talking therapies and antidepressant medication as needed). Half the women (368) were assigned by chance to receive the adapted therapy in addition. The adapted therapy was given as 12 group sessions in 4 months. Each session lasted 60-90 minutes and was delivered in the languages participants preferred.</p>
+
+
+
+<p class="wp-block-paragraph">Researchers assessed depression (using the <a href="https://en.wikipedia.org/wiki/Hamilton_Rating_Scale_for_Depression" target="_blank" rel="noreferrer noopener">Hamilton Depression Rating Scale</a>) at the start of the study, at 4 months and at 12 months. The main outcome was recovery from depression at 4 months. Group sessions were delivered in person in community venues, and online during the COVID-19 pandemic.</p>
+
+
+
+<p class="wp-block-paragraph">Overall, at 4 months, from 562 responses, more women in the adapted therapy group (49%) had recovered from depression than in the usual care group (37%). The researchers accounted for depression score at the beginning of the study, number of other children and education level. After these adjustments, women in the adapted therapy group were almost twice as likely to have recovered as those in the usual care group.</p>
+
+
+
+<p class="wp-block-paragraph">At 12 months, women in both groups were similarly likely to have recovered from depression (54% for both groups).</p>
+
+
+
+<p class="wp-block-paragraph">Women who received the adapted therapy showed significant improvement over usual care in the participants’ sense of parenting competence at 12 months, but not at 4 months.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="why-is-this-important">Why is this important?</h2>
+
+
+
+<p class="wp-block-paragraph">Among women from British South Asian backgrounds, culturally-adapted group therapy could lead to faster recovery from postnatal depression, compared with usual care. This could protect mothers and their children from subsequent problems, and in turn reduce the future societal costs linked with postnatal depression.</p>
+
+
+
+<p class="wp-block-paragraph">The intervention does not address domestic violence and abuse; interviews found this to be a major cause of postnatal depression. The researchers suggest that further research into interventions for postnatal depression incorporates strategies to tackle domestic violence and abuse. &nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The findings might not be generalisable to other minority ethnic groups, the researchers caution.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="how-was-the-study-carried-out">How was the study carried out?</h2>
+
+
+
+<p class="wp-block-paragraph">The researchers’ <a href="https://issbd.org/wp-content/uploads/2022/12/ISSBD_newsletter_20-1.pdf" target="_blank" rel="noreferrer noopener">strategies</a> for gathering participants included:</p>
+
+
+
+<ul class="wp-block-list">
+<li>community engagement; researchers attended community children’s groups, sought to involve faith leaders and participants’ families and arranged regular drop-in sessions over tea that were open to the community</li>
+
+
+
+<li>use of relevant languages (such as Urdu or Bengali; participants were asked what language they would prefer for group sessions)</li>
+
+
+
+<li>staff training in cultural competence, including ethical considerations</li>
+
+
+
+<li>appropriate use of social media</li>
+
+
+
+<li>full ethical approval that was obtained through the usual process and adapted to ensure respect for participants’ cultural background (for example, some participants wanted family engagement and consent to be a shared decision to respect the cultural household dynamics).</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Senior CBT therapists provided appropriate training and supervision to ensure the safety of participants and session facilitators.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="whats-next">What’s next?</h2>
+
+
+
+<p class="wp-block-paragraph">Further research could explore strategies for scale-up and consider how to sustain the treatment benefit. The researchers are trialling a brief version of the programme (4 sessions only) which could offer a cost-effective alternative; this study indicated that 4 sessions could be helpful. The team is also planning to test a fully remote version.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="you-may-be-interested-to-read">You may be interested to read</h2>
+
+
+
+<p class="wp-block-paragraph">This is a summary of: Husain N, and others. <a href="https://doi.org/10.1016/S0140-6736(24)01612-X" target="_blank" rel="noreferrer noopener">Efficacy of a culturally adapted, cognitive behavioural therapy-based intervention for postnatal depression in British south Asian women (ROSHNI-2): a multicentre, randomised controlled trial.</a> <em>Lancet</em> 2024; 404: 1430 – 1443.</p>
+
+
+
+<p class="wp-block-paragraph">Press release from the University of Nottingham: <a href="https://www.nottingham.ac.uk/news/study-on-british-south-asian-maternal-health" target="_blank" rel="noreferrer noopener">https://www.nottingham.ac.uk/news/study-on-british-south-asian-maternal-health</a></p>
+
+
+
+<p class="wp-block-paragraph">Further detail about the programme: Husain N, and others. <a href="https://www.sciencedirect.com/science/article/pii/S0001691823001506?via%3Dihub" target="_blank" rel="noreferrer noopener">Exploratory RCT of a group psychological intervention for postnatal depression in British mothers of South Asian origin - ROSHNI-D</a>. <em>Acta Psychologica</em> 2023; 238: 103974.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Funding:&nbsp;</strong>This study was funded by the <a href="https://www.nihr.ac.uk/research-funding/funding-programmes/health-technology-assessment" target="_blank" rel="noreferrer noopener">NIHR Health Technology Assessment</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Conflicts of Interest:</strong>&nbsp;No relevant conflicts were declared. Full disclosures are available on the <a href="https://doi.org/10.1016/S0140-6736(24)01612-X" target="_blank" rel="noreferrer noopener">original paper</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclaimer:&nbsp;</strong>Summaries on NIHR Evidence are not a substitute for professional medical advice. They provide information about research which is funded or supported by the NIHR. Please note that the views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Vaping is linked with breathing issues in young people</title>
+		<link>https://evidence.nihr.ac.uk/alert/vaping-is-linked-with-breathing-issues-in-young-people/</link>
+		
+		<dc:creator><![CDATA[Kathrin Fischer]]></dc:creator>
+		<pubDate>Tue, 11 Mar 2025 09:00:00 +0000</pubDate>
+				<category><![CDATA[Uncategorised]]></category>
+		<guid isPermaLink="false">http://evidence.nihr.ac.uk/?p=65921</guid>
+
+					<description><![CDATA[Vaping is increasingly common among young people. It is less harmful than smoking, but not without risk, particularly for people who have never smoked. Researchers surveyed 39,214 young people and found that: More information on quitting smoking and vaping can be found on the NHS website. The issue: is vaping harmful for young people? It ...]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Vaping is increasingly common among young people. It is less harmful than smoking, but not without risk, particularly for people who have never smoked. Researchers surveyed 39,214 young people and found that:</p>
+
+
+
+<ul class="wp-block-list">
+<li>those who vaped were more likely to have breathing issues than those who did not</li>
+
+
+
+<li>the more they vaped, the higher their chance of breathing issues.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.nhs.uk/better-health/quit-smoking/" target="_blank" rel="noreferrer noopener">More information on quitting smoking and vaping can be found on the NHS website</a>.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="the-issue-is-vaping-harmful-for-young-people">The issue: is vaping harmful for young people?</h2>
+
+
+
+<p class="wp-block-paragraph">It is unclear whether vaping itself, or specific vape flavours, devices, or vape liquids are linked with breathing issues.&nbsp;This study explored these potential links in young people.&nbsp; &nbsp;</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="whats-new">What’s new?</h2>
+
+
+
+<p class="wp-block-paragraph">Researchers surveyed 39,214 young people (aged 16 to 19) from the US, Canada, and England about vaping and smoking. Surveys were carried out in 2020 and 2021 as part of the <a href="https://itcproject.org/" target="_blank" rel="noreferrer noopener">International Tobacco Control Policy Evaluation Project</a>. Young people with asthma were excluded from the analysis. Half the participants were male (52%), most (65%) were white, and almost a quarter (23%) came from a deprived background.</p>
+
+
+
+<p class="wp-block-paragraph">Most had never vaped (64%) nor smoked (70%). Few vaped regularly (10% vaped at least once in the past 30 days) or were former vape users (6%). Several (20%) had experimented with vaping (up to 10 times). &nbsp;&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The researchers asked young people if they had breathing issues (breathlessness, wheezing, chest pain, phlegm, cough) in the past week. Overall, more than a quarter (28%) reported experiencing a breathing issue.</p>
+
+
+
+<p class="wp-block-paragraph">Results were adjusted for factors such as age, sex, ethnicity and socio-economic status. The researchers found that those who had vaped (but not smoked) in the past month:</p>
+
+
+
+<ul class="wp-block-list">
+<li>had more chance of breathing issues than those who neither smoked nor vaped</li>
+
+
+
+<li>had a similar chance of breathing issues to those who had smoked (but not vaped)</li>
+
+
+
+<li>had less chance of breathing issues than those who smoked and vaped.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">A second analysis found that, compared to those who had never vaped:</p>
+
+
+
+<ul class="wp-block-list">
+<li>those who had ever used vapes (former users and those who had experimented) reported more breathing issues</li>
+
+
+
+<li>current users were more likely to report breathing issues.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The more often people vaped, the more likely they were to report breathing issues. Those who had vaped more than 20 days in the past month were about twice as likely as never-users to report breathing problems.</p>
+
+
+
+<p class="wp-block-paragraph">On types of vape, the researchers found that nicotine salts (rather than free-base) may be associated with more breathing issues, though many respondents did not know which they used. Disposable vapes were associated with an increased risk of some symptoms. More young people who usually used multiple flavours reported symptoms (51%) than those who usually used tobacco flavours (34%).</p>
+
+
+
+<p class="wp-block-paragraph">Associations between vaping and breathing issues were generally similar across countries.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="how-robust-are-the-findings">How robust are the findings?</h2>
+
+
+
+<p class="wp-block-paragraph">The study found links between vaping and breathing issues. Overall, breathing issues were relatively common, even among those who had never smoked or vaped. The study captured breathing issues but not their severity, therefore some of the breathing issues reported may not be concerning. The survey took place during the pandemic when people may have been more aware of breathing issues; those with COVID-19 were excluded from some analyses.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The study could not account for the strength of nicotine in the vapes people used, poor air quality or being exposed to other people’s smoke or vapes. Cannabis use, which may explain some of the breathing problems, was accounted for, but it is likely that some young people did not report their use.</p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="whats-next">What’s next?</h2>
+
+
+
+<p class="wp-block-paragraph">The UK Government is consulting on its <a href="https://www.gov.uk/government/publications/the-tobacco-and-vapes-bill-creating-a-smoke-free-uk-and-tackling-youth-vaping/tobacco-and-vapes-bill-creating-a-smoke-free-uk-and-tackling-youth-vaping" target="_blank" rel="noreferrer noopener">Tobacco and Vapes Bill</a>, introduced in November 2024. Its headline intervention is to incrementally increase the age at which people in the UK can buy cigarettes. The Bill also proposes restrictions on vaping, including banning marketing and sponsorship of vapes. It includes powers to regulate flavours and packaging so that they do not appeal to children, and to ban vaping in smoke-free public places and workplaces.</p>
+
+
+
+<p class="wp-block-paragraph">The researchers call for more research on the overall safety of vaping in young people, and on the effects of different types of nicotine and vapes and the various flavours. They say that improved labelling would allow thorough investigation of ingredients.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<h2 class="wp-block-heading" class="wp-block-heading" id="you-may-be-interested-to-read">You may be interested to read</h2>
+
+
+
+<p class="wp-block-paragraph">This is a summary of: Brose LS, and others. <a href="https://doi.org/10.1186/s12916-024-03428-6" target="_blank" rel="noreferrer noopener">Associations between vaping and self‑reported respiratory symptoms in young people in Canada, England and the US</a>. <em>BMC Medicine</em> 2024; 22. DOI: 10.1186/s12916-024-03428-6. </p>
+
+
+
+<p class="wp-block-paragraph">Information about vaping from <a href="https://ash.org.uk/resources/view/addressing-common-myths-about-vaping-putting-the-evidence-in-context" target="_blank" rel="noreferrer noopener">Action on Smoking and Health (ASH)</a>.</p>
+
+
+
+<p class="wp-block-paragraph">An article about vaping and young people by the <a href="https://www.nhs.uk/better-health/quit-smoking/help-others-quit/young-people-and-vaping/#:~:text=Vaping%20is%20not%20for%20children,it%20is%20not%20risk%2Dfree." target="_blank" rel="noreferrer noopener">NHS</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Information on taking part in NIHR research on <a href="https://bepartofresearch.nihr.ac.uk/results/search-results?query=vaping&amp;location=" target="_blank" rel="noreferrer noopener">vaping</a> and <a href="https://bepartofresearch.nihr.ac.uk/results/search-results?query=smoking&amp;location=" target="_blank" rel="noreferrer noopener">smoking</a>.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Funding: </strong><a href="https://www.nihr.ac.uk/research-funding/funding-programmes/public-health-research" target="_blank" rel="noreferrer noopener">NIHR Public Health Research Commissioned Call</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Conflicts of Interest:</strong>&nbsp;None declared.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Disclaimer:&nbsp;</strong>Summaries on NIHR Evidence are not a substitute for professional medical advice. They provide information about research which is funded or supported by the NIHR. Please note that the views expressed are those of the author(s) and reviewer(s) at the time of publication. They do not necessarily reflect the views of the NHS, the NIHR or the Department of Health and Social Care.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+</channel>
+</rss>

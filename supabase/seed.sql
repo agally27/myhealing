@@ -174,3 +174,166 @@ from (values
   ('tofu-stir-fry', 9, 'sesame oil', 1, 'tsp', null, 'tins-jars', array['sesame'])
 ) as i(slug, position, name, quantity, unit, note, aisle, allergens)
 join public.recipes r on r.slug = i.slug;
+
+-- ---------------------------------------------------------------------------
+-- Phase 6: Discovery seed (DRAFT, for editorial and clinical review)
+-- Every claim and reference below must be checked by a qualified reviewer
+-- before publishing. Publishing needs reviewed_by and reviewed_at to be set.
+-- ---------------------------------------------------------------------------
+insert into public.natural_therapies
+  (slug, name, summary, overview, evidence_level, evidence_summary, what_to_expect, safety, practitioner_advice, review_note)
+values
+  ('acupuncture', 'Acupuncture',
+   'Fine needles placed at points on the body. Most studied for some kinds of long-term pain.',
+   $$Acupuncture comes from traditional Chinese medicine. A practitioner places very fine, single-use needles at particular points on the body, usually for a few minutes to half an hour.
+
+In the UK it is offered by some NHS physiotherapists and GPs, as well as privately.$$,
+   'moderate',
+   $$The research is mixed and depends on what it is used for.
+
+- NICE guidance on chronic primary pain says a single short course of acupuncture can be considered in some settings.
+- NICE guidance on low back pain and sciatica recommends against acupuncture for managing low back pain.
+- For many other conditions there is not enough good-quality research to say whether it helps.$$,
+   $$A first session usually starts with questions about your health. Most people feel little or no pain from the needles; some feel a tingling or dull ache.$$,
+   $$- Make sure single-use, sterile needles are used.
+- Tell the practitioner if you have a bleeding disorder, take blood thinners, are pregnant or have a pacemaker.
+- Mild bruising, soreness or dizziness can happen. Serious problems are rare when it is done by a trained practitioner.
+- Acupuncture should not replace treatment from your GP. Do not stop prescribed treatment without talking to them.$$,
+   $$Choose a practitioner on a register accredited by the Professional Standards Authority, or ask your GP or physiotherapist whether it is available locally.$$,
+   'Seed draft: verify every claim and reference with a qualified reviewer before publishing.'),
+  ('massage-therapy', 'Massage therapy',
+   'Hands-on pressure and movement of the muscles and soft tissue. Many people find it relaxing.',
+   $$Massage therapy covers many styles, from gentle Swedish massage to deeper sports massage. Sessions usually last 30 to 60 minutes.$$,
+   'emerging',
+   $$Many people find massage relaxing in the short term. For specific health problems the research is limited.
+
+- NICE guidance on low back pain says manual therapy, which includes massage, can be considered only as part of a treatment plan that includes exercise.
+- Studies on stress, anxiety and sleep are often small or short.$$,
+   $$You can usually say how much pressure feels comfortable, and ask the therapist to stop at any time.$$,
+   $$- Avoid massage over wounds, burns, recent fractures, areas of infection or blood clots.
+- Tell the therapist if you are pregnant, have osteoporosis, cancer or a bleeding disorder, or take blood thinners.
+- Some soreness the next day is common.$$,
+   $$Choose a therapist on a register accredited by the Professional Standards Authority.$$,
+   'Seed draft: verify every claim and reference with a qualified reviewer before publishing.'),
+  ('st-johns-wort', 'St John’s wort',
+   'A herbal remedy studied for low mood. It interacts dangerously with many common medicines.',
+   $$St John’s wort is a plant sold as tablets, capsules and teas. In the UK some products carry the Traditional Herbal Registration (THR) mark, which shows quality and safety standards for traditional use, not proof that it works.$$,
+   'moderate',
+   $$Some studies suggest it may help mild to moderate depression in some people, but products vary in strength and the research has limits.
+
+Because of its serious interactions with other medicines, talk to your GP or pharmacist before taking it.$$,
+   null,
+   $$- It can interact in dangerous ways with many medicines, including antidepressants, the contraceptive pill, blood thinners such as warfarin, and some heart, HIV and transplant medicines. It can stop some of them working.
+- Do not take it with prescribed antidepressants.
+- Do not take it if you are pregnant or breastfeeding, unless a doctor advises it.
+- If you feel very low or have thoughts of harming yourself, contact your GP, call NHS 111, or call Samaritans on 116 123.$$,
+   $$Speak to your GP or a pharmacist first. If you buy it, look for the THR mark.$$,
+   'Seed draft: verify every claim and reference with a qualified reviewer before publishing.'),
+  ('aromatherapy', 'Aromatherapy',
+   'Using plant essential oils by breathing them in or in diluted massage oils.',
+   $$Aromatherapy uses essential oils, such as lavender, through diffusers, inhalation or diluted massage oils.$$,
+   'emerging',
+   $$Some small studies suggest certain scents may help people feel calmer for a short time. Overall the research is limited and of mixed quality.$$,
+   $$Many people use it at home as part of a wind-down routine.$$,
+   $$- Never swallow essential oils.
+- Always dilute oils before putting them on the skin; they can cause irritation or allergic reactions.
+- Keep oils away from children and pets, and take care during pregnancy and with asthma.$$,
+   $$If you see an aromatherapist, choose one on a register accredited by the Professional Standards Authority.$$,
+   'Seed draft: verify every claim and reference with a qualified reviewer before publishing.');
+
+insert into public.content_references (therapy_id, position, citation, url)
+select t.id, r.position, r.citation, r.url
+from (values
+  ('acupuncture', 1, 'NICE guideline NG193: Chronic pain (primary and secondary) in over 16s', 'https://www.nice.org.uk/guidance/ng193'),
+  ('acupuncture', 2, 'NICE guideline NG59: Low back pain and sciatica in over 16s', 'https://www.nice.org.uk/guidance/ng59'),
+  ('acupuncture', 3, 'NCCIH: Acupuncture — effectiveness and safety', 'https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety'),
+  ('massage-therapy', 1, 'NCCIH: Massage therapy — what you need to know', 'https://www.nccih.nih.gov/health/massage-therapy-what-you-need-to-know'),
+  ('massage-therapy', 2, 'NICE guideline NG59: Low back pain and sciatica in over 16s', 'https://www.nice.org.uk/guidance/ng59'),
+  ('st-johns-wort', 1, 'NCCIH: St. John’s wort', 'https://www.nccih.nih.gov/health/st-johns-wort'),
+  ('st-johns-wort', 2, 'NHS: Herbal medicines and complementary therapies', 'https://www.nhs.uk/tests-and-treatments/herbal-medicines-and-complementary-therapies/'),
+  ('aromatherapy', 1, 'NCCIH: Aromatherapy', 'https://www.nccih.nih.gov/health/aromatherapy'),
+  ('aromatherapy', 2, 'NHS: Herbal medicines and complementary therapies', 'https://www.nhs.uk/tests-and-treatments/herbal-medicines-and-complementary-therapies/')
+) as r(slug, position, citation, url)
+join public.natural_therapies t on t.slug = r.slug;
+
+insert into public.articles (slug, title, summary, body, topic, evidence_level, author_name, review_note)
+values
+  ('wind-down-for-better-sleep', 'Winding down for better sleep',
+   'Simple, well-established habits that help many people fall asleep more easily.',
+   $$Most of us have nights when sleep won’t come. A regular wind-down routine won’t fix everything, but it gives your body and mind clear signals that the day is ending.
+
+## Keep regular hours
+
+Going to bed and getting up at roughly the same times, even at weekends, helps set your body clock.
+
+## Create a restful space
+
+- Keep your bedroom dark, quiet and cool.
+- Put screens away for a while before bed.
+
+## Watch caffeine and alcohol
+
+Caffeine can stay in your system for hours. Alcohol may help you drop off but often disturbs sleep later in the night.
+
+## Wind down
+
+Try a warm bath, gentle stretching, reading or a breathing exercise. If you can’t sleep, get up and do something calm until you feel sleepy.
+
+## When to get help
+
+If poor sleep goes on for weeks or affects your daily life, speak to your GP.$$,
+   'sleep', 'moderate', 'myhealing editorial team',
+   'Seed draft: verify every claim and reference with a qualified reviewer before publishing.'),
+  ('how-we-describe-evidence', 'How we describe the evidence',
+   'What “strong”, “moderate”, “emerging” and “traditional” mean when you see them on myhealing.',
+   $$Health research varies a lot in quality. To help you weigh things up, we label articles, therapies and research news with how strong the evidence is.
+
+## Strong
+
+Several good-quality studies, usually brought together in systematic reviews, point the same way.
+
+## Moderate
+
+Some good-quality studies suggest a benefit, but results are mixed or limited to certain groups.
+
+## Emerging
+
+Early, small or short studies. Promising perhaps, but not enough to be confident.
+
+## Traditional use
+
+A long history of use, but little research testing whether it works.
+
+## Insufficient
+
+There isn’t enough research to say, or good studies have not found a benefit.
+
+## Reading research news
+
+A single study rarely settles a question. Preprints have not yet been checked by other scientists. We always link to the original source so you can read more.$$,
+   'research-explained', null, 'myhealing editorial team',
+   'Seed draft: check wording with a qualified reviewer before publishing.');
+
+insert into public.content_references (article_id, position, citation, url)
+select a.id, r.position, r.citation, r.url
+from (values
+  ('wind-down-for-better-sleep', 1, 'NHS Every Mind Matters: Fall asleep faster and sleep better', 'https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/'),
+  ('how-we-describe-evidence', 1, 'NCCIH: Know the science', 'https://www.nccih.nih.gov/health/know-science')
+) as r(slug, position, citation, url)
+join public.articles a on a.slug = r.slug;
+
+-- Proposed news and research sources. NOTHING is fetched until an editor
+-- approves a source (enabled = true).
+insert into public.news_sources (name, kind, category, feed_url, query, homepage, review_note)
+values
+  ('NIHR Evidence', 'rss', 'research', 'https://evidence.nihr.ac.uk/feed/', null,
+   'https://evidence.nihr.ac.uk/', 'Proposed source: needs editorial approval before it is enabled. Note: on 2026-12-05 the newest item in this feed was from July 2025; check it is still updated.'),
+  ('Department of Health and Social Care', 'rss', 'news',
+   'https://www.gov.uk/government/organisations/department-of-health-and-social-care.atom', null,
+   'https://www.gov.uk/government/organisations/department-of-health-and-social-care',
+   'Proposed source: needs editorial approval before it is enabled.'),
+  ('ScienceDaily: Mind & Brain', 'rss', 'news', 'https://www.sciencedaily.com/rss/mind_brain.xml', null,
+   'https://www.sciencedaily.com/news/mind_brain/', 'Proposed source: needs editorial approval before it is enabled.'),
+  ('Europe PMC: mind-body research', 'europepmc', 'research', null,
+   '(mindfulness OR yoga OR meditation OR "breathing exercises") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis")',
+   'https://europepmc.org/', 'Proposed source: needs editorial approval before it is enabled.');

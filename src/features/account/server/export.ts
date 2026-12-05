@@ -35,6 +35,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     mealPlanItems,
     shoppingLists,
     shoppingListItems,
+    affirmations,
   ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
@@ -70,6 +71,11 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     supabase.from("meal_plan_items").select("*, recipe:recipes(slug, title)").eq("user_id", user.id).order("plan_date"),
     supabase.from("shopping_lists").select("*").eq("user_id", user.id).order("created_at"),
     supabase.from("shopping_list_items").select("*").eq("user_id", user.id).order("position"),
+    supabase
+      .from("user_affirmations")
+      .select("*, affirmation:affirmations(body)")
+      .eq("user_id", user.id)
+      .order("created_at"),
   ]);
 
   const results = [
@@ -99,6 +105,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     mealPlanItems,
     shoppingLists,
     shoppingListItems,
+    affirmations,
   ];
   for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
@@ -106,7 +113,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
 
   return {
     format: "myhealing-export",
-    version: 5,
+    version: 6,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -140,5 +147,6 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
       shoppingLists: shoppingLists.data,
       shoppingListItems: shoppingListItems.data,
     },
+    affirmations: affirmations.data,
   };
 }

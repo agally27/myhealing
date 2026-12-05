@@ -59,6 +59,8 @@ jobs:
                      -e 's/^SECRET_KEY=/SUPABASE_SECRET_KEY=/p' > .env.local
           echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000" >> .env.local
           sed 's/"//g' .env.local | grep -v '^$' >> "$GITHUB_ENV"
+      - name: Ingest jobs against recorded fixtures
+        run: npm run test:integration
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npx playwright test
