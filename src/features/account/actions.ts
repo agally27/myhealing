@@ -3,11 +3,10 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { fail, type ActionResult } from "@/lib/action-result";
+import { deleteAccountCompletely } from "@/server/account-deletion";
 import { writeAuditLog } from "@/server/audit";
 import { requireUser } from "@/server/auth/session";
-import { createSupabaseAdminClient } from "@/server/db/admin";
 import { createSupabaseServerClient } from "@/server/db/server";
-import { removeUserStorage } from "@/server/storage-cleanup";
 import { deleteAccountSchema } from "./schemas";
 
 /**
@@ -20,19 +19,10 @@ export async function deleteAccountAction(_prev: ActionResult | null, formData: 
   if (!parsed.success) return fail("Please confirm to continue.", z.flattenError(parsed.error).fieldErrors);
 
   const user = await requireUser();
-  const admin = createSupabaseAdminClient();
-
-  // Storage objects are not covered by the cascade, so remove them first.
   try {
-    await removeUserStorage(admin, user.id);
+    await deleteAccountCompletely(user.id);
   } catch (err) {
-    console.error("[account] storage cleanup failed", err);
-    return fail("We couldn't delete your account just now. Please try again or contact support.");
-  }
-
-  const { error } = await admin.auth.admin.deleteUser(user.id);
-  if (error) {
-    console.error("[account] delete failed", error.message);
+    console.error("[account] delete failed", err);
     return fail("We couldn't delete your account just now. Please try again or contact support.");
   }
 

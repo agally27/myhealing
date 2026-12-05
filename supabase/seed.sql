@@ -337,3 +337,43 @@ values
   ('Europe PMC: mind-body research', 'europepmc', 'research', null,
    '(mindfulness OR yoga OR meditation OR "breathing exercises") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis")',
    'https://europepmc.org/', 'Proposed source: needs editorial approval before it is enabled.');
+
+-- -----------------------------------------------------------------------------
+-- Phase 7: draft challenges (written by the development team; an editor must
+-- review and publish them). Self-paced: missing a day never resets anything.
+-- -----------------------------------------------------------------------------
+insert into public.challenges (id, slug, title, summary, description, theme, duration_days, status, review_note) values
+  ('a7000000-0000-0000-0000-000000000001', 'seven-days-outside', 'Seven days outside',
+   'A small daily nudge to spend time in green or blue space, wherever you live.',
+   E'Each day has one small invitation to spend time outdoors: a park, a garden, a tree-lined street or somewhere near water all count.\n\nA large study of people in England found those who spent about two hours a week in nature, in one go or spread out, were more likely to report good health and wellbeing. This challenge is a gentle way to build towards that. Go at your own pace: if you miss a day, just pick up where you left off.',
+   'nature', 7, 'draft', 'Seed draft — awaiting editorial review'),
+  ('a7000000-0000-0000-0000-000000000002', 'phone-free-evenings', 'Phone-free evenings',
+   'Five evenings of putting your phone down an hour before bed.',
+   E'Each evening, put your phone somewhere out of reach for the last hour before bed, and try one of the suggestions instead.\n\nThis isn''t about giving up your phone. It''s a chance to notice how evenings feel with a bit more space. If an evening doesn''t work out, that''s fine: try again the next night.',
+   'digital-detox', 5, 'draft', 'Seed draft — awaiting editorial review');
+
+insert into public.challenge_days (challenge_id, day_number, title, prompt) values
+  ('a7000000-0000-0000-0000-000000000001', 1, 'Find your nearest green space',
+   'Look at a map for the closest park, green, churchyard, towpath or tree-lined street. Spend ten minutes there today, or simply walk past it slowly.'),
+  ('a7000000-0000-0000-0000-000000000001', 2, 'Five small things',
+   'Spend at least ten minutes outside and notice five small details: a leaf, a bird call, the texture of bark, the smell after rain, the colour of the sky.'),
+  ('a7000000-0000-0000-0000-000000000001', 3, 'Near water',
+   'If you can, find some water today: a river, canal, pond, fountain or the sea. Sit or walk beside it for a while and listen.'),
+  ('a7000000-0000-0000-0000-000000000001', 4, 'A walk without headphones',
+   'Take a short walk with your headphones out and your phone in your pocket. Let your attention wander to what you can hear.'),
+  ('a7000000-0000-0000-0000-000000000001', 5, 'Sit with a tree',
+   'Find a tree you like the look of. Sit or stand near it for five minutes and watch how it moves in the air.'),
+  ('a7000000-0000-0000-0000-000000000001', 6, 'Bring nature in',
+   'If getting out is hard today, open a window, tend a plant or watch the sky for a few minutes. It all counts.'),
+  ('a7000000-0000-0000-0000-000000000001', 7, 'A longer visit',
+   'Plan a longer visit somewhere green or by water, even 30 minutes. Afterwards, jot down how you felt before and after.'),
+  ('a7000000-0000-0000-0000-000000000002', 1, 'Choose a phone spot',
+   'Pick a place for your phone to live in the evening, away from where you relax and sleep. Set an alarm clock or a non-phone alarm if you need one.'),
+  ('a7000000-0000-0000-0000-000000000002', 2, 'Something for your hands',
+   'Try something tactile in your phone-free hour: a book, cooking, a puzzle, drawing, stretching or tidying one small space.'),
+  ('a7000000-0000-0000-0000-000000000002', 3, 'Notice the pull',
+   'When you feel the urge to check your phone, pause and notice it. What were you hoping to find? You don''t have to act on it.'),
+  ('a7000000-0000-0000-0000-000000000002', 4, 'Connect offline',
+   'Spend part of your phone-free hour with someone, in person or on a landline call, or write a short note to someone you care about.'),
+  ('a7000000-0000-0000-0000-000000000002', 5, 'Look back',
+   'Before bed, write a few lines about the week. Which evening felt best? Is there one habit you would like to keep?');

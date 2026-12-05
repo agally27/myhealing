@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { discoverCards } from "@/features/discovery/nav";
+import { engageCards } from "@/features/engagement/nav";
 import { nutritionCards } from "@/features/nutrition/nav";
 import { studioCards } from "@/features/studios/nav";
 
@@ -19,6 +20,7 @@ export default function ExplorePage() {
         { id: "studios", title: "Studios", cards: studioCards },
         { id: "nutrition", title: "Nutrition", cards: nutritionCards },
         { id: "discover", title: "Learn & discover", cards: discoverCards },
+        { id: "engage", title: "Challenges & balance", cards: engageCards },
       ].map((section) => (
         <section key={section.id} aria-labelledby={`${section.id}-heading`} className="space-y-4">
           <h2 id={`${section.id}-heading`} className="font-heading text-2xl">

@@ -1,4 +1,4 @@
-import { ChevronRight, FileText, LogOut, Scale, ShieldCheck, Stethoscope } from "lucide-react";
+import { ChevronRight, FileText, LogOut, PenSquare, Scale, ShieldCheck, Stethoscope } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { signOutAction } from "@/features/auth/actions";
 import { profileNav } from "@/features/profile/nav";
 import { routes } from "@/lib/routes";
-import { requireMember } from "@/server/auth/session";
+import { hasRole, requireMember } from "@/server/auth/session";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -30,6 +30,7 @@ const legalLinks = [
 
 async function ProfileOverview() {
   const { user, profile } = await requireMember();
+  const isStaff = await hasRole("editor");
   const memberSince = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(
     new Date(profile.created_at),
   );
@@ -108,6 +109,17 @@ async function ProfileOverview() {
           </CardContent>
         </Card>
       </div>
+
+      {isStaff ? (
+        <Link
+          href={routes.admin}
+          className="flex items-center gap-3 rounded-(--radius) border border-border bg-card p-4 font-semibold hover:bg-muted"
+        >
+          <PenSquare className="size-5 text-primary" aria-hidden="true" />
+          Editor tools
+          <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
+        </Link>
+      ) : null}
 
       <form action={signOutAction}>
         <Button type="submit" variant="outline">

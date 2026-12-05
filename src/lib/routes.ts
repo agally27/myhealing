@@ -33,6 +33,10 @@ export const routes = {
   podcasts: "/explore/podcasts",
   podcastFinder: "/explore/podcasts/manage",
   affirmations: "/explore/affirmations",
+  challenges: "/explore/challenges",
+  nature: "/explore/nature",
+  detox: "/explore/detox",
+  admin: "/admin",
   companion: "/companion",
   companionReflections: "/companion/reflections",
   companionProgrammes: "/companion/programmes",
@@ -54,6 +58,7 @@ export const protectedPrefixes = [
   routes.explore,
   routes.companion,
   routes.profile,
+  routes.admin,
   "/api/account",
 ] as const;
 
@@ -70,6 +75,7 @@ export const shoppingListPath = (id: string) => `/explore/nutrition/shopping/${i
 export const articlePath = (slug: string) => `/explore/library/${slug}`;
 export const therapyPath = (slug: string) => `/explore/therapies/${slug}`;
 export const podcastPath = (id: string) => `/explore/podcasts/${id}`;
+export const challengePath = (slug: string) => `/explore/challenges/${slug}`;
 export const programmePath = (id: string) => `${routes.companionProgrammes}/${id}`;
 
 export function isProtectedPath(pathname: string) {

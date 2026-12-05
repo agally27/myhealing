@@ -8,7 +8,7 @@ import { resolveAiConfig } from "@/server/ai/config";
  */
 
 /** The newest migration in supabase/migrations. A unit test keeps this in step. */
-export const EXPECTED_MIGRATION = "20261208000000";
+export const EXPECTED_MIGRATION = "20261209000700";
 
 export type CheckStatus = "ok" | "warn" | "fail";
 export type Check = { name: string; status: CheckStatus; detail: string };

@@ -36,6 +36,10 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     shoppingLists,
     shoppingListItems,
     affirmations,
+    challengeRuns,
+    challengeCheckins,
+    nature,
+    detox,
   ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),
     supabase.from("user_preferences").select("*").eq("user_id", user.id).single(),
@@ -76,6 +80,14 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
       .select("*, affirmation:affirmations(body)")
       .eq("user_id", user.id)
       .order("created_at"),
+    supabase
+      .from("challenge_enrolments")
+      .select("*, challenge:challenges(title)")
+      .eq("user_id", user.id)
+      .order("created_at"),
+    supabase.from("challenge_checkins").select("*").eq("user_id", user.id).order("created_at"),
+    supabase.from("nature_sessions").select("*").eq("user_id", user.id).order("occurred_on"),
+    supabase.from("detox_sessions").select("*").eq("user_id", user.id).order("occurred_on"),
   ]);
 
   const results = [
@@ -106,6 +118,10 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
     shoppingLists,
     shoppingListItems,
     affirmations,
+    challengeRuns,
+    challengeCheckins,
+    nature,
+    detox,
   ];
   for (const result of results) {
     if (result.error) throw new Error(`Export failed: ${result.error.message}`);
@@ -113,7 +129,7 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
 
   return {
     format: "myhealing-export",
-    version: 6,
+    version: 7,
     exportedAt: new Date().toISOString(),
     account: { id: user.id, email: user.email },
     profile: profile.data,
@@ -148,5 +164,8 @@ export async function buildAccountExport(supabase: SupabaseServerClient, user: {
       shoppingListItems: shoppingListItems.data,
     },
     affirmations: affirmations.data,
+    challenges: { runs: challengeRuns.data, checkins: challengeCheckins.data },
+    natureSessions: nature.data,
+    detoxSessions: detox.data,
   };
 }

@@ -396,7 +396,7 @@ test("affirmations can be kept, written, turned into cards and exported", async 
   expect((await page.request.get(`/api/affirmations/card?source=editorial&id=${ownId}`)).status()).toBe(404);
 
   const exported = await (await page.request.get("/api/account/export")).json();
-  expect(exported.version).toBe(6);
+  expect(exported.version).toBe(7);
   expect(exported.affirmations).toHaveLength(2);
 
   await mine.getByRole("button", { name: "Delete “E2E: I am allowed to rest.”" }).click();

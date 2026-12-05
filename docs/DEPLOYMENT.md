@@ -67,7 +67,7 @@ After changing variables, **redeploy** (Deployments → ⋯ → Redeploy): `NEXT
    ```bash
    curl -s -H "Authorization: Bearer $CRON_SECRET" https://<preview-or-domain>/api/health
    ```
-   Preview deployments are protected, so add a [protection bypass](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation) header, or, once Phase 7 is in, open the **System** page of the admin dashboard, which shows the same report.
+   Preview deployments are protected, so add a [protection bypass](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation) header, or sign in as an admin and open **Admin → System**, which shows the same report.
    The report lists each check as `ok`, `warn` or `fail`, and never shows secret values:
    - `site_url`, `supabase`: addresses and keys present and consistent (it catches the publishable key pasted in place of the secret key, and a deployment pointing at a local database);
    - `cron_secret`, `ai`, `embeddings`, `spotify`: configured or not;
@@ -79,12 +79,13 @@ After changing variables, **redeploy** (Deployments → ⋯ → Redeploy): `NEXT
 
 ## 5. Roles and content
 
-- Grant roles with SQL in the Supabase SQL editor, never from the app:
+- Grant the **first admin** with SQL in the Supabase SQL editor:
   ```sql
   insert into public.user_roles (user_id, role) values ('<user uuid>', 'admin');
   ```
-  Find the uuid under Authentication → Users.
-- Hosted projects start empty, and every page says so honestly. Content is added and reviewed by editors (see the README; the Phase 7 admin dashboard makes this much easier).
+  Find the uuid under Authentication → Users. After that, manage editors and admins under **Admin → Members**.
+- Hosted projects start empty, and every page says so honestly. Editors add, review and publish content in the admin portal at `/admin`.
+- Supabase's Free plan caps uploads at 50 MB (the `studio-audio` bucket allows 100 MB). Check Storage → Settings, or keep recordings under 50 MB.
 - Never run `npm run db:dev-publish` against a hosted project; it refuses non-local URLs anyway.
 
 ## 6. Shipping a change that includes a migration

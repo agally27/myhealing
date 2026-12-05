@@ -16,7 +16,7 @@ const now = new Date().toISOString();
 // Articles and therapies can't be published without a named reviewer. Locally,
 // that field says plainly that nobody has reviewed them.
 const unreviewed = { reviewed_by: "Local preview only: NOT reviewed", reviewed_at: now.slice(0, 10) };
-for (const table of ["activities", "affirmations", "recipes", "articles", "natural_therapies"]) {
+for (const table of ["activities", "affirmations", "recipes", "articles", "natural_therapies", "challenges"]) {
   // Recipes can't be published unless allergens are marked reviewed; locally only, the seed's are.
   const extra =
     table === "recipes"

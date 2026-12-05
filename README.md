@@ -73,6 +73,8 @@ Rules the code follows:
 - **Evidence is labelled, not implied.** Articles that make health claims, and every natural therapy, carry an evidence level (strong → insufficient) and can't be published without a named reviewer and at least one reference (database checks and triggers). News comes only from sources an editor has approved (`news_sources.enabled`), is shown as the source wrote it with a link, and lands as a draft unless that source is set to auto-publish. Research items always say what kind of study they are.
 - **External calls are server-only.** Feeds, Europe PMC, Apple and Spotify are fetched in `src/server/integrations/` (https only, timeouts, size caps, no entity expansion). Podcast artwork is proxied through `next/image`; listening happens on Apple or Spotify, by link.
 - **Practice counts automatically.** Studio sessions of a minute or more are saved to `practice_sessions`, and a database trigger adds the matching `activity_completions` row, so progress and streaks include them.
+- **Challenges never punish.** Days can be done in any order, a run can be paused and carried on, and nothing resets. "Detox" means digital detox only. Nature and screen-free logs are private and count towards Progress through a database trigger.
+- **The admin portal is checked twice.** `/admin` pages call `requireEditorPage` / `requireAdminPage` (others get "not found"), and every write goes through RLS or a security definer function that checks the role in the database. Delete is only possible for content that was never published; anything members may have used is archived. The member list shows no private data, and erasure needs the member's email typed exactly.
 
 ## Environment variables
 
@@ -103,12 +105,12 @@ The full step-by-step runbook, including every environment variable and the `/ap
    - Configure custom SMTP (for example Resend) before real users arrive.
 2. **Vercel:** import the repo and set the variables above per environment (the AI ones are optional). Preview deployments should point at the dev Supabase project, and production at the production project.
 3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
-4. **Studio recordings** (until the Phase 7 admin dashboard): an editor uploads a file to the `studio-audio` bucket under `<studio>/<file>` (for example `sleep/evening-body-scan.mp3`) in Supabase Studio. They then insert an `audio_tracks` row with title, studio, duration, storage path, MIME type, **credit and licence**, and finally set `status = 'published'` and `published_at = now()`.
-5. **Recipes** (until the Phase 7 admin dashboard): an editor inserts a `recipes` row and its `recipe_ingredients` in Supabase Studio, declaring each ingredient's allergens. They check every declaration against real product labels, set `allergens_reviewed = true`, then publish. Draft seed recipes exist locally only and still need this review.
-6. **Library, therapies and news** (until the Phase 7 admin dashboard): in Supabase Studio, an editor reviews each draft article or therapy and its `content_references`, sets `reviewed_by` and `reviewed_at`, then publishes. To approve a news source, set `enabled = true` (and `auto_publish = true` only if its items may go live without review).
-7. **Podcasts:** an editor curates shows at `/explore/podcasts/manage`. Publishing a show fetches its latest episodes; the daily cron keeps them fresh.
-8. **Roles:** grant an administrator or editor with SQL, never from the app:
+4. **Content:** editors add, review and publish everything in the admin portal at `/admin` (activities, affirmations, challenges, recipes, library articles, natural therapies, studio audio and news sources). The database enforces the publishing rules: allergens reviewed for recipes, a reviewer and references for articles and therapies, and a prompt for every day of a challenge. Audio is uploaded from the browser straight to the private `studio-audio` bucket. Seed content exists locally only, as drafts.
+5. **News:** approve sources under Admin → Content → News sources (`enabled`, and `auto_publish` only if items may go live without review), then review drafts under Admin → News review.
+6. **Podcasts:** an editor curates shows at `/explore/podcasts/manage`. Publishing a show fetches its latest episodes; the daily cron keeps them fresh.
+7. **Roles:** grant the first administrator once with SQL:
    `insert into public.user_roles (user_id, role) values ('<uuid>', 'admin');`
+   After that, admins grant and remove editor and admin roles under Admin → Members (through a database function that re-checks the caller is an admin).
 
 ## Disclaimer
 

@@ -229,7 +229,7 @@ test("the food diary records meals and feelings, and can be exported and deleted
   );
 
   const exported = await (await page.request.get("/api/account/export")).json();
-  expect(exported.version).toBe(6);
+  expect(exported.version).toBe(7);
   expect(exported.nutrition.foodDiary).toHaveLength(1);
   expect(exported.nutrition.foodDiary[0].description).toBe("E2E tomato soup with bread");
 

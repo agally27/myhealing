@@ -78,9 +78,11 @@ export type Database = {
           category: string;
           completed_at: string;
           completed_on: string;
+          detox_session_id: string | null;
           duration_minutes: number | null;
           id: string;
           journey_item_id: string | null;
+          nature_session_id: string | null;
           practice_session_id: string | null;
           user_id: string;
         };
@@ -90,9 +92,11 @@ export type Database = {
           category: string;
           completed_at?: string;
           completed_on: string;
+          detox_session_id?: string | null;
           duration_minutes?: number | null;
           id?: string;
           journey_item_id?: string | null;
+          nature_session_id?: string | null;
           practice_session_id?: string | null;
           user_id: string;
         };
@@ -101,9 +105,11 @@ export type Database = {
           category?: string;
           completed_at?: string;
           completed_on?: string;
+          detox_session_id?: string | null;
           duration_minutes?: number | null;
           id?: string;
           journey_item_id?: string | null;
+          nature_session_id?: string | null;
           practice_session_id?: string | null;
           user_id?: string;
         };
@@ -116,10 +122,24 @@ export type Database = {
             referencedColumns: ["id"];
           },
           {
+            foreignKeyName: "activity_completions_detox_session_id_fkey";
+            columns: ["detox_session_id"];
+            isOneToOne: true;
+            referencedRelation: "detox_sessions";
+            referencedColumns: ["id"];
+          },
+          {
             foreignKeyName: "activity_completions_journey_item_id_fkey";
             columns: ["journey_item_id"];
             isOneToOne: true;
             referencedRelation: "journey_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activity_completions_nature_session_id_fkey";
+            columns: ["nature_session_id"];
+            isOneToOne: true;
+            referencedRelation: "nature_sessions";
             referencedColumns: ["id"];
           },
           {
@@ -496,6 +516,176 @@ export type Database = {
         };
         Relationships: [];
       };
+      challenge_checkins: {
+        Row: {
+          created_at: string;
+          day_number: number;
+          done_on: string;
+          enrolment_id: string;
+          id: string;
+          note: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day_number: number;
+          done_on: string;
+          enrolment_id: string;
+          id?: string;
+          note?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          day_number?: number;
+          done_on?: string;
+          enrolment_id?: string;
+          id?: string;
+          note?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "challenge_checkins_enrolment_id_user_id_fkey";
+            columns: ["enrolment_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "challenge_enrolments";
+            referencedColumns: ["id", "user_id"];
+          },
+        ];
+      };
+      challenge_days: {
+        Row: {
+          activity_id: string | null;
+          challenge_id: string;
+          day_number: number;
+          id: string;
+          prompt: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_id?: string | null;
+          challenge_id: string;
+          day_number: number;
+          id?: string;
+          prompt: string;
+          title: string;
+        };
+        Update: {
+          activity_id?: string | null;
+          challenge_id?: string;
+          day_number?: number;
+          id?: string;
+          prompt?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "challenge_days_activity_id_fkey";
+            columns: ["activity_id"];
+            isOneToOne: false;
+            referencedRelation: "activities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "challenge_days_challenge_id_fkey";
+            columns: ["challenge_id"];
+            isOneToOne: false;
+            referencedRelation: "challenges";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      challenge_enrolments: {
+        Row: {
+          challenge_id: string;
+          completed_at: string | null;
+          created_at: string;
+          id: string;
+          started_on: string;
+          status: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          challenge_id: string;
+          completed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          started_on: string;
+          status?: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          challenge_id?: string;
+          completed_at?: string | null;
+          created_at?: string;
+          id?: string;
+          started_on?: string;
+          status?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "challenge_enrolments_challenge_id_fkey";
+            columns: ["challenge_id"];
+            isOneToOne: false;
+            referencedRelation: "challenges";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      challenges: {
+        Row: {
+          created_at: string;
+          description: string;
+          duration_days: number;
+          id: string;
+          published_at: string | null;
+          review_note: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          theme: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description: string;
+          duration_days: number;
+          id?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary: string;
+          theme: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string;
+          duration_days?: number;
+          id?: string;
+          published_at?: string | null;
+          review_note?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["content_status"];
+          summary?: string;
+          theme?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       content_embeddings: {
         Row: {
           chunk: string;
@@ -612,6 +802,43 @@ export type Database = {
           sleep_quality?: number | null;
           stress?: number;
           updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      detox_sessions: {
+        Row: {
+          created_at: string;
+          felt: string | null;
+          id: string;
+          intention: string | null;
+          kind: string;
+          minutes: number;
+          occurred_on: string;
+          reflection: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          felt?: string | null;
+          id?: string;
+          intention?: string | null;
+          kind: string;
+          minutes: number;
+          occurred_on: string;
+          reflection?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          felt?: string | null;
+          id?: string;
+          intention?: string | null;
+          kind?: string;
+          minutes?: number;
+          occurred_on?: string;
+          reflection?: string | null;
           user_id?: string;
         };
         Relationships: [];
@@ -1063,6 +1290,43 @@ export type Database = {
           summary?: string;
           updated_at?: string;
           what_to_expect?: string | null;
+        };
+        Relationships: [];
+      };
+      nature_sessions: {
+        Row: {
+          activity: string;
+          created_at: string;
+          feeling: string | null;
+          id: string;
+          minutes: number;
+          noticed: string | null;
+          occurred_on: string;
+          setting: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity?: string;
+          created_at?: string;
+          feeling?: string | null;
+          id?: string;
+          minutes: number;
+          noticed?: string | null;
+          occurred_on: string;
+          setting: string;
+          user_id: string;
+        };
+        Update: {
+          activity?: string;
+          created_at?: string;
+          feeling?: string | null;
+          id?: string;
+          minutes?: number;
+          noticed?: string | null;
+          occurred_on?: string;
+          setting?: string;
+          user_id?: string;
         };
         Relationships: [];
       };
@@ -1814,7 +2078,25 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_list_members: {
+        Args: { p_limit?: number; p_offset?: number; p_search?: string };
+        Returns: {
+          created_at: string;
+          display_name: string;
+          email: string;
+          id: string;
+          last_sign_in_at: string;
+          onboarded: boolean;
+          roles: Database["public"]["Enums"]["app_role"][];
+          total: number;
+        }[];
+      };
+      admin_set_role: {
+        Args: { p_granted: boolean; p_role: Database["public"]["Enums"]["app_role"]; p_user: string };
+        Returns: undefined;
+      };
       applied_migration: { Args: Record<PropertyKey, never>; Returns: string };
+      challenge_days_complete: { Args: { p_challenge: string; p_duration: number }; Returns: boolean };
       claim_ai_request: { Args: { p_daily_limit: number; p_kind: string; p_scopes: string[] }; Returns: string };
       complete_ai_request: {
         Args: { p_id: string; p_input_tokens: number; p_model: string; p_output_tokens: number; p_status: string };
@@ -1850,6 +2132,9 @@ export type Database = {
           similarity: number;
         }[];
       };
+      replace_challenge_days: { Args: { p_challenge: string; p_rows: Json }; Returns: undefined };
+      replace_content_references: { Args: { p_article: string; p_rows: Json; p_therapy: string }; Returns: undefined };
+      replace_recipe_ingredients: { Args: { p_recipe: string; p_rows: Json }; Returns: undefined };
       set_journal_entry_tags: { Args: { p_entry_id: string; p_tags: string[] }; Returns: undefined };
       uk_allergens: { Args: Record<PropertyKey, never>; Returns: string[] };
     };
