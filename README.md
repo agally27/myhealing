@@ -99,12 +99,12 @@ See [`.env.example`](.env.example). Only `NEXT_PUBLIC_*` values reach the browse
 The full step-by-step runbook, including every environment variable and the `/api/health` readiness check, is in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In short:
 
 1. **Supabase:** create projects for preview/dev and production (London `eu-west-2` region recommended for UK GDPR). Then:
-   - Run `npx supabase link --project-ref <ref>` followed by `npx supabase db push`.
+   - Apply the migrations with the **Database migrations** GitHub Action (Actions → Run workflow), after adding the Supabase secrets it lists. From a terminal, use `npx supabase db push --remote=<ref>` (CLI v3 targets the local database without `--remote`).
    - In Auth settings, enable email confirmation and set a minimum password length of 10 with letters and digits, matching `config.jsonc`.
    - Set the Site URL and redirect URLs to `https://<domain>/auth/callback`.
    - Configure custom SMTP (for example Resend) before real users arrive.
 2. **Vercel:** import the repo and set the variables above per environment (the AI ones are optional). Preview deployments should point at the dev Supabase project, and production at the production project.
-3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then run `db push` to each environment before deploying code that depends on them.
+3. **Migrations:** add new SQL files under `supabase/migrations/`, test them with `npm run db:reset && npm run test:db`, then apply them to each environment (the Database migrations Action) before deploying code that depends on them.
 4. **Content:** editors add, review and publish everything in the admin portal at `/admin` (activities, affirmations, challenges, recipes, library articles, natural therapies, studio audio and news sources). The database enforces the publishing rules: allergens reviewed for recipes, a reviewer and references for articles and therapies, and a prompt for every day of a challenge. Audio is uploaded from the browser straight to the private `studio-audio` bucket. Seed content exists locally only, as drafts.
 5. **News:** approve sources under Admin → Content → News sources (`enabled`, and `auto_publish` only if items may go live without review), then review drafts under Admin → News review.
 6. **Podcasts:** an editor curates shows at `/explore/podcasts/manage`. Publishing a show fetches its latest episodes; the daily cron keeps them fresh.

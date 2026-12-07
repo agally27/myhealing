@@ -80,7 +80,7 @@ Migration: `supabase/migrations/20261209000700_engagement_admin.sql`
 
 ## Configuration needed (your side)
 
-1. **Apply the migration** to each hosted project: `npx supabase db push`. Until you do, `/api/health` reports `migrations: fail`.
+1. **Apply the migration** to each hosted project with the **Database migrations** GitHub Action (see `docs/DEPLOYMENT.md`). Until you do, `/api/health` reports `migrations: fail`.
 2. **Make yourself an admin** once, in the Supabase SQL editor. Find your uuid under Authentication → Users, then run:
    ```sql
    insert into public.user_roles (user_id, role) values ('<your uuid>', 'admin');

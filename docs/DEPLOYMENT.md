@@ -15,13 +15,27 @@ Secrets go into the Supabase and Vercel dashboards only. Never paste them into c
 ## 1. Supabase project (do this once per environment)
 
 1. Create a project at supabase.com. Choose the **London (`eu-west-2`)** region and save the database password in your password manager.
-2. **Apply the migrations** from your own computer, in this repository:
+2. **Apply the migrations** with the GitHub Action (no local tools needed):
+   1. Create a personal access token at supabase.com → **Account → Access Tokens**.
+   2. In GitHub, open the repository's **Settings → Secrets and variables → Actions** and add three repository secrets:
+      - `SUPABASE_ACCESS_TOKEN`: the token;
+      - `SUPABASE_DEV_PROJECT_REF`: the project ref (Project Settings → General, also the `<ref>` in `https://<ref>.supabase.co`);
+      - `SUPABASE_DEV_DB_PASSWORD`: the database password from step 1.
+        (For production later, add `SUPABASE_PROD_PROJECT_REF` and `SUPABASE_PROD_DB_PASSWORD`.)
+   3. Go to **Actions → Database migrations → Run workflow**, choose `dev`, and leave **Apply** unticked. This dry run lists the migrations it would apply and proves the secrets work.
+   4. Run it again with **Apply** ticked. The last step prints the migration history; every migration should show in the Remote column.
+
+   This creates every table, policy, storage bucket and extension (including `pgvector`). It does **not** load `seed.sql`; hosted projects start with no content. Applying to `prod` also needs "apply to production" typed in the confirm box.
+
+   If you do have a terminal with this repository (your computer, or a GitHub Codespace), the same thing is:
+
    ```bash
    npx supabase login
-   npx supabase link --project-ref <project-ref>
-   npx supabase db push
+   npx supabase db push --remote=<project-ref> --dry-run   # then again without --dry-run
    ```
-   This creates every table, policy, storage bucket and extension (including `pgvector`). It does **not** load `seed.sql`; hosted projects start with no content.
+
+   The CLI (v3) pushes to the **local** database unless `--remote` is given.
+
 3. **Authentication → Sign In / Providers → Email:** keep email sign-up on, and turn **Confirm email** on.
 4. **Authentication → Policies (passwords):** minimum length **10**, requiring **letters and digits** (matches `supabase/config.jsonc`).
 5. **Authentication → URL Configuration:**
@@ -71,7 +85,7 @@ After changing variables, **redeploy** (Deployments → ⋯ → Redeploy): `NEXT
    The report lists each check as `ok`, `warn` or `fail`, and never shows secret values:
    - `site_url`, `supabase`: addresses and keys present and consistent (it catches the publishable key pasted in place of the secret key, and a deployment pointing at a local database);
    - `cron_secret`, `ai`, `embeddings`, `spotify`: configured or not;
-   - `migrations`: the database's latest migration matches the code. `fail` means run `npx supabase db push`.
+   - `migrations`: the database's latest migration matches the code. `fail` means apply the migrations (Actions → Database migrations).
 2. **Sign up** with a test account, confirm the email, complete onboarding and do a check-in.
 3. **AI live test** (once `ANTHROPIC_API_KEY` is set): grant the companion access to mood only, send one message, and check that a row appears in `ai_requests` with status `completed`.
 4. **Share card:** make a card from an affirmation to confirm the font is bundled.
@@ -91,8 +105,8 @@ After changing variables, **redeploy** (Deployments → ⋯ → Redeploy): `NEXT
 ## 6. Shipping a change that includes a migration
 
 1. Test locally: `npm run db:reset && npm run test:db`.
-2. `npx supabase db push` to the **dev** project, then push the code and check the preview (`/api/health` → `migrations: ok`).
-3. Only then: `db push` to **production**, then merge/deploy the code.
+2. Apply to the **dev** project (Actions → Database migrations → `dev`, Apply ticked), then push the code and check the preview (`/api/health` → `migrations: ok`).
+3. Only then: apply to **production** (`prod`, Apply ticked, confirmation typed), then merge/deploy the code.
 
 Migrations are additive and run in order; the health check reports `fail` if the code is ahead of the database and `warn` if the database is ahead of the code.
 
